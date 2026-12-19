@@ -292,3 +292,20 @@ button { font: inherit; }
 .util-list { margin: 0 0 10px; padding-left: 20px; }
 .util-list li { margin: 0 0 6px; padding-left: 2px; }
 .util-list li::marker { color: var(--gold); font-weight: 600; }
+
+/* ---------- Utility photo gallery ---------- */
+.util-gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 12px; margin: 14px 0 16px; }
+.ug { margin: 0; min-width: 0; }
+.ug a { display: block; border-radius: 12px; overflow: hidden; background: var(--cream2); box-shadow: var(--shadow-sm); border: 1px solid var(--line); }
+.ug img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: center; }
+.ug:nth-child(3) img { object-position: center 45%; }
+.ug figcaption { display: flex; gap: 8px; align-items: flex-start; margin-top: 8px; font-size: 12.5px; line-height: 1.45; color: var(--muted); }
+.ug figcaption b { display: block; color: var(--navy); font-weight: 600; font-size: 13px; margin-bottom: 1px; }
+.ug-n { flex: 0 0 20px; width: 20px; height: 20px; border-radius: 50%; border: 1px solid var(--gold-soft); color: var(--gold); font-weight: 600; font-size: 11px; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+.ug-drop { border-color: var(--gold); position: relative; }
+.ug-drop::after { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--gold); }
+@media (max-width: 380px) { .util-gallery { grid-template-columns: 1fr; } }
+.ug-wide { grid-column: 1 / -1; }
+.ug-wide img { aspect-ratio: 1100 / 1282; object-fit: contain; }
+@media (min-width: 700px) { .ug-wide img { max-height: 620px; width: auto; max-width: 100%; margin: 0 auto; } }
+.ug-wide a { width: fit-content; margin: 0 auto; }
