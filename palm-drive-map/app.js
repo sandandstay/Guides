@@ -82,11 +82,26 @@
     const tags = s.tags || [];
     if (cat === "all") return true; // winter-only / emergency-only spots stay off the default map
     if (cat === "walkable") return !!s.walkable;
+    if (cat === "restaurants") return (s.cats || []).includes("food");
     if (cat === "favorites") return isFav(s.id);
     if (cat === "winter") return tags.includes("winter") && (winterSub === "all" || tags.includes(winterSub));
     return s.cats.includes(cat) || tags.includes(cat);
   };
-  const filtered = () => SPOTS.filter(s => inCat(s, activeCat));
+  let searchQuery = "";
+  const normQ = t => String(t == null ? "" : t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  function searchBlob(s) {
+    if (s._blob) return s._blob;
+    s._blob = normQ([s.name, s.short, s.desc, s.cat, (s.cats || []).join(" "), (s.tags || []).join(" "), s.address, s.price, s.hours, s.keywords, s.rateNote, (META[s.primary] || {}).label].join(" "));
+    return s._blob;
+  }
+  function matchesSearch(s) {
+    const q = normQ(searchQuery).trim();
+    if (!q) return true;
+    const blob = searchBlob(s);
+    return q.split(/\s+/).every(tok => blob.includes(tok));
+  }
+  const inView = s => inCat(s, activeCat) && matchesSearch(s);
+  const filtered = () => SPOTS.filter(inView);
 
   /* ---------- map ---------- */
   const map = L.map("map", { zoomControl: false, attributionControl: true, minZoom: 6, maxZoom: 19, tap: true });
@@ -205,7 +220,7 @@
   function refreshMarkers() {
     SPOTS.forEach(s => {
       const mk = markers[s.id];
-      const show = inCat(s, activeCat);
+      const show = inView(s);
       if (show && !map.hasLayer(mk)) mk.addTo(map);
       if (!show && map.hasLayer(mk)) map.removeLayer(mk);
       mk.setLatLng([s.lat, s.lng]);
@@ -259,7 +274,7 @@
     renderList();
     renderSubBar();
     document.dispatchEvent(new CustomEvent("fc:cat", { detail: cat }));
-    if (selectedId && selectedId !== "home" && !inCat(byId[selectedId], cat)) closeSheet();
+    if (selectedId && selectedId !== "home" && !inView(byId[selectedId])) closeSheet();
     if (cat === "all") initialView(true);
     else fitSpots(filtered(), { bottom: view === "list" ? 90 : 100 });
   }
@@ -336,7 +351,7 @@
     const catLabel = CATS.find(c => c.id === activeCat).label;
     let html = '<div class="list-head"><h2>' + esc(activeCat === "all" ? "All places" : catLabel) + '</h2><span>' + list.length + ' places near 3206 Palm Drive</span></div>';
     // home card
-    html += '<article class="card" data-id="home"><div class="thumb"><img loading="lazy" src="' + HOME.photo + '" alt="Boynton Beach shoreline near 3206 Palm Drive"></div><div class="body"><div class="nm">3206 Palm Drive · Beachside Escape &amp; Private Yard Oasis</div><div class="meta"><span class="pill hl">Your home base</span></div><div class="ds">' + esc(HOME.desc) + '</div><div class="ad">' + esc(HOME.address) + '</div></div></article>';
+    html += '<article class="card" data-id="home"><div class="thumb"><img loading="lazy" src="' + HOME.photo + '" alt="Palm Drive home base in Delray Beach"></div><div class="body"><div class="nm">3206 Palm Drive · Beachside Escape &amp; Private Yard Oasis</div><div class="meta"><span class="pill hl">Your home base</span></div><div class="ds">' + esc(HOME.desc) + '</div><div class="ad">' + esc(HOME.address) + '</div></div></article>';
     if (activeCat === "favorites" && !list.length) {
       html += '<div class="empty-fav">' + svg("heart") + '<b>No favorites yet</b><span>Tap the heart on any place card to save it here. Your favorites stay on this device.</span></div>';
     }
@@ -349,13 +364,16 @@
     } else if (activeCat === "icecream") {
       html += list.slice().sort((a, b) => (a.crawl || 99) - (b.crawl || 99)).map(cardHtml).join("");
     } else if (activeCat === "all") {
-      ["food", "coffee", "waterfront", "parks", "drinks", "explore", "essentials", "emergency"].forEach(c => {
+      ["golf", "food", "coffee", "waterfront", "parks", "drinks", "explore", "essentials", "emergency"].forEach(c => {
         const grp = list.filter(s => s.primary === c);
         if (!grp.length) return;
         html += '<div class="list-group"><h3>' + esc(META[c].label) + '</h3>' + grp.map(cardHtml).join("") + '</div>';
       });
     } else {
       html += list.map(cardHtml).join("");
+    }
+    if (searchQuery.trim() && !list.length) {
+      html += '<div class="empty-fav search-empty"><b>No places match “' + esc(searchQuery.trim()) + '”</b><span>Try another name, cuisine, or keyword — or clear the search.</span><button type="button" class="search-reset" data-search-reset>Clear search</button></div>';
     }
     html += '<div class="sheet-foot">3206 Palm Drive · Hosted by <b>Michael &amp; Vittoria Bean</b> · Sand and Stay</div>';
     listInner.innerHTML = html;
@@ -748,6 +766,50 @@
   if (q.get("view") === "list") setView("list");
   if (q.get("spot") && byId[q.get("spot")]) setTimeout(() => openSheet(q.get("spot")), 500);
   if (q.get("crawl") === "1") setTimeout(openPassport, 400);
+
+  /* ---------- v3 instant search ---------- */
+  const searchInput = document.getElementById("mapSearch");
+  const searchClear = document.getElementById("mapSearchClear");
+  const searchStatus = document.getElementById("mapSearchStatus");
+  function applySearch() {
+    searchQuery = searchInput ? searchInput.value : "";
+    const q = searchQuery.trim();
+    if (searchClear) searchClear.hidden = !q;
+    refreshMarkers();
+    renderList();
+    const n = filtered().length;
+    if (searchStatus) {
+      searchStatus.hidden = !q;
+      searchStatus.innerHTML = n
+        ? '<span><b>' + n + '</b> ' + (n === 1 ? "place matches" : "places match") + ' “' + esc(q) + '”</span>'
+        : '<span>No places match “' + esc(q) + '”</span><button type="button" data-search-reset>Reset</button>';
+    }
+    if (selectedId && selectedId !== "home" && byId[selectedId] && !inView(byId[selectedId])) closeSheet();
+    if (view === "map") { if (q) fitSpots(filtered(), { bottom: 100 }); else if (activeCat === "all") initialView(true); else fitSpots(filtered(), { bottom: 100 }); }
+  }
+  function clearSearch() {
+    if (searchInput) searchInput.value = "";
+    applySearch();
+  }
+  if (searchInput) {
+    searchInput.addEventListener("input", applySearch);
+    searchInput.addEventListener("keydown", e => { if (e.key === "Escape") { clearSearch(); searchInput.blur(); } if (e.key === "Enter") searchInput.blur(); });
+  }
+  if (searchClear) searchClear.addEventListener("click", () => { clearSearch(); if (searchInput) searchInput.focus(); });
+  document.addEventListener("click", e => { if (e.target.closest("[data-search-reset]")) clearSearch(); });
+
+  /* ---------- v3 Restaurants shortcuts (hero + sticky nav) ---------- */
+  function openRestaurants() {
+    clearSearch();
+    setCat("restaurants");
+    const appEl = document.getElementById("app");
+    if (appEl) window.scrollTo({ top: Math.max(0, appEl.getBoundingClientRect().top + window.scrollY - 4), behavior: "smooth" });
+    setTimeout(() => map.invalidateSize(), 350);
+  }
+  ["qaRestaurants", "navRestaurants"].forEach(id => {
+    const b = document.getElementById(id);
+    if (b) b.addEventListener("click", e => { e.preventDefault(); openRestaurants(); });
+  });
 
   window.FC_CONFETTI = confetti;
   window.FC = { map, markers, openSheet, closeSheet, setCat, setView, openPassport, closePassport, refreshMarkers, renderList, renderPassport,

@@ -17,6 +17,10 @@
     "label": "All"
   },
   {
+    "id": "restaurants",
+    "label": "Restaurants"
+  },
+  {
     "id": "golf",
     "label": "⛳ Public Golf"
   },
@@ -121,6 +125,11 @@
     "label": "Favorites",
     "color": "#C66353",
     "icon": "heart"
+  },
+  "restaurants": {
+    "label": "Restaurants",
+    "color": "#B4543A",
+    "icon": "utensils"
   }
 };
   window.FC_SPOTS = [
@@ -505,7 +514,8 @@
       "yearround"
     ],
     "primary": "food",
-    "hours": "Daily · Lunch & dinner (typically 11:30 AM–10:00 PM; brunch weekends)"
+    "hours": "Daily · Lunch & dinner (typically 11:30 AM–10:00 PM; brunch weekends)",
+    "keywords": "tacos seafood waterfront"
   },
   {
     "id": "dada",
@@ -557,7 +567,8 @@
       "yearround"
     ],
     "primary": "food",
-    "hours": "Wed–Sun · Dinner only (closed Mon & Tue)"
+    "hours": "Wed–Sun · Dinner only (closed Mon & Tue)",
+    "keywords": "greek mediterranean"
   },
   {
     "id": "garyrack",
@@ -608,7 +619,8 @@
       "yearround"
     ],
     "primary": "food",
-    "hours": "Daily · Lunch & dinner (dinner nightly from 5:00 PM)"
+    "hours": "Daily · Lunch & dinner (dinner nightly from 5:00 PM)",
+    "keywords": "italian pasta"
   },
   {
     "id": "lesorelle",
@@ -635,7 +647,8 @@
       "yearround"
     ],
     "primary": "food",
-    "hours": "Tue–Sun · Dinner from 5:00 PM (check Mon hours)"
+    "hours": "Tue–Sun · Dinner from 5:00 PM (check Mon hours)",
+    "keywords": "pizza italian pasta"
   },
   {
     "id": "amar",
@@ -661,7 +674,8 @@
       "yearround"
     ],
     "primary": "food",
-    "hours": "Daily · Dinner from 5:00 PM (Fri–Sun lunch)"
+    "hours": "Daily · Dinner from 5:00 PM (Fri–Sun lunch)",
+    "keywords": "mediterranean lebanese"
   },
   {
     "id": "wineroom",
@@ -714,7 +728,8 @@
       "yearround"
     ],
     "primary": "food",
-    "hours": "Daily · Dinner from 5:00 PM (reservations recommended)"
+    "hours": "Daily · Dinner from 5:00 PM (reservations recommended)",
+    "keywords": "steak steakhouse"
   },
   {
     "id": "sweetwater",
@@ -769,7 +784,8 @@
       "yearround"
     ],
     "primary": "food",
-    "hours": "Daily · Lunch & dinner (reserve sunset deck ahead)"
+    "hours": "Daily · Lunch & dinner (reserve sunset deck ahead)",
+    "keywords": "seafood waterfront"
   },
   {
     "id": "bananaboat",
@@ -847,7 +863,8 @@
       "yearround"
     ],
     "primary": "coffee",
-    "hours": "Daily · Morning & afternoon coffee hours"
+    "hours": "Daily · Morning & afternoon coffee hours",
+    "keywords": "coffee espresso"
   },
   {
     "id": "grelma",
@@ -873,7 +890,8 @@
       "yearround"
     ],
     "primary": "coffee",
-    "hours": "Tue–Sun · Morning & lunch (closed Mondays)"
+    "hours": "Tue–Sun · Morning & lunch (closed Mondays)",
+    "keywords": "italian bakery coffee pastry"
   },
   {
     "id": "sloans",
@@ -900,7 +918,8 @@
       "yearround"
     ],
     "primary": "coffee",
-    "hours": "Daily · Late morning through late evening"
+    "hours": "Daily · Late morning through late evening",
+    "keywords": "ice cream dessert"
   },
   {
     "id": "koco",
@@ -925,7 +944,8 @@
       "yearround"
     ],
     "primary": "coffee",
-    "hours": "Tue–Sun · Breakfast & lunch (closed Mondays)"
+    "hours": "Tue–Sun · Breakfast & lunch (closed Mondays)",
+    "keywords": "coffee bakery breakfast"
   },
   {
     "id": "sinful",
@@ -950,7 +970,8 @@
       "yearround"
     ],
     "primary": "coffee",
-    "hours": "Daily · 9:00 AM–4:00 PM"
+    "hours": "Daily · 9:00 AM–4:00 PM",
+    "keywords": "crepes coffee dessert"
   },
   {
     "id": "boardwalk",
@@ -977,7 +998,8 @@
       "yearround"
     ],
     "primary": "coffee",
-    "hours": "Daily · Afternoon & evening (check winter weekday hours)"
+    "hours": "Daily · Afternoon & evening (check winter weekday hours)",
+    "keywords": "ice cream gelato italian ice dessert"
   },
   {
     "id": "atlanticave",
@@ -1314,7 +1336,8 @@
       "yearround"
     ],
     "primary": "drinks",
-    "hours": "Tue–Sun · Afternoon & evening taproom hours"
+    "hours": "Tue–Sun · Afternoon & evening taproom hours",
+    "keywords": "brewery beer"
   },
   {
     "id": "nobo",
@@ -1338,7 +1361,8 @@
       "yearround"
     ],
     "primary": "drinks",
-    "hours": "Tue–Sun · Afternoon & evening taproom hours"
+    "hours": "Tue–Sun · Afternoon & evening taproom hours",
+    "keywords": "brewery beer"
   },
   {
     "id": "publix",
