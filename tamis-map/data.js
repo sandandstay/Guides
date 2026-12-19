@@ -1,9 +1,9 @@
-/* Tami’s Home · 10820 Tamis Trail, Wellington · Verified Digital Concierge Data (Sand and Stay) */
+/* The Tamis Hideaway · 10820 Tamis Trail, Wellington · Verified Digital Concierge Data (Sand and Stay) */
 (function () {
   "use strict";
   window.FC_HOME = {
   "id": "home",
-  "name": "Tami’s Home · Wellington Equestrian Villa",
+  "name": "The Tamis Hideaway · Wellington Equestrian Villa",
   "address": "10820 Tamis Trail, Wellington, FL 33449",
   "lat": 26.604151,
   "lng": -80.217704,
@@ -15,6 +15,10 @@
   {
     "id": "all",
     "label": "All"
+  },
+  {
+    "id": "restaurants",
+    "label": "Restaurants"
   },
   {
     "id": "equestrian",
@@ -62,6 +66,11 @@
   }
 ];
   window.FC_CAT_META = {
+  "restaurants": {
+    "label": "Restaurants",
+    "color": "#B4543A",
+    "icon": "utensils"
+  },
   "equestrian": {
     "label": "Equestrian & Polo",
     "color": "#6B4A2B",
@@ -138,9 +147,10 @@
     ],
     "lat": 26.60535,
     "lng": -80.215718,
-    "mins": 1,
-    "time": "1–3 min drive",
-    "mode": "drive",
+    "mins": 3,
+    "time": "3 min walk",
+    "walkable": true,
+    "mode": "walk",
     "price": "$$",
     "address": "10692 Tamis Trail, Lake Worth, FL 33449",
     "phone": "561-346-8960",
@@ -151,7 +161,8 @@
       "equestrian",
       "horses"
     ],
-    "primary": "equestrian"
+    "primary": "equestrian",
+    "keywords": "horses horse riding stable stables equestrian jumper hunter lessons boarding"
   },
   {
     "id": "flamingo",
@@ -177,7 +188,8 @@
       "horses",
       "family"
     ],
-    "primary": "equestrian"
+    "primary": "equestrian",
+    "keywords": "horses horse riding trail ride stable stables lessons equestrian"
   },
   {
     "id": "wellingtonintl",
@@ -205,7 +217,8 @@
       "wef"
     ],
     "primary": "equestrian",
-    "season": "Seasonal · WEF & dressage in winter"
+    "season": "Seasonal · WEF & dressage in winter",
+    "keywords": "horses horse show jumping wef winter equestrian festival dressage global dressage festival saturday night lights equestrian"
   },
   {
     "id": "polo",
@@ -234,7 +247,8 @@
       "family"
     ],
     "primary": "equestrian",
-    "season": "Seasonal · Dec 27, 2026 – May 2, 2027"
+    "season": "Seasonal · Dec 27, 2026 – May 2, 2027",
+    "keywords": "polo horses horse equestrian sunday polo international polo club lawn"
   },
   {
     "id": "peaceful",
@@ -264,7 +278,8 @@
     ],
     "primary": "parks",
     "crawl": 1,
-    "equestrianNote": 1
+    "equestrianNote": 1,
+    "keywords": "nature trails boardwalk birds wildlife walk equestrian trails"
   },
   {
     "id": "preserve",
@@ -292,7 +307,8 @@
       "family"
     ],
     "primary": "parks",
-    "crawl": 2
+    "crawl": 2,
+    "keywords": "nature trails wetlands wildlife observation tower birds"
   },
   {
     "id": "parkridge",
@@ -319,7 +335,8 @@
     ],
     "primary": "golf",
     "season": "Public · $40–$80 / 18 holes (Dec 1–Apr 30 standard)",
-    "rateNote": "Standard 18-hole rates Dec 1–Apr 30: $80.00 before 2:30 PM, $40.00 after 2:30 PM, plus sales tax (county site)."
+    "rateNote": "Standard 18-hole rates Dec 1–Apr 30: $80.00 before 2:30 PM, $40.00 after 2:30 PM, plus sales tax (county site).",
+    "keywords": "golf tee time greens public golf county"
   },
   {
     "id": "pbnational",
@@ -346,7 +363,8 @@
     ],
     "primary": "golf",
     "season": "Public · ~$34–$129 / 18 holes with cart (winter online rates)",
-    "rateNote": "Online booking rates checked Dec 19, 2026 (late Dec–Jan): 18 holes with cart about $34 late twilight to $129 peak morning; 9 holes about $54."
+    "rateNote": "Online booking rates checked Dec 19, 2026 (late Dec–Jan): 18 holes with cart about $34 late twilight to $129 peak morning; 9 holes about $54.",
+    "keywords": "golf tee time greens public golf"
   },
   {
     "id": "winston",
@@ -373,7 +391,8 @@
     ],
     "primary": "golf",
     "season": "Public · $45.95–$109.95 / December rates",
-    "rateNote": "Published December rates: $109.95 at 7 AM, $99.95 at noon, $75.95 at 2 PM, $45.95 at 4 PM; walking $79.95."
+    "rateNote": "Published December rates: $109.95 at 7 AM, $99.95 at noon, $75.95 at 2 PM, $45.95 at 4 PM; walking $79.95.",
+    "keywords": "golf tee time greens public golf"
   },
   {
     "id": "okeegolf",
@@ -400,7 +419,8 @@
     ],
     "primary": "golf",
     "season": "Public · $37.56–$78.87 / 18 holes (Dec 1–Apr 30 standard)",
-    "rateNote": "Standard 18-hole rates Dec 1–Apr 30: $78.87 before 2:30 PM, $37.56 after 2:30 PM, plus sales tax (county site)."
+    "rateNote": "Standard 18-hole rates Dec 1–Apr 30: $78.87 before 2:30 PM, $37.56 after 2:30 PM, plus sales tax (county site).",
+    "keywords": "golf tee time greens public golf county"
   },
   {
     "id": "madison",
@@ -427,7 +447,8 @@
     ],
     "primary": "golf",
     "season": "Public · ~$49–$99 / 18 holes (online, dynamic)",
-    "rateNote": "Dynamic pricing (online rates lower than walk-in). 18-hole online tee times checked Dec 19, 2026 for Dec 20–26: about $49–$99."
+    "rateNote": "Dynamic pricing (online rates lower than walk-in). 18-hole online tee times checked Dec 19, 2026 for Dec 20–26: about $49–$99.",
+    "keywords": "golf tee time greens public golf"
   },
   {
     "id": "chris",
@@ -450,7 +471,8 @@
     "tags": [
       "family"
     ],
-    "primary": "food"
+    "primary": "food",
+    "keywords": "greek restaurant dining dinner lunch gyros lamb mediterranean restaurants restaurant dining eat"
   },
   {
     "id": "rollatini",
@@ -473,7 +495,8 @@
     "tags": [
       "family"
     ],
-    "primary": "food"
+    "primary": "food",
+    "keywords": "italian restaurant dining dinner lunch pizza pasta seafood restaurants restaurant dining eat"
   },
   {
     "id": "emiliano",
@@ -497,7 +520,8 @@
     "tags": [
       "datenight"
     ],
-    "primary": "food"
+    "primary": "food",
+    "keywords": "italian restaurant dining dinner lunch pizza pasta risotto restaurants restaurant dining eat"
   },
   {
     "id": "kekes",
@@ -520,7 +544,8 @@
     "tags": [
       "family"
     ],
-    "primary": "food"
+    "primary": "food",
+    "keywords": "breakfast brunch pancakes restaurant dining restaurants restaurant dining eat"
   },
   {
     "id": "eggs",
@@ -543,7 +568,8 @@
     "tags": [
       "family"
     ],
-    "primary": "food"
+    "primary": "food",
+    "keywords": "breakfast brunch omelets restaurant dining diner restaurants restaurant dining eat"
   },
   {
     "id": "anna",
@@ -565,7 +591,8 @@
     "photo": "images/spots/anna.jpg",
     "desc": "Fresh pastries, croissants, breakfast sandwiches, and specialty coffee. Great for a slower morning.",
     "tags": [],
-    "primary": "coffee"
+    "primary": "coffee",
+    "keywords": "coffee bakery pastries breakfast cafe restaurants restaurant dining eat"
   },
   {
     "id": "delicias",
@@ -592,7 +619,8 @@
       "family",
       "secrets"
     ],
-    "primary": "coffee"
+    "primary": "coffee",
+    "keywords": "cuban bakery coffee sandwich breakfast lunch restaurant restaurants restaurant dining eat"
   },
   {
     "id": "dune",
@@ -615,7 +643,8 @@
     "tags": [
       "family"
     ],
-    "primary": "food"
+    "primary": "food",
+    "keywords": "beach seafood breakfast brunch restaurant dining oceanfront restaurants restaurant dining eat"
   },
   {
     "id": "alacruz",
@@ -639,7 +668,8 @@
     "tags": [
       "datenight"
     ],
-    "primary": "food"
+    "primary": "food",
+    "keywords": "argentinian argentine steakhouse steak restaurant dining dinner date night restaurants restaurant dining eat"
   },
   {
     "id": "kaluz",
@@ -663,7 +693,8 @@
     "tags": [
       "datenight"
     ],
-    "primary": "food"
+    "primary": "food",
+    "keywords": "american seafood steak restaurant dining dinner date night wellington green restaurants restaurant dining eat"
   },
   {
     "id": "oliveu",
@@ -687,7 +718,8 @@
     "tags": [
       "datenight"
     ],
-    "primary": "food"
+    "primary": "food",
+    "keywords": "mediterranean greek restaurant dining brunch lunch dinner restaurants restaurant dining eat"
   },
   {
     "id": "oceano",
@@ -711,7 +743,8 @@
     "tags": [
       "datenight"
     ],
-    "primary": "food"
+    "primary": "food",
+    "keywords": "seafood coastal restaurant dining dinner date night downtown lake worth restaurants restaurant dining eat"
   },
   {
     "id": "rustico",
@@ -735,7 +768,8 @@
     "tags": [
       "datenight"
     ],
-    "primary": "food"
+    "primary": "food",
+    "keywords": "italian restaurant dining dinner pasta date night downtown lake worth restaurants restaurant dining eat"
   },
   {
     "id": "devine",
@@ -759,7 +793,8 @@
     "tags": [
       "datenight"
     ],
-    "primary": "food"
+    "primary": "food",
+    "keywords": "bistro restaurant dining dinner date night restaurants restaurant dining eat"
   },
   {
     "id": "kontiki",
@@ -783,7 +818,8 @@
     "tags": [
       "datenight"
     ],
-    "primary": "food"
+    "primary": "food",
+    "keywords": "sushi thai raw bar wine cocktails restaurant dining dinner date night restaurants restaurant dining eat"
   },
   {
     "id": "gabriels",
@@ -806,7 +842,8 @@
     "tags": [
       "family"
     ],
-    "primary": "food"
+    "primary": "food",
+    "keywords": "breakfast brunch omelets crepes restaurant dining cafe restaurants restaurant dining eat"
   },
   {
     "id": "antojada",
@@ -830,7 +867,8 @@
     "tags": [
       "secrets"
     ],
-    "primary": "coffee"
+    "primary": "coffee",
+    "keywords": "coffee chocolate desserts peruvian cafe sweets treats"
   },
   {
     "id": "carmela",
@@ -851,7 +889,8 @@
     "photo": "images/spots/carmela.jpg",
     "desc": "A stylish, highly rated Wellington coffee shop for specialty lattes, cold brew, and breakfast croissants.",
     "tags": [],
-    "primary": "coffee"
+    "primary": "coffee",
+    "keywords": "coffee latte cafe"
   },
   {
     "id": "ledor",
@@ -872,7 +911,8 @@
     "photo": "images/spots/ledor.jpg",
     "desc": "A small neighborhood café with espresso drinks, croissant sandwiches, and breakfast treats.",
     "tags": [],
-    "primary": "coffee"
+    "primary": "coffee",
+    "keywords": "coffee cafe espresso breakfast"
   },
   {
     "id": "carews",
@@ -893,7 +933,8 @@
     "photo": "images/spots/carews.jpg",
     "desc": "An independent coffee shop with specialty lattes and pastries. A great downtown stop.",
     "tags": [],
-    "primary": "coffee"
+    "primary": "coffee",
+    "keywords": "coffee cafe lattes downtown lake worth"
   },
   {
     "id": "vincents",
@@ -916,7 +957,8 @@
     "tags": [
       "family"
     ],
-    "primary": "coffee"
+    "primary": "coffee",
+    "keywords": "bakery french pastries croissants coffee breakfast"
   },
   {
     "id": "pbbakery",
@@ -940,7 +982,8 @@
     "tags": [
       "secrets"
     ],
-    "primary": "coffee"
+    "primary": "coffee",
+    "keywords": "bakery pastries coffee breakfast"
   },
   {
     "id": "jupiterdonuts",
@@ -964,7 +1007,8 @@
     "tags": [
       "family"
     ],
-    "primary": "coffee"
+    "primary": "coffee",
+    "keywords": "donuts bakery coffee treats sweets breakfast"
   },
   {
     "id": "woodswalk",
@@ -985,7 +1029,8 @@
     "photo": "images/spots/woodswalk.jpg",
     "desc": "Full-service grocery, bakery, deli, and prepared meals.",
     "tags": [],
-    "primary": "essentials"
+    "primary": "essentials",
+    "keywords": "publix grocery groceries essentials supermarket"
   },
   {
     "id": "aldi",
@@ -1006,7 +1051,8 @@
     "photo": "images/spots/aldi.jpg",
     "desc": "Affordable groceries, snacks, and household basics.",
     "tags": [],
-    "primary": "essentials"
+    "primary": "essentials",
+    "keywords": "grocery groceries essentials supermarket"
   },
   {
     "id": "walmartnm",
@@ -1027,7 +1073,8 @@
     "photo": "images/spots/walmartnm.jpg",
     "desc": "Groceries and everyday essentials.",
     "tags": [],
-    "primary": "essentials"
+    "primary": "essentials",
+    "keywords": "walmart grocery groceries essentials"
   },
   {
     "id": "traderjoes",
@@ -1048,7 +1095,8 @@
     "photo": "images/spots/traderjoes.jpg",
     "desc": "Specialty groceries, snacks, flowers, and unique finds.",
     "tags": [],
-    "primary": "essentials"
+    "primary": "essentials",
+    "keywords": "trader joe grocery groceries essentials"
   },
   {
     "id": "publixtown",
@@ -1069,7 +1117,8 @@
     "photo": "images/spots/publixtown.jpg",
     "desc": "A convenient full-service grocery in Wellington.",
     "tags": [],
-    "primary": "essentials"
+    "primary": "essentials",
+    "keywords": "publix grocery groceries essentials supermarket"
   },
   {
     "id": "target",
@@ -1090,7 +1139,8 @@
     "photo": "images/spots/target.jpg",
     "desc": "Household supplies, toiletries, clothing, and baby items.",
     "tags": [],
-    "primary": "essentials"
+    "primary": "essentials",
+    "keywords": "target shopping essentials household"
   },
   {
     "id": "lion",
@@ -1114,7 +1164,8 @@
     "tags": [
       "family"
     ],
-    "primary": "explore"
+    "primary": "explore",
+    "keywords": "safari animals lions family kids"
   },
   {
     "id": "mall",
@@ -1137,7 +1188,8 @@
     "tags": [
       "family"
     ],
-    "primary": "explore"
+    "primary": "explore",
+    "keywords": "shopping mall wellington green"
   },
   {
     "id": "towncenter",
@@ -1161,7 +1213,8 @@
     "tags": [
       "family"
     ],
-    "primary": "explore"
+    "primary": "explore",
+    "keywords": "amphitheater events concerts town center"
   },
   {
     "id": "okeeheelee",
@@ -1187,7 +1240,8 @@
       "nature"
     ],
     "primary": "parks",
-    "crawl": 3
+    "crawl": 3,
+    "keywords": "park nature lakes kayak trails"
   },
   {
     "id": "lantanabeach",
@@ -1211,7 +1265,8 @@
       "family"
     ],
     "primary": "parks",
-    "crawl": 5
+    "crawl": 5,
+    "keywords": "beach ocean atlantic sand"
   },
   {
     "id": "lwbeach",
@@ -1234,7 +1289,8 @@
     "tags": [
       "family"
     ],
-    "primary": "parks"
+    "primary": "parks",
+    "keywords": "beach ocean atlantic pier"
   },
   {
     "id": "downtownlw",
@@ -1258,7 +1314,8 @@
     "tags": [
       "secrets"
     ],
-    "primary": "explore"
+    "primary": "explore",
+    "keywords": "downtown lake worth shopping art restaurants"
   },
   {
     "id": "cityplace",
@@ -1281,7 +1338,8 @@
     "tags": [
       "family"
     ],
-    "primary": "explore"
+    "primary": "explore",
+    "keywords": "shopping west palm beach"
   },
   {
     "id": "tigershark",
@@ -1305,7 +1363,8 @@
     "tags": [
       "family"
     ],
-    "primary": "explore"
+    "primary": "explore",
+    "keywords": "playground kids family park"
   },
   {
     "id": "villagepark",
@@ -1329,7 +1388,8 @@
     "tags": [
       "family"
     ],
-    "primary": "parks"
+    "primary": "parks",
+    "keywords": "park fields sports"
   },
   {
     "id": "mounts",
@@ -1357,7 +1417,8 @@
       "datenight"
     ],
     "primary": "parks",
-    "crawl": 4
+    "crawl": 4,
+    "keywords": "garden botanical nature"
   },
   {
     "id": "wrmc",
@@ -1380,7 +1441,8 @@
     "tags": [],
     "primary": "emergency",
     "emgGroup": "er",
-    "egroup": "er"
+    "egroup": "er",
+    "keywords": "hospital emergency er"
   },
   {
     "id": "eclw",
@@ -1403,7 +1465,8 @@
     "tags": [],
     "primary": "emergency",
     "emgGroup": "er",
-    "egroup": "er"
+    "egroup": "er",
+    "keywords": "emergency er"
   },
   {
     "id": "baptistuc",
@@ -1426,7 +1489,8 @@
     "tags": [],
     "primary": "emergency",
     "emgGroup": "urgent",
-    "egroup": "urgent"
+    "egroup": "urgent",
+    "keywords": "urgent care"
   },
   {
     "id": "mdnow",
@@ -1449,7 +1513,8 @@
     "tags": [],
     "primary": "emergency",
     "emgGroup": "urgent",
-    "egroup": "urgent"
+    "egroup": "urgent",
+    "keywords": "urgent care"
   },
   {
     "id": "walmartpharm",
@@ -1472,7 +1537,8 @@
     "tags": [],
     "primary": "emergency",
     "emgGroup": "pharmacy",
-    "egroup": "pharmacy"
+    "egroup": "pharmacy",
+    "keywords": "pharmacy"
   },
   {
     "id": "walgreens",
@@ -1495,7 +1561,8 @@
     "tags": [],
     "primary": "emergency",
     "emgGroup": "pharmacy",
-    "egroup": "pharmacy"
+    "egroup": "pharmacy",
+    "keywords": "pharmacy"
   },
   {
     "id": "publixpharm",
@@ -1518,7 +1585,8 @@
     "tags": [],
     "primary": "emergency",
     "emgGroup": "pharmacy",
-    "egroup": "pharmacy"
+    "egroup": "pharmacy",
+    "keywords": "pharmacy publix"
   },
   {
     "id": "mobil",
@@ -1542,7 +1610,8 @@
     "tags": [],
     "primary": "emergency",
     "emgGroup": "fuel",
-    "egroup": "fuel"
+    "egroup": "fuel",
+    "keywords": "gas fuel"
   },
   {
     "id": "exxon",
@@ -1566,7 +1635,8 @@
     "tags": [],
     "primary": "emergency",
     "emgGroup": "fuel",
-    "egroup": "fuel"
+    "egroup": "fuel",
+    "keywords": "gas fuel"
   },
   {
     "id": "soapy",
@@ -1590,7 +1660,8 @@
     "tags": [],
     "primary": "emergency",
     "emgGroup": "fuel",
-    "egroup": "fuel"
+    "egroup": "fuel",
+    "keywords": "car wash"
   }
 ];
 })();

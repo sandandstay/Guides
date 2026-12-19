@@ -1,4 +1,4 @@
-/* Tami’s Home · Wellington · Emergency & Essentials groups (100% static) */
+/* The Tamis Hideaway · Wellington · Emergency & Essentials groups (100% static) */
 (function () {
   "use strict";
   window.FC_EMERG_GROUPS = [

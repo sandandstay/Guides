@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#142B3C">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="description" content="Interactive Digital Concierge & Guest Map for Tami’s Home (10820 Tamis Trail, Wellington, FL 33449) — equestrian and polo, public golf courses, beach day planner, half-day adventures, dining, date nights, vacation upgrades, and local secrets.">
-<title>Tami’s Home · Wellington Digital Concierge &amp; Guest Map · Sand and Stay</title>
+<meta name="description" content="Interactive Digital Concierge & Guest Map for The Tamis Hideaway (10820 Tamis Trail, Wellington, FL 33449) — equestrian and polo, public golf courses, beach day planner, half-day adventures, dining, date nights, vacation upgrades, and local secrets.">
+<title>The Tamis Hideaway · Wellington Digital Concierge &amp; Guest Map · Sand and Stay</title>
 <link rel="icon" href="images/emblem.png">
 <link rel="apple-touch-icon" href="images/emblem.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,9 +25,9 @@
   <div class="welcome-inner">
     <div class="welcome-copy">
       <div class="concierge-pill"><span class="cp-dot"></span>Sand and Stay · Private Digital Concierge</div>
-      <div class="welcome-eyebrow"><span class="eyebrow-rule"></span>10820 Tamis Trail · Wellington, Florida<span class="eyebrow-rule"></span></div>
+      <div class="welcome-eyebrow"><span class="eyebrow-rule"></span>The Tamis Hideaway · Wellington, Florida<span class="eyebrow-rule"></span></div>
       <h1 class="welcome-title">Welcome to Wellington.<br><em>Your local concierge awaits.</em></h1>
-      <p class="welcome-sub">Curated personally by <b>Michael &amp; Vittoria Bean</b> for your stay at Tami’s Home — horse country &amp; Sunday polo, verified public golf, Atlantic beach days, romantic dinners, and effortless local routes.</p>
+      <p class="welcome-sub">Curated personally by <b>Michael &amp; Vittoria Bean</b> for your stay at The Tamis Hideaway — horse country &amp; Sunday polo, verified public golf, Atlantic beach days, romantic dinners, and effortless local routes.</p>
       <div class="lux-hero-utility">
         <button class="lux-util-link" id="qaSurprise" type="button">✦ Surprise Any Spot</button>
         <span class="lux-util-sep" aria-hidden="true">·</span>
@@ -38,6 +38,7 @@
     </div>
     <div class="lux-hero-actions" role="group" aria-label="Primary concierge actions">
       <button class="lux-hero-btn primary" id="qaExploreMap" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="10" r="3"/><path d="M12 2a8 8 0 0 0-8 8c0 5.4 8 12 8 12s8-6.6 8-12a8 8 0 0 0-8-8z"/></svg><span>Explore Map</span></button>
+      <button class="lux-hero-btn restaurants" id="qaRestaurants" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v8a2 2 0 0 0 4 0V3M9 11v10M16 3c-1.5 1.5-2 3.5-2 6 0 1.7.8 3 2 3v9"/></svg><span>Restaurants</span></button>
       <button class="lux-hero-btn" id="qaEquestrian" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20c0-6 3-10 8-10 2 0 3-2 3-4l3 2 2-1-1 3c1 2 1 5 0 7"/><path d="M8 20c0-3 1-5 3-6"/></svg><span>Equestrian &amp; Polo</span></button>
       <button class="lux-hero-btn forest" id="qaGolf" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v18M5 4h11l-2.5 4L16 12H5"/></svg><span>Public Golf</span></button>
       <a class="lux-hero-btn qa-guide" href="https://sandandstay.github.io/Guides/tamis/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>House Guidebook ↗</span></a>
@@ -47,7 +48,7 @@
 </header>
 
 <div id="app" class="explore">
-  <div id="map" aria-label="Interactive map of Wellington and Palm Beach County near Tami’s Home"></div>
+  <div id="map" aria-label="Interactive map of Wellington and Palm Beach County near The Tamis Hideaway"></div>
 
   <!-- Floating top bar -->
   <header id="topbar">
@@ -58,7 +59,7 @@
         </div>
         <div class="brand-text">
           <div class="brand-kicker">Sand and Stay · Digital Concierge</div>
-          <h1>Tami’s Home</h1>
+          <h1>The Tamis Hideaway</h1>
           <div class="brand-sub">10820 Tamis Trail · Wellington</div>
         </div>
       </div>
@@ -67,6 +68,13 @@
         <button class="seg-btn" id="viewList" role="tab" aria-selected="false">List</button>
       </div>
     </div>
+    <div class="map-search" id="mapSearchWrap" role="search">
+      <svg class="map-search-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
+      <input type="search" id="mapSearch" class="map-search-input" placeholder="Search restaurants, coffee, polo, beach…" aria-label="Search spots" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search">
+      <span class="map-search-count" id="mapSearchCount" aria-live="polite" hidden></span>
+      <button type="button" class="map-search-clear" id="mapSearchClear" aria-label="Clear search" hidden>&times;</button>
+    </div>
+    <div class="map-search-empty" id="mapSearchEmpty" hidden></div>
     <div class="chips" id="chips" role="tablist" aria-label="Categories"></div>
   </header>
 
@@ -80,7 +88,7 @@
 
   <!-- Map controls -->
   <div id="controls" class="controls">
-    <button class="ctl" id="ctlHome" aria-label="Re-center on Tami’s Home" title="10820 Tamis Trail">
+    <button class="ctl" id="ctlHome" aria-label="Re-center on The Tamis Hideaway" title="10820 Tamis Trail">
       <svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
     </button>
     <button class="ctl" id="ctlLoc" aria-label="Show my location" title="My location">
@@ -111,7 +119,7 @@
     <div class="passport-card booklet">
       <div class="passport-head">
         <div>
-          <div class="brand-kicker gold">Tami’s Home · Wellington &amp; Palm Beach</div>
+          <div class="brand-kicker gold">The Tamis Hideaway · Wellington &amp; Palm Beach</div>
           <h2 id="passportTitle">Nature Passport</h2>
         </div>
         <button class="sheet-close static" id="passportClose" aria-label="Close passport">
@@ -121,7 +129,7 @@
       <div class="passport-id">
         <svg class="pp-compass" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="26"/><circle cx="30" cy="30" r="20"/><path d="m30 12 5 18-5 18-5-18z"/><path d="m12 30 18-5 18 5-18 5z" class="lt"/></svg>
         <div>
-          <div class="pp-holder">Passport holder: <b>Guest of Tami’s Home</b></div>
+          <div class="pp-holder">Passport holder: <b>Guest of The Tamis Hideaway</b></div>
           <p class="passport-intro">Five nature stops near 10820 Tamis Trail: Peaceful Waters Sanctuary, Wellington Environmental Preserve, Okeeheelee Park, Mounts Botanical Garden, and Lantana Public Beach.</p>
         </div>
       </div>
@@ -138,7 +146,7 @@
         </div>
         <div class="cel-body">
           <b>Nature Passport Complete!</b>
-          <p>You collected all five Nature Passport stamps — thank you for exploring Wellington &amp; Palm Beach like a local during your stay at Tami’s Home.</p>
+          <p>You collected all five Nature Passport stamps — thank you for exploring Wellington &amp; Palm Beach like a local during your stay at The Tamis Hideaway.</p>
           <div class="cel-sign">— Michael &amp; Vittoria Bean · Sand and Stay</div>
           <button type="button" class="cel-replay" id="celReplay">Celebrate again ✨</button>
         </div>
@@ -167,6 +175,7 @@
 <nav class="guide-nav" id="guideNav" aria-label="Guide sections">
   <div class="guide-nav-inner">
     <a href="#app" data-jump="app">Map</a>
+    <button type="button" class="gnav-btn gnav-restaurants" id="navRestaurants">🍽 Restaurants</button>
     <a href="#sec-equestrian" data-jump="sec-equestrian">Equestrian &amp; Polo</a>
     <a href="#sec-golf" data-jump="sec-golf">Public Golf</a>
     <a href="#sec-datenight" data-jump="sec-datenight">Date Night</a>
@@ -253,7 +262,7 @@
     <div class="gsec-head">
       <div class="gsec-kicker"><span class="k-ico">✦</span>Bespoke Concierge Services</div>
       <h2 id="upgradesTitle">Vacation Upgrades</h2>
-      <p>Elevate your stay at Tami’s Home with in-home dining, pre-arrival stocking, wellness, or flexible check-out — arranged upon inquiry based on availability.</p>
+      <p>Elevate your stay at The Tamis Hideaway with in-home dining, pre-arrival stocking, wellness, or flexible check-out — arranged upon inquiry based on availability.</p>
     </div>
     <div class="upg-grid" id="upgGrid"></div>
     <div class="upg-inquiry-bar">
@@ -304,8 +313,8 @@
     <!-- Elevated Sand and Stay Returning Guest Privilege -->
     <div class="lux-return-card" id="sec-returning">
       <div class="lux-return-kicker">Sand and Stay · Returning Guest Privilege</div>
-      <h3>Return to Tami’s Home &amp; Save</h3>
-      <p>Loved your stay in Wellington’s horse country? Book your next stay back at Tami’s Home directly with us — no third-party platform service fees, plus an exclusive returning-guest discount.</p>
+      <h3>Return to The Tamis Hideaway &amp; Save</h3>
+      <p>Loved your stay in Wellington’s horse country? Book your next stay back at The Tamis Hideaway directly with us — no third-party platform service fees, plus an exclusive returning-guest discount.</p>
       <div class="lux-return-perks">
         <span>Zero Platform Service Fees</span>
         <span>Returning-Guest Discount</span>

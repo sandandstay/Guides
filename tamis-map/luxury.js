@@ -1,4 +1,4 @@
-/* Tami’s Home · Boutique Luxury Digital Concierge Features (Sand and Stay) */
+/* The Tamis Hideaway · Boutique Luxury Digital Concierge Features (Sand and Stay) */
 (function () {
   "use strict";
   const FC = window.FC;
@@ -19,6 +19,19 @@
     const el = $("app");
     if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
   });
+  function goRestaurants() {
+    const si = $("mapSearch");
+    if (si && si.value) { si.value = ""; si.dispatchEvent(new Event("input")); }
+    FC.setCat("restaurants");
+    const el = $("app");
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    const chip = document.querySelector('#chips .chip[data-cat="restaurants"]');
+    const row = document.getElementById("chips");
+    if (chip && row) setTimeout(() => row.scrollTo({ left: Math.max(0, chip.offsetLeft - 14), behavior: "smooth" }), 350);
+  }
+  if ($("qaRestaurants")) $("qaRestaurants").addEventListener("click", goRestaurants);
+  if ($("navRestaurants")) $("navRestaurants").addEventListener("click", goRestaurants);
+
   const navPassport = $("navPassport");
   if (navPassport) navPassport.addEventListener("click", () => FC.openPassport());
   const stripPassportBtn = $("stripPassportBtn");
@@ -270,7 +283,7 @@
     if (!grid) return;
     const list = window.FC_UPGRADES || [];
     grid.innerHTML = list.map(u => {
-      const subj = encodeURIComponent("Tami’s Home Concierge Inquiry: " + u.title);
+      const subj = encodeURIComponent("The Tamis Hideaway Concierge Inquiry: " + u.title);
       return '<article class="upg-card">' +
         '<div><span class="upg-badge">' + esc(u.badge) + '</span><h3>' + esc(u.title) + '</h3><p>' + esc(u.desc) + '</p></div>' +
         '<a class="upg-cta" href="mailto:hello@sandandstay.com?subject=' + subj + '">' + esc(u.cta) + ' ↗</a>' +
