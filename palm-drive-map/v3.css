@@ -688,3 +688,21 @@ body.is-list .subbar.emergency .emg-notice{display:none}
   .hero-sub-links{justify-content:flex-end;width:100%}
 }
 .emd-host-btn.wide{grid-column:1 / -1}
+
+/* ===== v3: Restaurants shortcut + instant search ===== */
+.qa.qa-rest{background:linear-gradient(135deg,#A34E36 0%,#B4543A 100%);color:#FAF6EE;border-color:rgba(223,196,146,.45)}
+.qa.qa-rest:hover{background:linear-gradient(135deg,#8F4230 0%,#A34E36 100%)}
+#navRestaurants{cursor:pointer;font-weight:700;color:#8F4230}
+.map-search{position:relative;display:flex;align-items:center;margin:10px 0 8px}
+.map-search .ms-ico{position:absolute;left:13px;width:17px;height:17px;fill:none;stroke:#8A6B37;stroke-width:1.9;stroke-linecap:round;pointer-events:none}
+.map-search input{width:100%;min-height:44px;padding:10px 46px 10px 38px;border-radius:999px;border:1px solid rgba(27,59,82,.16);background:#fff;color:#1B3B52;font-family:inherit;font-size:14.5px;outline:none;box-shadow:inset 0 1px 2px rgba(27,59,82,.05);-webkit-appearance:none;appearance:none}
+.map-search input::placeholder{color:#8A97A1}
+.map-search input:focus{border-color:#B59150;box-shadow:0 0 0 3px rgba(181,145,80,.18)}
+.map-search input::-webkit-search-cancel-button{display:none}
+.map-search .ms-clear{position:absolute;right:6px;width:36px;height:36px;border-radius:50%;border:none;background:#F1E9DA;color:#1B3B52;font-size:20px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.map-search .ms-clear[hidden]{display:none}
+.map-search-status{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 4px 8px;font-size:12.5px;color:#4B5E6C}
+.map-search-status[hidden]{display:none}
+.map-search-status button,.search-reset{min-height:36px;padding:6px 12px;border-radius:999px;border:1px solid rgba(27,59,82,.18);background:#fff;color:#1B3B52;font-family:inherit;font-size:12.5px;font-weight:600;cursor:pointer}
+.search-empty .search-reset{margin-top:10px;min-height:44px}
+.chip[data-cat="restaurants"]{font-weight:600}
