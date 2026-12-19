@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#1B3B52">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="description" content="Interactive Digital Concierge & Guest Map for Palm Drive (3206 Palm Drive, Delray Beach, FL 33483) — public golf courses, Atlantic Avenue dining, beaches, date nights, kid fun, and coastal local secrets.">
-<title>Palm Drive · Delray Beach Digital Concierge &amp; Guest Map · Sand and Stay</title>
+<meta name="description" content="Private Digital Concierge & Guest Map for Palm Drive (3206 Palm Drive, Delray Beach, FL 33483) — public golf courses, beach day planner, date night itineraries, half-day adventures, local events, and essentials.">
+<title>Palm Drive · Delray Beach Digital Concierge · Sand and Stay</title>
 <link rel="icon" href="images/emblem.png">
 <link rel="apple-touch-icon" href="images/emblem.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,26 +20,30 @@
 <link rel="stylesheet" href="v3.css">
 </head>
 <body>
+<!-- 1. Simplified, Boutique Coastal Luxury Hero -->
 <header class="welcome concierge-hero" id="welcome">
   <div class="welcome-inner">
     <div class="welcome-copy">
       <div class="concierge-pill"><span class="cp-dot"></span>Sand and Stay · Private Digital Concierge</div>
       <div class="welcome-eyebrow"><span class="eyebrow-rule"></span>3206 Palm Drive · Delray Beach, Florida<span class="eyebrow-rule"></span></div>
       <h1 class="welcome-title">Welcome to Delray Beach.<br><em>Your local concierge awaits.</em></h1>
-      <p class="welcome-sub">Curated personally by <b>Michael &amp; Vittoria Bean</b> for your stay at Palm Drive — verified public golf courses, Atlantic Avenue favorites, beaches, romantic date nights, kid fun, and local secrets.</p>
+      <p class="welcome-sub">Curated personally by <b>Michael &amp; Vittoria Bean</b> for your stay at Palm Drive — verified public golf courses, beach day planning, Atlantic Avenue favorites, half-day adventures, and local secrets.</p>
     </div>
-    <div class="quick-actions concierge-qa" role="group" aria-label="Concierge quick actions">
+
+    <div class="hero-actions-col"><div class="quick-actions concierge-qa hero-primary-qa" role="group" aria-label="Primary concierge actions">
+      <button class="qa qa-primary" id="qaExploreMap" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z"/><path d="M9 4v13.5M15 6.5V20"/></svg><span>Explore the Map</span></button>
       <button class="qa qa-golf" id="qaGolf" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v18M5 4h11l-2.5 4L16 12H5"/></svg><span>Public Golf</span></button>
-      <button class="qa qa-primary" id="qaSurpriseDate" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 7.8 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.3 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg><span>Surprise Date Night</span></button>
-      <button class="qa qa-coral" id="qaSurpriseKid" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.2 6.8 19l1-5.8-4.2-4.1 5.8-.8z"/></svg><span>Surprise Kid Fun</span></button>
-      <button class="qa" id="qaDatePlans" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 22h8M12 15v7M6 3h12l-1 6a5 5 0 0 1-10 0z"/></svg><span>Plan Date Night</span></button>
-      <button class="qa" id="qaSecrets" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="16.2 7.8 14.1 14.1 7.8 16.2 9.9 9.9"/></svg><span>Local Secrets</span></button>
-      <button class="qa" id="qaPassport" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 6.5 11h3L5 17h14l-4.5-6h3z"/><path d="M12 17v4"/></svg><span>Nature Passport</span><span class="qa-count" id="qaCrawlCount">0/5</span></button>
-      <button class="qa" id="qaPlan" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5 9 4.5l6 2 5-2v13l-5 2-6-2-5 2z"/><path d="M9 4.5v13M15 6.5v13"/></svg><span>Plan My Day</span></button>
-      <button class="qa" id="qaSaved" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 7.8 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.3 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg><span>Saved</span><span class="qa-count" id="qaFavCount" hidden>0</span></button>
-      <button class="qa" id="qaSurprise" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3.2"/></svg><span>Any Spot</span></button>
-      <a class="qa qa-guide" href="https://sandandstay.github.io/Guides/palm-drive/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>House Guidebook ↗</span></a>
+      <button class="qa" id="qaBeachPlanner" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17c2.5-2 5-2 7.5 0s5 2 7.5 0 3.5-1.5 5-1"/><circle cx="12" cy="9" r="3.5"/></svg><span>Beach Day Planner</span></button>
+      <button class="qa qa-coral" id="qaDateNight" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 7.8 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.3 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg><span>Date Night</span></button>
     </div>
+
+    <div class="hero-sub-links" role="navigation" aria-label="Quick concierge links">
+      <button class="hero-sub-link" id="qaHalfDay" type="button">Half-Day Adventures</button>
+      <button class="hero-sub-link" id="qaHappening" type="button">What’s Happening</button>
+      <button class="hero-sub-link" id="qaUpgrades" type="button">Vacation Upgrades</button>
+      <button class="hero-sub-link" id="qaSaved" type="button">Saved <span id="qaFavCount" hidden>0</span></button>
+      <a class="hero-sub-link" href="https://sandandstay.github.io/Guides/palm-drive/" target="_blank" rel="noopener">House Guidebook ↗</a>
+    </div></div>
   </div>
   <svg class="welcome-wave" viewBox="0 0 400 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 7c25-6 50-6 75 0s50 6 75 0 50-6 75 0 50 6 75 0 50-6 75 0 25 3 25 3"/></svg>
 </header>
@@ -55,7 +59,7 @@
           <svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
         </div>
         <div class="brand-text">
-          <div class="brand-kicker"><span class="kicker-full">Sand and Stay · Digital Concierge</span><span class="kicker-short">Sand and Stay</span></div>
+          <div class="brand-kicker">Sand and Stay<span class="kicker-ext"> · Digital Concierge</span></div>
           <h1>3206 Palm Drive</h1>
           <div class="brand-sub">Delray Beach · Coastal Palm Beach</div>
         </div>
@@ -70,7 +74,7 @@
 
   <div id="subBar" class="subbar" hidden></div>
 
-  <!-- Nature Passport floating pill -->
+  <!-- Compact Nature Passport floating pill on map -->
   <button id="crawlBtn" class="crawl-pill" aria-label="Open Nature Passport">
     <span class="crawl-ico"><svg viewBox="0 0 24 24"><path d="M12 3 6.5 11h3L5 17h14l-4.5-6h3z"/><path d="M12 17v4"/></svg></span>
     <span class="crawl-txt"><b>Nature Passport</b><small id="crawlMini">Passport · 0 of 5</small></span>
@@ -104,7 +108,7 @@
     <div class="sheet-scroll" id="sheetScroll"></div>
   </aside>
 
-  <!-- 5-Stop Nature Passport modal -->
+  <!-- 2. Refined 5-Stop Nature Passport modal (Celebration strictly at 5/5 only) -->
   <div id="passport" class="passport" role="dialog" aria-modal="true" aria-labelledby="passportTitle" hidden>
     <div class="passport-card booklet">
       <div class="passport-head">
@@ -120,7 +124,7 @@
         <svg class="pp-compass" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="26"/><circle cx="30" cy="30" r="20"/><path d="m30 12 5 18-5 18-5-18z"/><path d="m12 30 18-5 18 5-18 5z" class="lt"/></svg>
         <div>
           <div class="pp-holder">Passport holder: <b>Guest of Palm Drive</b></div>
-          <p class="passport-intro">Five coastal beaches, wetlands boardwalks, and Japanese gardens near 3206 Palm Drive: Delray Municipal Beach, Wakodahatchee Wetlands, Morikami Museum &amp; Japanese Gardens, Gumbo Limbo Nature Center, and Green Cay Nature Center &amp; Wetlands.</p>
+          <p class="passport-intro">Five coastal nature destinations near 3206 Palm Drive: Oceanfront Park Beach, Wakodahatchee Wetlands, Morikami Museum &amp; Japanese Gardens, Gumbo Limbo Nature Center, and Green Cay Nature Center &amp; Wetlands.</p>
         </div>
       </div>
       <div class="progress">
@@ -161,45 +165,161 @@
   <div id="toast" class="toast" hidden></div>
 </div>
 
-<!-- Curated guide navigation -->
+<!-- Clean, Logical Sticky Category Navigation -->
 <nav class="guide-nav" id="guideNav" aria-label="Guide sections">
   <div class="guide-nav-inner">
     <a href="#app" data-jump="app">Map</a>
-    <a href="#sec-golf" data-jump="sec-golf">⛳ Public Golf</a>
-    <a href="#sec-picks" data-jump="sec-picks">Local’s Picks</a>
+    <a href="#sec-golf" data-jump="sec-golf">⛳ Golf</a>
+    <a href="#sec-beach" data-jump="sec-beach">Beaches</a>
     <a href="#sec-datenight" data-jump="sec-datenight">Date Night</a>
-    <a href="#sec-dateplans" data-jump="sec-dateplans">Plan Date Night</a>
-    <a href="#sec-secrets" data-jump="sec-secrets">Local Secrets</a>
+    <a href="#sec-adventures" data-jump="sec-adventures">Half-Day</a>
+    <a href="#sec-happening" data-jump="sec-happening">This Week</a>
+    <a href="#sec-upgrades" data-jump="sec-upgrades">Upgrades</a>
     <a href="#plan" data-jump="plan">Plan My Day</a>
-    <a href="#sec-family" data-jump="sec-family">Kid Fun</a>
-    <a href="#sec-sunset" data-jump="sec-sunset">Beaches &amp; Sunsets</a>
-    <a href="#sec-drives" data-jump="sec-drives">Scenic Drives</a>
     <a href="#sec-emergency" data-jump="sec-emergency">Emergency</a>
   </div>
 </nav>
 
 <main class="guide" id="guide">
-  <div id="guideSections"></div>
-
-  <section class="gsec dateplans-sec" id="sec-dateplans" aria-labelledby="datePlansTitle">
-    <div class="gsec-head">
-      <div class="gsec-kicker"><span class="k-ico">✦</span>Curated Evenings Out</div>
-      <h2 id="datePlansTitle">Plan Date Night</h2>
-      <p>Three effortless evening itineraries from Palm Drive — pairing Pineapple Grove, Intracoastal sunsets, and Atlantic Avenue dining. Tap any stop for photos, price tier, Yelp reviews, and directions.</p>
-      <div class="dn-cta-row">
-        <button type="button" class="dn-spin-btn date" id="btnSpinDateSec">✨ Surprise Date Night</button>
-        <button type="button" class="dn-spin-btn kid" id="btnSpinKidSec">🎈 Surprise Kid Fun Activity</button>
+  <!-- Compact Nature Passport Strip (refined, non-dominant) -->
+  <section class="passport-strip" id="sec-passport-strip" aria-label="Nature Passport quick tracker">
+    <div class="ps-left">
+      <div class="ps-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 6.5 11h3L5 17h14l-4.5-6h3z"/><path d="M12 17v4"/></svg></div>
+      <div>
+        <div class="ps-kicker">Coastal Keepsake Challenge</div>
+        <div class="ps-title">Delray &amp; Palm Beach Nature Passport</div>
+        <div class="ps-sub">Collect 5 stamps across Oceanfront Park, Wakodahatchee, Morikami, Gumbo Limbo &amp; Green Cay.</div>
       </div>
     </div>
-    <div class="dn-tabs" id="dnTabs" role="tablist" aria-label="Date night itineraries"></div>
-    <div class="dn-steps" id="dnSteps"></div>
+    <div class="ps-right">
+      <div class="ps-dots" id="compactPassportDots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <span class="ps-count" id="compactPassportCount">0 of 5 stamped</span>
+      <button type="button" class="ps-btn" id="openPassportInline">Open Passport</button>
+    </div>
   </section>
 
+  <!-- Curated Sections (Public Golf, Local's Picks, Local Secrets, Kid Fun, Beaches & Sunsets) -->
+  <div id="guideSections"></div>
+
+  <!-- 5. Beach Day Planner -->
+  <section class="gsec" id="sec-beach" aria-labelledby="beachTitle">
+    <div class="gsec-head">
+      <div class="gsec-kicker"><span class="k-ico">☀</span>Tailored to 3206 Palm Drive</div>
+      <h2 id="beachTitle">Beach Day Planner</h2>
+      <p>Choose your vibe for the sand — verified beach access, parking details, restrooms &amp; showers, chair rentals, nearby coffee or lunch, and sunset picks.</p>
+    </div>
+    <div class="bp-tabs" id="beachTabs" role="tablist" aria-label="Select a beach"></div>
+    <div id="beachPanel" aria-live="polite"></div>
+  </section>
+
+  <!-- 4. Unified Date Night Experience (Browse Romantic Spots | Build Your Evening | Roll a Surprise) -->
+  <section class="gsec dateplans-sec" id="sec-datenight" aria-labelledby="dateNightTitle">
+    <div class="gsec-head">
+      <div class="gsec-kicker"><span class="k-ico">♥</span>Romantic Delray &amp; Coast</div>
+      <h2 id="dateNightTitle">Date Night Concierge</h2>
+      <p>Browse our favorite romantic dining and cocktail spots, follow a ready-made evening itinerary, or spin for a spontaneous date-night pick.</p>
+      <div class="dn-mode-bar" id="dnModeTabs" role="tablist" aria-label="Date night options">
+        <button type="button" class="dn-mode-btn active" role="tab" aria-selected="true" data-dn-mode="browse">Browse Romantic Spots</button>
+        <button type="button" class="dn-mode-btn" role="tab" aria-selected="false" data-dn-mode="plans">Build Your Evening (3 Itineraries)</button>
+        <button type="button" class="dn-mode-btn surprise-mode" data-dn-mode="surprise">✨ Surprise Date Night</button>
+      </div>
+    </div>
+
+    <div id="dnPaneBrowse">
+      <div class="ggrid" id="dnBrowseGrid"></div>
+    </div>
+
+    <div id="dnPanePlans" hidden>
+      <div class="dn-tabs" id="dnTabs" role="tablist" aria-label="Date night itineraries"></div>
+      <div class="dn-steps" id="dnSteps"></div>
+    </div>
+
+    <div style="text-align:center;margin-top:18px">
+      <button type="button" class="dn-spin-btn kid" id="btnSpinKidSec">🎈 Planning with kids? Spin Surprise Kid Fun</button>
+    </div>
+  </section>
+
+  <!-- 7. Half-Day Adventures -->
+  <section class="gsec" id="sec-adventures" aria-labelledby="advTitle">
+    <div class="gsec-head">
+      <div class="gsec-kicker"><span class="k-ico">✦</span>3–4 Hour Curated Routes</div>
+      <h2 id="advTitle">Half-Day Adventures</h2>
+      <p>Four effortless half-day loops from Palm Drive — destinations in exact visit order, realistic road drive times between stops, and suggested durations.</p>
+    </div>
+    <div class="bp-tabs" id="advTabs" role="tablist" aria-label="Half-day adventure routes"></div>
+    <div id="advPanel" aria-live="polite"></div>
+  </section>
+
+  <!-- 8. What's Happening This Week (Auto-expiring verified local events) -->
+  <section class="gsec" id="sec-happening" aria-labelledby="happeningTitle">
+    <div class="gsec-head">
+      <div class="gsec-kicker"><span class="k-ico">✦</span>Live Local Calendar</div>
+      <h2 id="happeningTitle">What’s Happening This Week</h2>
+      <p>Verified Delray Beach events and weekly staples near Palm Drive — dated events automatically expire once they pass, with direct links to official local calendars.</p>
+    </div>
+    <div class="ev-grid" id="happeningGrid"></div>
+    <div class="ev-cals">
+      <span class="ev-cals-lbl">Official Calendars:</span>
+      <div id="happeningCals" style="display:contents"></div>
+    </div>
+  </section>
+
+  <!-- 6. Vacation Upgrades Concierge -->
+  <section class="gsec" id="sec-upgrades" aria-labelledby="upgradesTitle">
+    <div class="gsec-head">
+      <div class="gsec-kicker"><span class="k-ico">✦</span>Bespoke Stay Enhancements</div>
+      <h2 id="upgradesTitle">Vacation Upgrades</h2>
+      <p>Make your week at Palm Drive feel effortless. Services below are arranged upon inquiry with trusted local partners — reach out early so we can coordinate availability for your dates.</p>
+    </div>
+    <div class="upg-grid">
+      <article class="upg-card">
+        <div>
+          <span class="upg-tag">Available Upon Inquiry</span>
+          <h3>Private Chef Dinner</h3>
+          <p>Enjoy a custom multi-course coastal dinner prepared right in Palm Drive’s kitchen or poolside — ideal for milestone birthdays, family nights, or a relaxed evening in.</p>
+        </div>
+      </article>
+      <article class="upg-card">
+        <div>
+          <span class="upg-tag">Available Upon Inquiry</span>
+          <h3>Pre-Arrival Grocery Stocking</h3>
+          <p>Send us your list ahead of arrival and we’ll coordinate local stocking so your favorite breakfast staples, snacks, and cold drinks are waiting when you unlock the door.</p>
+        </div>
+      </article>
+      <article class="upg-card">
+        <div>
+          <span class="upg-tag">Available Upon Inquiry</span>
+          <h3>In-Home Massage &amp; Wellness</h3>
+          <p>Unwind with a licensed mobile massage therapist right at the villa — solo sessions, couples massages, or afternoon recovery after golf and beach days.</p>
+        </div>
+      </article>
+      <article class="upg-card">
+        <div>
+          <span class="upg-tag">Available Upon Inquiry</span>
+          <h3>Celebration Packages</h3>
+          <p>Celebrating an anniversary, birthday, or girls’ getaway? Inquire about fresh coastal florals, custom desserts, or tasteful welcome setups arranged before check-in.</p>
+        </div>
+      </article>
+      <article class="upg-card">
+        <div>
+          <span class="upg-tag">Guesty App · Subject to Turnover</span>
+          <h3>Early Check-In &amp; Late Check-Out</h3>
+          <p>Want a few extra hours by the heated pool? Request optional stay upgrades like late check-out directly through the Guesty guest app, or message us to check turnover availability.</p>
+        </div>
+      </article>
+    </div>
+    <div class="upg-cta">
+      <p><b>How to inquire:</b> Message <b>Michael &amp; Vittoria Bean</b> directly through the platform you booked on (Airbnb, Vrbo, or direct) for the fastest coordination, or email us with your stay dates and request.</p>
+      <a href="mailto:hello@sandandstay.com?subject=Palm%20Drive%20Concierge%20Upgrade%20Inquiry">Inquire via Email ↗</a>
+    </div>
+  </section>
+
+  <!-- Full-Day Plan My Day (Preserved) -->
   <section class="gsec plan-sec" id="plan" aria-labelledby="planTitle">
     <div class="gsec-head">
-      <div class="gsec-kicker"><span class="k-ico" data-ico="compass"></span>Your personal concierge</div>
+      <div class="gsec-kicker"><span class="k-ico" data-ico="compass"></span>Full-day itineraries</div>
       <h2 id="planTitle">Plan My Day</h2>
-      <p>Pick a vibe — from a morning public golf round to an Atlantic Avenue stroll or Nature Passport adventure — and we’ll lay out a relaxed morning-to-evening itinerary.</p>
+      <p>Pick a full-day mood — from a morning public golf round to an Atlantic Avenue stroll or Nature Passport adventure.</p>
     </div>
     <div class="vibes" id="vibes" role="tablist" aria-label="Choose a vibe"></div>
     <div class="plan-out" id="planOut" aria-live="polite"></div>
@@ -209,6 +329,7 @@
 
   <section class="gsec" id="sec-happenings" aria-labelledby="hapTitle"></section>
 
+  <!-- Saved Favorites & Visited (Preserved) -->
   <section class="gsec saved-sec" id="saved" aria-labelledby="savedTitle">
     <div class="gsec-head">
       <div class="gsec-kicker"><span class="k-ico">♥</span>Your trip shortlist</div>
@@ -218,6 +339,7 @@
     <div class="ggrid" id="savedGrid"></div>
   </section>
 
+  <!-- Emergency & Essentials + 9. Exclusive Sand and Stay Returning Guest Benefit -->
   <section class="gsec emg-sec" id="sec-emergency" aria-labelledby="emgTitle">
     <div class="gsec-head">
       <div class="gsec-kicker"><span class="k-ico">✚</span>Practical &amp; peace of mind</div>
@@ -226,11 +348,17 @@
     </div>
     <div id="emgGroups" class="emg-groups"></div>
 
+    <!-- 9. Elevated Returning Guest Benefit -->
     <div class="book-direct-card">
-      <div class="bd-kicker">Returning Guest Perk · Palm Drive</div>
-      <h3>Love your stay at Palm Drive?</h3>
-      <p>Book your next Delray Beach getaway at Palm Drive directly with us to skip third-party service fees and enjoy a returning-guest discount.</p>
-      <a class="bd-btn" href="https://sandandstay.com" target="_blank" rel="noopener">Book Direct at sandandstay.com ↗</a>
+      <div class="bd-kicker">✦ Exclusive Sand and Stay Returning Guest Benefit ✦</div>
+      <h3>Come Back to Palm Drive — Direct</h3>
+      <p>As a past guest of Palm Drive, enjoy our exclusive returning-guest savings whenever you book your next Delray Beach escape back at this villa directly with us.</p>
+      <div class="bd-perks">
+        <span>✦ Returning-Guest Discount</span>
+        <span>✦ Zero Third-Party Platform Fees</span>
+        <span>✦ Direct Host Concierge with Michael &amp; Vittoria</span>
+      </div>
+      <a class="bd-btn" href="https://sandandstay.com" target="_blank" rel="noopener">Book Your Return Stay at sandandstay.com ↗</a>
     </div>
   </section>
 </main>
@@ -240,8 +368,51 @@
   <div>3206 Palm Drive · Delray Beach, FL 33483 · <a href="https://sandandstay.github.io/Guides/palm-drive/" target="_blank" rel="noopener">Digital House Guidebook ↗</a></div>
   <div>Hosted by <b>Michael &amp; Vittoria Bean</b></div>
   <div class="foot-brand">Sand and Stay · <a href="https://sandandstay.com" target="_blank" rel="noopener">sandandstay.com</a></div>
-  <p class="foot-note">Drive times and seasonal golf greens fees are approximate and subject to change — please confirm tee times and hours directly before heading out.</p>
+  <p class="foot-note">Drive times, hours, and seasonal golf greens fees are approximate and subject to change — please confirm tee times and hours directly before heading out.</p>
 </footer>
+
+<!-- 3. Persistent Emergency & Essentials Shortcut (Accessible from Anywhere) -->
+<button type="button" class="emg-float-btn" id="emgFloatBtn" aria-label="Open Emergency and Essentials">
+  <span class="ef-cross" aria-hidden="true">✚</span>
+  <span>Emergency &amp; Essentials</span>
+</button>
+
+<div id="emgModal" class="emg-modal" role="dialog" aria-modal="true" aria-labelledby="emgModalTitle" hidden>
+  <div class="emg-modal-backdrop" id="emgModalBackdrop"></div>
+  <div class="emg-drawer">
+    <div class="emd-head">
+      <div>
+        <div class="emd-kicker">3206 Palm Drive · Delray Beach</div>
+        <h3 id="emgModalTitle">Emergency &amp; Essentials</h3>
+      </div>
+      <button type="button" class="emd-close" id="emgModalClose" aria-label="Close Emergency & Essentials">
+        <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+
+    <div class="emd-911">
+      <b>Life-threatening emergency? Call 911.</b>
+      <div class="emd-911-acts">
+        <a href="tel:911">Call 911</a>
+        <a href="tel:18002221222">Poison Control</a>
+        <a href="tel:5612437800">Delray Police (Non-Emg)</a>
+      </div>
+    </div>
+
+    <div class="emd-hosts">
+      <div class="emd-hosts-title">Reach Your Hosts · Michael &amp; Vittoria Bean</div>
+      <p class="emd-platform-note">For questions, house issues, or the fastest response, please message us directly through the booking platform you booked on (Airbnb, Vrbo, or direct).</p>
+      <div class="emd-host-btns">
+        <a class="emd-host-btn" href="tel:5612518164"><small>Michael (Primary)</small><b>561-251-8164</b></a>
+        <a class="emd-host-btn" href="tel:7024662544"><small>Vittoria</small><b>702-466-2544</b></a>
+        <a class="emd-host-btn wide" href="mailto:hello@sandandstay.com"><small>Email</small><b>hello@sandandstay.com</b></a>
+      </div>
+    </div>
+
+    <div class="emd-sec-lbl">Nearest Hospital, Urgent Care, Pharmacy &amp; Groceries</div>
+    <div id="emgDrawerSpots"></div>
+  </div>
+</div>
 
 <div class="surprise" id="surprise" hidden aria-live="polite">
   <div class="surprise-card">
@@ -272,5 +443,6 @@
 <script src="v2.js"></script>
 <script src="v3.js"></script>
 <script src="concierge.js"></script>
+<script src="concierge-v2.js"></script>
 </body>
 </html>

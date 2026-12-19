@@ -40,12 +40,7 @@ h1,h2,h3,.brand h1{font-family:var(--serif)}
 
 /* top bar inside map: slimmer, brand + toggle + chips */
 #topbar{top:10px;background:rgba(250,246,238,.93);border-color:rgba(255,255,255,.75);border-radius:20px;padding:9px 0 8px}
-.top-row{padding:0 10px 8px 12px;gap:10px}
-@media (max-width:480px){
-  .top-row{gap:8px}
-  .brand-kicker{letter-spacing:.12em;font-size:8.5px}
-  .seg{margin-left:4px}
-}
+.top-row{padding:0 10px 8px 12px}
 .brand-mark{background:linear-gradient(145deg,var(--lake2),var(--lake));box-shadow:inset 0 0 0 1.5px rgba(181,145,80,.8);border-radius:12px;width:36px;height:36px}
 .brand-mark svg{fill:var(--gold-soft)}
 .brand-kicker{color:var(--earth2)}

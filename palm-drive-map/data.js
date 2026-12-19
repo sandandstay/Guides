@@ -150,7 +150,8 @@
     ],
     "season": "Public · Typical non-res. $120–$175 / 18 holes",
     "rateNote": "Non-resident 18-hole seasonal baseline $120–$175 (check tee times for current reopening & twilight rates)",
-    "primary": "golf"
+    "primary": "golf",
+    "hours": "Daily · Tee times from sunrise (check seasonal reopening schedule)"
   },
   {
     "id": "lakeviewgolf",
@@ -179,7 +180,8 @@
     ],
     "season": "Public · Typical ~$38–$60 / 18 holes",
     "rateNote": "Typical 18-hole executive greens fees ~$38–$60 (walking & twilight rates lower; seasonal)",
-    "primary": "golf"
+    "primary": "golf",
+    "hours": "Daily · 7:00 AM–6:00 PM (walkable 365 days/year)"
   },
   {
     "id": "linksboynton",
@@ -208,7 +210,8 @@
     ],
     "season": "Public · Typical $39–$69 (18) · $20–$39 (9)",
     "rateNote": "Typical 18-hole greens fees $39–$69; 9-hole family course ~$20–$39 (seasonal)",
-    "primary": "golf"
+    "primary": "golf",
+    "hours": "Daily · 6:30 AM–6:00 PM (seasonal tee times)"
   },
   {
     "id": "redreefgolf",
@@ -239,7 +242,8 @@
     ],
     "season": "Public · Typical ~$14–$26 / 9 holes",
     "rateNote": "Typical 9-hole greens fees ~$14–$26 (seasonal — check tee times)",
-    "primary": "golf"
+    "primary": "golf",
+    "hours": "Daily · 7:30 AM–dusk (9-hole executive)"
   },
   {
     "id": "bocagolf",
@@ -267,7 +271,8 @@
     ],
     "season": "Public · Summer ~$75 non-res. · Seasonal",
     "rateNote": "Summer 18-hole rates from ~$75 non-resident ($52 resident); winter & twilight rates vary seasonally",
-    "primary": "golf"
+    "primary": "golf",
+    "hours": "Daily · 7:00 AM–6:00 PM (seasonal tee times)"
   },
   {
     "id": "ospreypoint",
@@ -295,7 +300,8 @@
     ],
     "season": "Public · Standard $107 (18) · $54 (9)",
     "rateNote": "Standard 18-hole $107 · 9-hole $54 (+ tax; twilight & summer rates lower)",
-    "primary": "golf"
+    "primary": "golf",
+    "hours": "Daily · 7:00 AM–6:00 PM (27-hole county course)"
   },
   {
     "id": "delraybeach",
@@ -316,7 +322,6 @@
     "yelp": "https://www.yelp.com/biz/delray-beach-delray-beach",
     "photo": "images/spots/delraybeach.jpg",
     "desc": "Delray Beach’s wide, award-winning Atlantic shoreline right at the foot of Atlantic Avenue — soft golden sand, lifeguards, and easy coffee or lunch steps away.",
-    "crawl": 1,
     "tags": [
       "beach",
       "family",
@@ -324,7 +329,8 @@
       "yearround"
     ],
     "season": "Year-round · Paid metered parking",
-    "primary": "parks"
+    "primary": "parks",
+    "hours": "Daily · Sunrise to sunset (lifeguards 9:00 AM–5:00 PM)"
   },
   {
     "id": "gulfstream",
@@ -351,7 +357,8 @@
       "yearround"
     ],
     "season": "Year-round · Sunrise to sunset",
-    "primary": "parks"
+    "primary": "parks",
+    "hours": "Daily · Sunrise to sunset"
   },
   {
     "id": "atlanticdunes",
@@ -380,7 +387,8 @@
       "yearround"
     ],
     "season": "Year-round · Metered lot",
-    "primary": "parks"
+    "primary": "parks",
+    "hours": "Daily · 8:00 AM–dusk"
   },
   {
     "id": "oceanfront",
@@ -408,7 +416,9 @@
       "yearround"
     ],
     "season": "Year-round · Sunrise to 9 PM",
-    "primary": "parks"
+    "primary": "parks",
+    "crawl": 1,
+    "hours": "Daily · Sunrise to 9:00 PM"
   },
   {
     "id": "inlet",
@@ -436,7 +446,8 @@
       "yearround"
     ],
     "season": "Year-round · Free parking",
-    "primary": "parks"
+    "primary": "parks",
+    "hours": "Daily · Sunrise to sunset"
   },
   {
     "id": "spanishriver",
@@ -464,7 +475,8 @@
       "yearround"
     ],
     "season": "Year-round · 8 AM to sunset",
-    "primary": "parks"
+    "primary": "parks",
+    "hours": "Daily · 8:00 AM–sunset"
   },
   {
     "id": "deck84",
@@ -492,7 +504,8 @@
       "family",
       "yearround"
     ],
-    "primary": "food"
+    "primary": "food",
+    "hours": "Daily · Lunch & dinner (typically 11:30 AM–10:00 PM; brunch weekends)"
   },
   {
     "id": "dada",
@@ -517,7 +530,8 @@
       "datenight",
       "yearround"
     ],
-    "primary": "food"
+    "primary": "food",
+    "hours": "Daily · Dinner from 5:00 PM"
   },
   {
     "id": "selini",
@@ -542,7 +556,8 @@
       "datenight",
       "yearround"
     ],
-    "primary": "food"
+    "primary": "food",
+    "hours": "Wed–Sun · Dinner only (closed Mon & Tue)"
   },
   {
     "id": "garyrack",
@@ -566,7 +581,8 @@
       "family",
       "yearround"
     ],
-    "primary": "food"
+    "primary": "food",
+    "hours": "Daily · Lunch, dinner & weekend brunch"
   },
   {
     "id": "tramonti",
@@ -591,7 +607,8 @@
       "datenight",
       "yearround"
     ],
-    "primary": "food"
+    "primary": "food",
+    "hours": "Daily · Lunch & dinner (dinner nightly from 5:00 PM)"
   },
   {
     "id": "lesorelle",
@@ -617,7 +634,8 @@
       "family",
       "yearround"
     ],
-    "primary": "food"
+    "primary": "food",
+    "hours": "Tue–Sun · Dinner from 5:00 PM (check Mon hours)"
   },
   {
     "id": "amar",
@@ -642,7 +660,8 @@
       "datenight",
       "yearround"
     ],
-    "primary": "food"
+    "primary": "food",
+    "hours": "Daily · Dinner from 5:00 PM (Fri–Sun lunch)"
   },
   {
     "id": "wineroom",
@@ -668,7 +687,8 @@
       "datenight",
       "yearround"
     ],
-    "primary": "drinks"
+    "primary": "drinks",
+    "hours": "Daily · Afternoon & evening (check weekday opening times)"
   },
   {
     "id": "bourbon",
@@ -693,7 +713,8 @@
       "datenight",
       "yearround"
     ],
-    "primary": "food"
+    "primary": "food",
+    "hours": "Daily · Dinner from 5:00 PM (reservations recommended)"
   },
   {
     "id": "sweetwater",
@@ -719,7 +740,8 @@
       "datenight",
       "yearround"
     ],
-    "primary": "drinks"
+    "primary": "drinks",
+    "hours": "Daily · Dinner & cocktails from 5:00 PM"
   },
   {
     "id": "primecatch",
@@ -746,7 +768,8 @@
       "sunset",
       "yearround"
     ],
-    "primary": "food"
+    "primary": "food",
+    "hours": "Daily · Lunch & dinner (reserve sunset deck ahead)"
   },
   {
     "id": "bananaboat",
@@ -772,7 +795,8 @@
       "family",
       "yearround"
     ],
-    "primary": "food"
+    "primary": "food",
+    "hours": "Daily · 11:00 AM–10:00 PM (later Fri–Sat)"
   },
   {
     "id": "twogeorges",
@@ -798,7 +822,8 @@
       "family",
       "yearround"
     ],
-    "primary": "food"
+    "primary": "food",
+    "hours": "Daily · 11:00 AM–10:00 PM"
   },
   {
     "id": "glimmer",
@@ -821,7 +846,8 @@
     "tags": [
       "yearround"
     ],
-    "primary": "coffee"
+    "primary": "coffee",
+    "hours": "Daily · Morning & afternoon coffee hours"
   },
   {
     "id": "grelma",
@@ -846,7 +872,8 @@
       "secrets",
       "yearround"
     ],
-    "primary": "coffee"
+    "primary": "coffee",
+    "hours": "Tue–Sun · Morning & lunch (closed Mondays)"
   },
   {
     "id": "sloans",
@@ -872,7 +899,8 @@
       "datenight",
       "yearround"
     ],
-    "primary": "coffee"
+    "primary": "coffee",
+    "hours": "Daily · Late morning through late evening"
   },
   {
     "id": "koco",
@@ -896,7 +924,8 @@
       "family",
       "yearround"
     ],
-    "primary": "coffee"
+    "primary": "coffee",
+    "hours": "Tue–Sun · Breakfast & lunch (closed Mondays)"
   },
   {
     "id": "sinful",
@@ -920,7 +949,8 @@
       "family",
       "yearround"
     ],
-    "primary": "coffee"
+    "primary": "coffee",
+    "hours": "Daily · 9:00 AM–4:00 PM"
   },
   {
     "id": "boardwalk",
@@ -946,7 +976,8 @@
       "datenight",
       "yearround"
     ],
-    "primary": "coffee"
+    "primary": "coffee",
+    "hours": "Daily · Afternoon & evening (check winter weekday hours)"
   },
   {
     "id": "atlanticave",
@@ -972,7 +1003,8 @@
       "family",
       "yearround"
     ],
-    "primary": "explore"
+    "primary": "explore",
+    "hours": "Open daily · Shops & dining morning through late evening"
   },
   {
     "id": "pineapplegrove",
@@ -999,7 +1031,8 @@
       "datenight",
       "yearround"
     ],
-    "primary": "explore"
+    "primary": "explore",
+    "hours": "Open daily · Galleries & cafés mostly Tue–Sun"
   },
   {
     "id": "cornell",
@@ -1026,7 +1059,8 @@
       "datenight",
       "yearround"
     ],
-    "primary": "explore"
+    "primary": "explore",
+    "hours": "Wed–Sun · Daytime museum hours (closed Mon & Tue)"
   },
   {
     "id": "silverball",
@@ -1054,7 +1088,8 @@
       "datenight",
       "yearround"
     ],
-    "primary": "explore"
+    "primary": "explore",
+    "hours": "Daily · Late morning through late night"
   },
   {
     "id": "popstroke",
@@ -1080,7 +1115,8 @@
       "datenight",
       "yearround"
     ],
-    "primary": "explore"
+    "primary": "explore",
+    "hours": "Daily · 9:00 AM–11:00 PM (midnight Fri–Sat)"
   },
   {
     "id": "wakodahatchee",
@@ -1101,7 +1137,6 @@
     "yelp": "https://www.yelp.com/biz/wakodahatchee-wetlands-delray-beach-2",
     "photo": "images/spots/wakodahatchee.jpg",
     "desc": "A magical 3/4-mile elevated boardwalk over 50 acres of wetlands — spot herons, roseate spoonbills, turtles, and alligators up close for free.",
-    "crawl": 2,
     "tags": [
       "secrets",
       "family",
@@ -1109,7 +1144,9 @@
       "yearround"
     ],
     "season": "Year-round · 6 AM to 7 PM",
-    "primary": "parks"
+    "primary": "parks",
+    "crawl": 2,
+    "hours": "Daily · 6:00 AM–7:00 PM"
   },
   {
     "id": "morikami",
@@ -1132,7 +1169,6 @@
     "yelp": "https://www.yelp.com/biz/morikami-museum-and-japanese-gardens-delray-beach",
     "photo": "images/spots/morikami.jpg",
     "desc": "Sixteen serene acres of authentic Japanese stroll gardens, koi ponds, bonsai collections, and a lakeside café — one of South Florida’s most peaceful afternoons.",
-    "crawl": 3,
     "tags": [
       "secrets",
       "datenight",
@@ -1140,7 +1176,9 @@
       "yearround"
     ],
     "season": "Tue–Sun 10 AM–5 PM · Closed Mondays",
-    "primary": "explore"
+    "primary": "explore",
+    "crawl": 3,
+    "hours": "Tue–Sun · 10:00 AM–5:00 PM (closed Mondays)"
   },
   {
     "id": "gumbolimbo",
@@ -1162,14 +1200,15 @@
     "yelp": "https://www.yelp.com/biz/gumbo-limbo-nature-center-boca-raton",
     "photo": "images/spots/gumbolimbo.jpg",
     "desc": "Coastal hammock boardwalk, observation tower, butterfly gardens, and outdoor marine aquariums overlooking the Intracoastal in Boca Raton.",
-    "crawl": 4,
     "tags": [
       "secrets",
       "family",
       "yearround"
     ],
     "season": "Year-round · Suggested donation",
-    "primary": "parks"
+    "primary": "parks",
+    "crawl": 4,
+    "hours": "Tue–Sun · 9:00 AM–4:00 PM (check Mon boardwalk hours)"
   },
   {
     "id": "greencay",
@@ -1190,7 +1229,6 @@
     "yelp": "https://www.yelp.com/biz/green-cay-nature-center-boynton-beach",
     "photo": "images/spots/greencay.jpg",
     "desc": "1.5 miles of elevated wooden boardwalk winding through 100 acres of restored wetlands — quiet, uncrowded, and teeming with wading birds at sunrise or golden hour.",
-    "crawl": 5,
     "tags": [
       "secrets",
       "family",
@@ -1198,7 +1236,9 @@
       "yearround"
     ],
     "season": "Year-round · Sunrise to sunset",
-    "primary": "parks"
+    "primary": "parks",
+    "crawl": 5,
+    "hours": "Daily · Sunrise to sunset (nature center Wed–Sat)"
   },
   {
     "id": "bedners",
@@ -1224,7 +1264,8 @@
       "family",
       "yearround"
     ],
-    "primary": "explore"
+    "primary": "explore",
+    "hours": "Wed–Mon · 9:00 AM–5:00 PM (closed Tuesdays; seasonal u-pick)"
   },
   {
     "id": "schoolhouse",
@@ -1248,7 +1289,8 @@
       "family",
       "yearround"
     ],
-    "primary": "explore"
+    "primary": "explore",
+    "hours": "Tue–Sat · 10:00 AM–4:30 PM (closed Sun & Mon)"
   },
   {
     "id": "copperpoint",
@@ -1271,7 +1313,8 @@
     "tags": [
       "yearround"
     ],
-    "primary": "drinks"
+    "primary": "drinks",
+    "hours": "Tue–Sun · Afternoon & evening taproom hours"
   },
   {
     "id": "nobo",
@@ -1294,7 +1337,8 @@
     "tags": [
       "yearround"
     ],
-    "primary": "drinks"
+    "primary": "drinks",
+    "hours": "Tue–Sun · Afternoon & evening taproom hours"
   },
   {
     "id": "publix",
@@ -1320,7 +1364,8 @@
     "tags": [
       "yearround"
     ],
-    "primary": "essentials"
+    "primary": "essentials",
+    "hours": "Daily · 7:00 AM–10:00 PM"
   },
   {
     "id": "publixdelray",
@@ -1346,7 +1391,8 @@
     "tags": [
       "yearround"
     ],
-    "primary": "essentials"
+    "primary": "essentials",
+    "hours": "Daily · 7:00 AM–10:00 PM"
   },
   {
     "id": "traderjoes",
@@ -1372,7 +1418,8 @@
     "tags": [
       "yearround"
     ],
-    "primary": "essentials"
+    "primary": "essentials",
+    "hours": "Daily · 8:00 AM–9:00 PM"
   },
   {
     "id": "walgreens",
@@ -1398,7 +1445,8 @@
     "tags": [
       "yearround"
     ],
-    "primary": "emergency"
+    "primary": "emergency",
+    "hours": "Daily · Store & pharmacy hours vary (call pharmacy ahead)"
   },
   {
     "id": "mdnow",
@@ -1423,7 +1471,8 @@
     "tags": [
       "yearround"
     ],
-    "primary": "emergency"
+    "primary": "emergency",
+    "hours": "Daily · 8:00 AM–8:00 PM walk-in urgent care"
   },
   {
     "id": "bethesda",
@@ -1448,7 +1497,8 @@
     "tags": [
       "yearround"
     ],
-    "primary": "emergency"
+    "primary": "emergency",
+    "hours": "Open 24 hours · Hospital Emergency Room"
   }
 ];
 })();
