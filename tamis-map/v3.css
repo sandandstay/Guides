@@ -498,7 +498,7 @@ body.is-list .subbar.emergency .emg-notice{display:none}
   border: none;
   padding: 10px 12px;
 }
-/* Tami’s Home · Public Golf & Guidebook additions */
+/* The Tamis Hideaway · Public Golf & Guidebook additions */
 .qa.qa-golf{background:linear-gradient(135deg,#245A41 0%,#2D6A4F 100%);color:#FAF6EE;border-color:rgba(212,175,106,.45)}
 .qa.qa-golf:hover{background:linear-gradient(135deg,#1D4B35 0%,#245A41 100%)}
 .qa.qa-guide{background:rgba(250,246,238,.12);color:#FAF6EE;border-color:rgba(250,246,238,.28);text-decoration:none}
@@ -518,7 +518,7 @@ body.is-list .subbar.emergency .emg-notice{display:none}
 #qaPassport svg{stroke:#1B3B52 !important}
 #qaPassport .qa-count{background:#1B3B52 !important;color:#FAF6EE !important}
 
-/* Tami’s Home · mobile header polish: keep the eyebrow clear of the Map / List toggle on narrow screens */
+/* The Tamis Hideaway · mobile header polish: keep the eyebrow clear of the Map / List toggle on narrow screens */
 @media (max-width: 480px) {
   .top-row { gap: 8px; }
   .brand { min-width: 0; flex: 1 1 auto; }

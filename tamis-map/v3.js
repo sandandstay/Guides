@@ -1,4 +1,4 @@
-/* Tami’s Home · Wellington · Static Emergency & Essentials Renderer (100% GitHub Pages static, 0 API calls) */
+/* The Tamis Hideaway · Wellington · Static Emergency & Essentials Renderer (100% GitHub Pages static, 0 API calls) */
 (function () {
   "use strict";
   const FC = window.FC;

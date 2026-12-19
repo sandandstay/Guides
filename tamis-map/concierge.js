@@ -1,4 +1,4 @@
-/* Tami’s Home · Wellington · Sand and Stay Digital Concierge (Date Night plans, Surprise Date Night & Kid Fun pickers, Passport celebration) */
+/* The Tamis Hideaway · Wellington · Sand and Stay Digital Concierge (Date Night plans, Surprise Date Night & Kid Fun pickers, Passport celebration) */
 (function () {
   "use strict";
   const FC = window.FC;

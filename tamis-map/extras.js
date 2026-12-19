@@ -1,4 +1,4 @@
-/* Tami’s Home · Wellington · Boutique Digital Concierge Data (Sand and Stay) */
+/* The Tamis Hideaway · Wellington · Boutique Digital Concierge Data (Sand and Stay) */
 (function () {
   "use strict";
   window.FC_SECTIONS = [
@@ -597,7 +597,7 @@
         "id": "emiliano",
         "leg": "8 min drive",
         "stay": "60 min",
-        "note": "Celebrate the 19th hole with scratch-made Italian just 7 minutes from Tami’s Home."
+        "note": "Celebrate the 19th hole with scratch-made Italian just 7 minutes from The Tamis Hideaway."
       }
     ],
     "g": "https://www.google.com/maps/dir/10820+Tamis+Trail,+Wellington,+FL+33449/10120+Forest+Hill+Blvd%2C+Suite+190%2C+Wellington%2C+FL+33414/9191+Lantana+Rd%2C+Lake+Worth%2C+FL+33467/4115+S+State+Road+7%2C+Suite+Z%2C+Wellington%2C+FL+33449",
@@ -609,7 +609,7 @@
     "id": "chef",
     "title": "Private Chef Dinner",
     "badge": "Inquire to Arrange",
-    "desc": "Turn an evening poolside into a private dining experience with a local chef preparing a custom multi-course dinner or hibachi evening right at Tami’s Home. Advance notice required; subject to chef availability.",
+    "desc": "Turn an evening poolside into a private dining experience with a local chef preparing a custom multi-course dinner or hibachi evening right at The Tamis Hideaway. Advance notice required; subject to chef availability.",
     "cta": "Inquire about Private Chef"
   },
   {

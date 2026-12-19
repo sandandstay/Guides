@@ -1,4 +1,4 @@
-/* Tami’s Home · Wellington · Interactive Guest Map — Sand and Stay */
+/* The Tamis Hideaway · Wellington · Interactive Guest Map — Sand and Stay */
 (function () {
   "use strict";
   const HOME = window.FC_HOME;
@@ -121,7 +121,7 @@
   const markers = {};
   const homeIcon = L.divIcon({
     className: "marker-wrap", iconSize: [52, 52], iconAnchor: [26, 26],
-    html: '<div class="home-pin"><div class="pulse"></div><div class="pulse p2"></div><div class="core">' + svg("home") + '</div><div class="lbl">Tami’s Home</div></div>'
+    html: '<div class="home-pin"><div class="pulse"></div><div class="pulse p2"></div><div class="core">' + svg("home") + '</div><div class="lbl">The Tamis Hideaway</div></div>'
   });
   const homeMarker = L.marker([HOME.lat, HOME.lng], { icon: homeIcon, zIndexOffset: 1000, title: HOME.name }).addTo(map);
   homeMarker.on("click", () => openSheet("home"));
@@ -346,9 +346,9 @@
   function renderList() {
     const list = filtered();
     const catLabel = CATS.find(c => c.id === activeCat).label;
-    let html = '<div class="list-head"><h2>' + esc(activeCat === "all" ? "All places" : catLabel) + '</h2><span>' + list.length + ' places near Tami’s Home' + (searchQ ? ' matching “' + esc(searchQ) + '”' : '') + '</span></div>';
+    let html = '<div class="list-head"><h2>' + esc(activeCat === "all" ? "All places" : catLabel) + '</h2><span>' + list.length + ' places near The Tamis Hideaway' + (searchQ ? ' matching “' + esc(searchQ) + '”' : '') + '</span></div>';
     // home card
-    html += '<article class="card" data-id="home"><div class="thumb"><img loading="lazy" src="' + HOME.photo + '" alt="Tami’s Home pool at sunset"></div><div class="body"><div class="nm">Tami’s Home · Wellington Equestrian Villa</div><div class="meta"><span class="pill hl">Your home base</span></div><div class="ds">' + esc(HOME.desc) + '</div><div class="ad">' + esc(HOME.address) + '</div></div></article>';
+    html += '<article class="card" data-id="home"><div class="thumb"><img loading="lazy" src="' + HOME.photo + '" alt="The Tamis Hideaway pool at sunset"></div><div class="body"><div class="nm">The Tamis Hideaway · Wellington Equestrian Villa</div><div class="meta"><span class="pill hl">Your home base</span></div><div class="ds">' + esc(HOME.desc) + '</div><div class="ad">' + esc(HOME.address) + '</div></div></article>';
     if (activeCat === "favorites" && !list.length) {
       html += '<div class="empty-fav">' + svg("heart") + '<b>No favorites yet</b><span>Tap the heart on any place card to save it here. Your favorites stay on this device.</span></div>';
     }
@@ -370,7 +370,7 @@
       html += list.map(cardHtml).join("");
     }
     if (searchQ && !list.length) html += searchEmptyHtml();
-    html += '<div class="sheet-foot">Tami’s Home · 10820 Tamis Trail · Hosted by <b>Michael &amp; Vittoria Bean</b> · Sand and Stay</div>';
+    html += '<div class="sheet-foot">The Tamis Hideaway · 10820 Tamis Trail · Hosted by <b>Michael &amp; Vittoria Bean</b> · Sand and Stay</div>';
     listInner.innerHTML = html;
   }
   function searchEmptyHtml() {
@@ -415,7 +415,7 @@
   document.addEventListener("click", e => { if (e.target.closest("[data-search-reset]")) resetSearchAll(); });
 
   function winterHeadHtml() {
-    return '<div class="list-head"><h2>⛳ Public Golf Courses</h2><span>' + filtered().length + ' verified public courses near Tami’s Home</span></div>' +
+    return '<div class="list-head"><h2>⛳ Public Golf Courses</h2><span>' + filtered().length + ' verified public courses near The Tamis Hideaway</span></div>' +
       '<p class="sub-note">All five courses are open to the public with no private club membership required. Published greens fees vary by season — tap any course for verified rates, phone, Yelp reviews, and directions.</p>';
   }
   function emergNoticeHtml() {
@@ -432,7 +432,7 @@
       if (!grp.length) return;
       html += '<div class="list-group emg-group" id="emg-' + g.id + '"><h3>' + esc(g.label) + '</h3>' + grp.map(cardHtml).join("") + '</div>';
     });
-    html += '<div class="sheet-foot">Tami’s Home · 10820 Tamis Trail · Hosted by <b>Michael &amp; Vittoria Bean</b> · Sand and Stay</div>';
+    html += '<div class="sheet-foot">The Tamis Hideaway · 10820 Tamis Trail · Hosted by <b>Michael &amp; Vittoria Bean</b> · Sand and Stay</div>';
     return html;
   }
   listInner.addEventListener("click", e => {
@@ -535,7 +535,7 @@
       h += '<div style="margin-top:10px"><a class="act outline full" style="display:flex" href="https://sandandstay.com" target="_blank" rel="noopener">Planning a return trip? Book direct at sandandstay.com</a></div>';
     }
     if (!isHome) h += '<div class="gr-mount" id="grMount" data-spot="' + s.id + '"></div>';
-    h += '<div class="sheet-foot">Tami’s Home · 10820 Tamis Trail · Hosted by <b>Michael &amp; Vittoria Bean</b> · Sand and Stay</div>';
+    h += '<div class="sheet-foot">The Tamis Hideaway · 10820 Tamis Trail · Hosted by <b>Michael &amp; Vittoria Bean</b> · Sand and Stay</div>';
     h += '</div>';
     return h;
   }

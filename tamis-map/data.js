@@ -1,9 +1,9 @@
-/* Tami’s Home · 10820 Tamis Trail, Wellington · Verified Digital Concierge Data (Sand and Stay) */
+/* The Tamis Hideaway · 10820 Tamis Trail, Wellington · Verified Digital Concierge Data (Sand and Stay) */
 (function () {
   "use strict";
   window.FC_HOME = {
   "id": "home",
-  "name": "Tami’s Home · Wellington Equestrian Villa",
+  "name": "The Tamis Hideaway · Wellington Equestrian Villa",
   "address": "10820 Tamis Trail, Wellington, FL 33449",
   "lat": 26.604151,
   "lng": -80.217704,
