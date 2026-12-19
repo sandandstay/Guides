@@ -1,0 +1,534 @@
+/* 145 SE 8th Ave · Sand and Stay Digital Concierge · v3 */
+.winter-banner{display:flex;align-items:center;gap:12px;margin:14px auto 0;max-width:1180px;width:calc(100% - 28px);padding:12px 14px;border-radius:16px;
+  background:linear-gradient(120deg,#1B3B52 0%,#285473 60%,#2F523E 100%);color:#FAF6EE;text-decoration:none;box-shadow:0 8px 22px rgba(27,59,82,.18);border:1px solid rgba(181,145,80,.45);position:relative;overflow:hidden}
+.winter-banner::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 90% 10%,rgba(255,255,255,.14),transparent 45%);pointer-events:none}
+.wb-flake{width:30px;height:30px;flex:0 0 30px;fill:none;stroke:#E6D3A3;stroke-width:1.4;stroke-linecap:round}
+.wb-copy{display:flex;flex-direction:column;gap:2px;min-width:0}
+.wb-copy b{font-family:var(--serif,"Cormorant Garamond",serif);font-size:20px;font-weight:600;letter-spacing:.2px;line-height:1.15}
+.wb-copy small{font-size:12.5px;line-height:1.35;color:rgba(250,246,238,.88)}
+.wb-go{margin-left:auto;font-size:26px;color:#E6D3A3;line-height:1}
+@media (min-width:900px){.winter-banner{margin-top:18px;padding:14px 20px}.wb-copy b{font-size:23px}.wb-copy small{font-size:14px}}
+
+.subbar{position:absolute;left:0;right:0;z-index:650;display:flex;gap:8px;padding:8px 12px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  background:linear-gradient(180deg,rgba(250,246,238,.96),rgba(250,246,238,.86));backdrop-filter:blur(6px);border-bottom:1px solid rgba(181,145,80,.25)}
+.subbar::-webkit-scrollbar{display:none}
+.subbar[hidden]{display:none}
+.subbar.emergency{flex-direction:column;gap:6px;padding:8px 10px}
+.subscroll{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.subscroll::-webkit-scrollbar{display:none}
+.subchip{flex:0 0 auto;border:1px solid rgba(40,84,115,.28);background:#fff;color:#1B3B52;border-radius:999px;padding:7px 13px;font:600 12.5px/1 var(--sans,"DM Sans",sans-serif);cursor:pointer;white-space:nowrap;transition:background .2s,color .2s}
+.subchip.active{background:#1B3B52;color:#FAF6EE;border-color:#1B3B52}
+.subbar{top:var(--topbar-h,118px)}
+#app{--topbar-h:118px}
+
+.pill.season{background:#EEF3F6;color:#1B3B52;border:1px solid rgba(40,84,115,.25)}
+.pill.season.seasonal{background:#F7F0DF;color:#6B4E37;border-color:rgba(181,145,80,.45)}
+.wseason{margin:2px 0 6px}
+.gtag.winter-tag{background:rgba(27,59,82,.88);color:#FAF6EE}
+.gsub{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 12px;scrollbar-width:none}
+.gsub::-webkit-scrollbar{display:none}
+.winter-empty{grid-column:1/-1}
+.winter-empty .act{display:inline-flex;margin-top:10px}
+
+.emg-notice{border-radius:14px;padding:12px 14px;background:#FFF6F3;border:1.5px solid #B5564A;text-align:center;margin:0 0 12px}
+.emg-911 a{display:block;font-family:var(--serif,"Cormorant Garamond",serif);font-size:24px;font-weight:700;color:#9E2F25;text-decoration:none;letter-spacing:.4px}
+.emg-poison{margin-top:4px;font-size:14px;color:#6B4E37}
+.emg-poison a{color:#1B3B52;font-weight:700;text-decoration:underline}
+.subbar .emg-notice{margin:0;padding:7px 10px;border-radius:12px}
+.subbar .emg-911 a{font-size:19px}
+.subbar .emg-poison{font-size:12.5px;margin-top:1px}
+.nonemerg{background:#fff;border:1px solid rgba(107,78,55,.18);border-radius:14px;padding:10px 12px;margin:0 0 14px}
+.nonemerg-h{font:700 12px/1 var(--sans,"DM Sans",sans-serif);letter-spacing:1.2px;text-transform:uppercase;color:#8C6A4A;margin-bottom:6px}
+.nonemerg-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-top:1px dashed rgba(107,78,55,.18);text-decoration:none;color:#1B3B52}
+.nonemerg-row:first-of-type{border-top:0}
+.nonemerg-row span{display:flex;flex-direction:column;font-size:14px;font-weight:600}
+.nonemerg-row small{font-weight:400;color:#8C6A4A;font-size:11.5px}
+.nonemerg-row b{white-space:nowrap;color:#2F523E}
+.emg-group h3,.emg-g h3{font-family:var(--serif,"Cormorant Garamond",serif);color:#1B3B52}
+.emg-g{margin:0 0 18px}
+.emg-g h3{font-size:23px;margin:0 0 8px}
+.emg-row{display:flex;gap:12px;background:#fff;border:1px solid rgba(107,78,55,.14);border-radius:14px;padding:10px;margin:0 0 10px;box-shadow:0 3px 10px rgba(27,59,82,.05)}
+.emg-thumb{flex:0 0 96px;width:96px;height:80px;border:0;padding:0;border-radius:10px;overflow:hidden;background:#F5EFE4;cursor:pointer}
+.emg-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.emg-info{flex:1;min-width:0}
+.emg-name{border:0;background:none;padding:0;text-align:left;font-family:var(--serif,"Cormorant Garamond",serif);font-size:19px;font-weight:700;color:#1B3B52;cursor:pointer;line-height:1.15}
+.emg-addr{font-size:12.5px;color:#6B4E37;margin-top:2px}
+.emg-meta{display:flex;gap:12px;font-size:12.5px;margin-top:3px;color:#3E6650;font-weight:600}
+.emg-meta a{color:#1B3B52}
+.emg-note{font-size:12px;color:#6B4E37;margin-top:4px;line-height:1.35}
+.emg-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.emg-links a{font-size:12px;font-weight:600;padding:5px 9px;border-radius:999px;border:1px solid rgba(40,84,115,.25);color:#1B3B52;text-decoration:none;background:#FAF6EE}
+.gbtn{display:block;margin:6px auto 0;border:0;border-radius:999px;padding:12px 20px;background:#B5564A;color:#fff;font:700 14px var(--sans,"DM Sans",sans-serif);cursor:pointer}
+.sub-note{font-size:13px;color:#6B4E37;margin:-4px 0 12px}
+.list-view .emg-group .card, .list-view .emg-notice{scroll-margin-top:12px}
+.list-view .emg-group{scroll-margin-top:10px}
+
+/* Guest recommendations */
+.gr{margin-top:18px;padding:16px 14px;border-radius:16px;background:linear-gradient(180deg,#FFFDF8,#F7F1E5);border:1px solid rgba(181,145,80,.35)}
+.gr-kicker{font:700 11.5px/1 var(--sans,"DM Sans",sans-serif);letter-spacing:1.4px;text-transform:uppercase;color:#B59150}
+.gr-avg{display:flex;align-items:center;gap:6px;margin-top:6px;color:#1B3B52}
+.gr-avg b{font-family:var(--serif,"Cormorant Garamond",serif);font-size:22px}
+.gr-avg span{font-size:12.5px;color:#6B4E37}
+.gr-avg.none{font-size:13.5px;color:#6B4E37}
+.stars span{color:#D9CFBD;font-size:15px;letter-spacing:1px}
+.stars span.on{color:#B59150}
+.gr-label{font-size:12px;font-style:italic;color:#8C6A4A;margin:6px 0 8px}
+.gr-list{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-direction:column;gap:8px}
+.gr-list li{background:#fff;border-radius:12px;padding:9px 11px;border:1px solid rgba(107,78,55,.12)}
+.gr-top{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.gr-sent{font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:999px;background:#EAF0EC;color:#2F523E}
+.gr-sent.s-okay{background:#F7F0DF;color:#6B4E37}
+.gr-sent.s-no{background:#FBEAE6;color:#9E2F25}
+.gr-visit{font-size:11.5px;color:#6B4E37}
+.gr-list p{margin:5px 0 3px;font-size:14px;line-height:1.4;color:#2b2b2b}
+.gr-list small{font-size:11px;color:#8C6A4A}
+.gr-open,.gr-submit{border:0;border-radius:999px;padding:11px 18px;background:#2F523E;color:#fff;font:700 14px var(--sans,"DM Sans",sans-serif);cursor:pointer;width:100%}
+.gr-form{margin-top:10px}
+.gr-fl{display:block;font-size:12.5px;font-weight:700;color:#1B3B52;margin:10px 0 6px}
+.gr-fl small{font-weight:400;color:#8C6A4A}
+.gr-stars{display:flex;gap:4px}
+.gr-star{border:0;background:none;font-size:32px;line-height:1;color:#D9CFBD;cursor:pointer;padding:2px 4px}
+.gr-star.on{color:#B59150}
+.gr-seg{display:flex;gap:6px;flex-wrap:wrap}
+.gr-seg button{flex:1 1 auto;border:1px solid rgba(40,84,115,.28);background:#fff;border-radius:999px;padding:9px 10px;font:600 13px var(--sans,"DM Sans",sans-serif);color:#1B3B52;cursor:pointer}
+.gr-seg button.on{background:#1B3B52;color:#fff;border-color:#1B3B52}
+.gr-form textarea{width:100%;box-sizing:border-box;border:1px solid rgba(107,78,55,.25);border-radius:12px;padding:10px;font:400 14px var(--sans,"DM Sans",sans-serif);background:#fff;resize:vertical}
+.gr-hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.gr-privacy{font-size:11.5px;color:#8C6A4A;margin:8px 0}
+.gr-actions{display:flex;gap:8px}
+.gr-cancel{border:1px solid rgba(107,78,55,.3);background:#fff;border-radius:999px;padding:11px 16px;font:600 14px var(--sans,"DM Sans",sans-serif);color:#6B4E37;cursor:pointer}
+.gr-msg{font-size:13px;color:#9E2F25;margin-top:8px}
+.gr-msg:empty{display:none}
+.gr-thanks{padding:12px;border-radius:12px;background:#EAF0EC;color:#2F523E;font-size:14px}
+
+/* Guest favorites */
+.gfav-grid{display:grid;grid-template-columns:1fr;gap:14px}
+@media (min-width:720px){.gfav-grid{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1080px){.gfav-grid{grid-template-columns:repeat(3,1fr)}}
+.gfav-card{background:#fff;border:1px solid rgba(181,145,80,.3);border-radius:18px;padding:16px;box-shadow:0 6px 18px rgba(27,59,82,.06)}
+.gfav-card h3{margin:0 0 10px;font-family:var(--serif,"Cormorant Garamond",serif);font-size:23px;color:#1B3B52;font-weight:600}
+.gfav-empty{text-align:center;padding:14px 8px;border-radius:12px;background:#FAF6EE;border:1px dashed rgba(181,145,80,.5)}
+.gfav-orn{color:#B59150;font-size:18px}
+.gfav-empty p{margin:6px 0;font-size:14px;color:#6B4E37;line-height:1.4}
+.gfav-empty small{display:block;font-size:12px;color:#8C6A4A;margin-top:3px}
+.gfav-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.gfav-list button{display:flex;align-items:center;gap:10px;width:100%;border:0;background:#FAF6EE;border-radius:12px;padding:6px;cursor:pointer;text-align:left}
+.gfav-rank{font-family:var(--serif,"Cormorant Garamond",serif);font-size:22px;color:#B59150;width:20px;text-align:center}
+.gfav-list img{width:54px;height:44px;object-fit:cover;border-radius:8px}
+.gfav-nm{display:flex;flex-direction:column;font-weight:600;color:#1B3B52;font-size:14px}
+.gfav-nm small{font-weight:400;color:#6B4E37;font-size:12px}
+body.is-list .subbar.emergency .emg-notice{display:none}
+
+/* --- Verified updates: sidewalk disclaimer, Yelp buttons/pills, price tiers --- */
+.sidewalk-note {
+  margin: 12px 0 6px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  background: #FFF7E6;
+  border: 1px solid #E9C77B;
+  color: #5C4211;
+  font-size: 13.5px;
+  line-height: 1.45;
+  text-align: left;
+}
+.sidewalk-note b { color: #3D2A07; }
+.pill.yelp {
+  background: #FDF0EF;
+  color: #AF1A1A;
+  border: 1px solid rgba(175,26,26,0.22);
+  text-decoration: none;
+  font-weight: 600;
+}
+.pill.yelp:hover { background: #FBE1DF; }
+.act.yelp {
+  background: #C41200;
+  color: #fff;
+  border-color: #C41200;
+}
+.act.yelp:hover { background: #A30F00; }
+.actions.n4, .actions.n5 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+.gprice {
+  color: #2B4257;
+  font-weight: 600;
+}
+.g-yelp {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #FDF0EF;
+  color: #AF1A1A;
+  border: 1px solid rgba(175,26,26,0.22);
+  font-size: 11.5px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.g-yelp:hover { background: #FBE1DF; }
+.emg-btn.yelp {
+  background: #FDF0EF;
+  color: #AF1A1A;
+  border-color: rgba(175,26,26,0.25);
+}
+
+
+/* --- Boutique Sand and Stay Digital Concierge Upgrades --- */
+.concierge-hero {
+  background: radial-gradient(circle at 85% 15%, rgba(211,183,126,0.22), transparent 52%),
+              linear-gradient(165deg, #163246 0%, #1E445D 55%, #235068 100%);
+  color: #FAF6EE;
+}
+.concierge-hero .welcome-title,
+.concierge-hero .welcome-eyebrow,
+.concierge-hero .welcome-sub { color: #FAF6EE; }
+.concierge-hero .welcome-title em { color: #E4C88B; }
+.concierge-hero .welcome-sub { opacity: 0.92; max-width: 600px; }
+.concierge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 13px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.11);
+  border: 1px solid rgba(228,200,139,0.42);
+  color: #F3DFB0;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.concierge-pill .cp-dot {
+  width: 7px; height: 7px; border-radius: 50%; background: #E4C88B;
+}
+.concierge-qa {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+.concierge-qa .qa {
+  min-height: 44px;
+  background: rgba(255,255,255,0.12);
+  color: #FAF6EE;
+  border: 1px solid rgba(255,255,255,0.22);
+  backdrop-filter: blur(8px);
+}
+.concierge-qa .qa:hover { background: rgba(255,255,255,0.2); }
+.concierge-qa .qa svg { stroke: #F3DFB0; }
+.concierge-qa .qa.qa-primary {
+  background: #B8425B;
+  border-color: #D26078;
+  color: #fff;
+}
+.concierge-qa .qa.qa-primary svg { stroke: #fff; }
+.concierge-qa .qa.qa-coral {
+  background: #C98236;
+  border-color: #E4A65D;
+  color: #fff;
+}
+.concierge-qa .qa.qa-coral svg { stroke: #fff; }
+
+/* --- Photo-forward editorial location cards --- */
+.gcard {
+  overflow: hidden;
+  border-radius: 18px !important;
+  box-shadow: 0 8px 24px rgba(22, 42, 58, 0.08);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+.gcard:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(22, 42, 58, 0.13);
+}
+.gcard .gimg {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  height: auto !important;
+  overflow: hidden;
+}
+.gcard .gimg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(16,32,45,0.12) 0%, transparent 45%, rgba(16,32,45,0.28) 100%);
+  pointer-events: none;
+}
+.gcard .gimg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+.gcard:hover .gimg img { transform: scale(1.03); }
+.gimg-price {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 2;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(20, 38, 52, 0.84);
+  color: #F6E6C2;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  backdrop-filter: blur(6px);
+}
+.card .thumb {
+  width: 104px;
+  flex-basis: 104px;
+  height: 104px;
+  border-radius: 14px;
+  overflow: hidden;
+}
+.card .thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* --- Prominent Walking Safety Warning inside Sheet (before directions) --- */
+.walk-safety-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 14px 0 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #FFF4DC;
+  border: 1.5px solid #E3A93B;
+  color: #553808;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.walk-safety-banner .wsb-ico { font-size: 18px; line-height: 1.2; flex-shrink: 0; }
+.walk-safety-banner b { color: #3B2502; }
+
+/* --- Plan Date Night Section --- */
+.dateplans-sec {
+  background: linear-gradient(180deg, #FDF8F2 0%, #FAF2E8 100%);
+  border-top: 1px solid rgba(181,145,80,0.2);
+  border-bottom: 1px solid rgba(181,145,80,0.2);
+}
+.dn-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 14px;
+}
+.dn-spin-btn {
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: none;
+  font: 600 14px/1 "DM Sans", sans-serif;
+  cursor: pointer;
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(22,42,58,0.14);
+  transition: transform 0.16s ease, filter 0.16s ease;
+}
+.dn-spin-btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
+.dn-spin-btn.date { background: linear-gradient(135deg, #9C3D54, #C4536D); }
+.dn-spin-btn.kid { background: linear-gradient(135deg, #2C6E8F, #3E8E85); }
+.dn-tabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 4px 2px 12px;
+  justify-content: center;
+  -webkit-overflow-scrolling: touch;
+}
+.dn-tab {
+  min-height: 42px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(27,59,82,0.2);
+  background: #fff;
+  color: #1B3B52;
+  font: 600 13.5px/1.2 "DM Sans", sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.dn-tab.active {
+  background: #1B3B52;
+  color: #FAF6EE;
+  border-color: #1B3B52;
+}
+.dn-blurb {
+  text-align: center;
+  max-width: 580px;
+  margin: 0 auto 18px;
+  color: #4D5E6B;
+  font-size: 14.5px;
+}
+.dn-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+.dn-step {
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(27,59,82,0.1);
+  box-shadow: 0 8px 22px rgba(22,42,58,0.07);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s ease;
+}
+.dn-step:hover { transform: translateY(-2px); }
+.dn-step-img {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+.dn-step-img img { width: 100%; height: 100%; object-fit: cover; }
+.dn-step-num {
+  position: absolute;
+  top: 10px; left: 10px;
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  background: rgba(27,59,82,0.9);
+  color: #F3DFB0;
+  font: 700 12px/30px "DM Sans", sans-serif;
+  text-align: center;
+}
+.dn-step-body { padding: 14px 16px 16px; flex: 1; display: flex; flex-direction: column; }
+.dn-slot { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #9C3D54; margin-bottom: 4px; }
+.dn-slot span { color: #6B7B88; font-weight: 500; text-transform: none; letter-spacing: 0; }
+.dn-name { font: 700 20px/1.2 "Cormorant Garamond", serif; color: #163246; margin-bottom: 6px; }
+.dn-tip { font-size: 13.5px; color: #4A5A67; line-height: 1.45; margin: 0 0 12px; flex: 1; }
+.dn-links { display: flex; align-items: center; justify-content: space-between; font-size: 13px; font-weight: 600; color: #1B3B52; }
+
+/* --- Surprise Concierge Modal --- */
+.sp-modal[hidden] { display: none !important; }
+.sp-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.sp-modal.show { opacity: 1; }
+.sp-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 31, 44, 0.65);
+  backdrop-filter: blur(5px);
+}
+.sp-card {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  background: #FAF7F2;
+  border-radius: 22px;
+  padding: 20px 20px 22px;
+  box-shadow: 0 24px 60px rgba(10,22,33,0.38);
+  border: 1px solid rgba(181,145,80,0.3);
+  z-index: 1;
+}
+.sp-close {
+  position: absolute;
+  top: 14px; right: 14px;
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(27,59,82,0.16);
+  background: #fff;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.sp-close svg { width: 18px; height: 18px; stroke: #1B3B52; stroke-width: 2.2; fill: none; }
+.sp-kicker { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9C3D54; }
+.sp-title { font: 700 26px/1.15 "Cormorant Garamond", serif; color: #163246; margin: 2px 0 14px; }
+.sp-stage.sp-reveal { animation: spPop 0.36s cubic-bezier(.22,1,.36,1); }
+@keyframes spPop {
+  0% { opacity: 0; transform: scale(0.94) translateY(8px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+.sp-photo {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+.sp-photo img { width: 100%; height: 100%; object-fit: cover; }
+.sp-vibe {
+  position: absolute;
+  top: 10px; left: 10px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(22,50,70,0.88);
+  color: #F3DFB0;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+.sp-info h4 { font: 700 22px/1.2 "Cormorant Garamond", serif; color: #163246; margin: 0 0 6px; }
+.sp-meta { display: flex; align-items: center; justify-content: space-between; font-size: 13px; color: #526472; margin-bottom: 8px; }
+.sp-tip { font-size: 14px; color: #3D4E5B; line-height: 1.45; margin: 0 0 10px; }
+.sp-walk-warn {
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: #FFF4DC;
+  border: 1px solid #E3A93B;
+  color: #553808;
+  font-size: 12px;
+  line-height: 1.4;
+  margin-bottom: 8px;
+}
+.sp-actions { display: grid; grid-template-columns: 1fr 1.25fr; gap: 10px; margin-top: 14px; }
+.sp-btn {
+  min-height: 44px;
+  border-radius: 12px;
+  font: 600 13.5px/1.1 "DM Sans", sans-serif;
+  cursor: pointer;
+  border: none;
+  padding: 10px 12px;
+}
+/* Tami’s Home · Public Golf & Guidebook additions */
+.qa.qa-golf{background:linear-gradient(135deg,#245A41 0%,#2D6A4F 100%);color:#FAF6EE;border-color:rgba(212,175,106,.45)}
+.qa.qa-golf:hover{background:linear-gradient(135deg,#1D4B35 0%,#245A41 100%)}
+.qa.qa-guide{background:rgba(250,246,238,.12);color:#FAF6EE;border-color:rgba(250,246,238,.28);text-decoration:none}
+.qa.qa-guide:hover{background:rgba(250,246,238,.2)}
+.chip.golf-chip{border-color:rgba(45,106,79,.45);color:#23533D;background:#EEF6F1;font-weight:600}
+.chip.golf-chip.active{background:#2D6A4F;color:#FAF6EE;border-color:#2D6A4F}
+.golf-rate-banner{display:flex;gap:10px;align-items:flex-start;margin:12px 0;padding:11px 13px;border-radius:12px;background:#EEF6F1;border:1px solid rgba(45,106,79,.28);color:#1D4432;font-size:13.5px;line-height:1.45}
+.golf-rate-banner .grb-ico{font-size:17px;line-height:1.2;flex-shrink:0}
+.book-direct-card{margin:34px auto 0;max-width:780px;padding:24px 26px;border-radius:18px;background:linear-gradient(135deg,#1B3B52 0%,#244B66 100%);color:#FAF6EE;text-align:center;box-shadow:0 14px 36px rgba(27,59,82,.16)}
+.book-direct-card .bd-kicker{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#DFC492;font-weight:600;margin-bottom:6px}
+.book-direct-card h3{font-family:'Cormorant Garamond',Georgia,serif;font-size:28px;font-weight:600;margin:0 0 8px;color:#FAF6EE}
+.book-direct-card p{margin:0 auto 16px;max-width:560px;font-size:14.5px;line-height:1.55;color:rgba(250,246,238,.88)}
+.book-direct-card .bd-btn{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:999px;background:#C8A668;color:#142B3D;font-weight:700;font-size:14px;text-decoration:none}
+.book-direct-card .bd-btn:hover{background:#D8B87C}
+
+#qaPassport{background:#FAF6EE !important;color:#1B3B52 !important;border-color:rgba(212,175,106,.75) !important}
+#qaPassport svg{stroke:#1B3B52 !important}
+#qaPassport .qa-count{background:#1B3B52 !important;color:#FAF6EE !important}
+
+/* Tami’s Home · mobile header polish: keep the eyebrow clear of the Map / List toggle on narrow screens */
+@media (max-width: 480px) {
+  .top-row { gap: 8px; }
+  .brand { min-width: 0; flex: 1 1 auto; }
+  .brand-text { min-width: 0; overflow: hidden; }
+  .brand-kicker { white-space: normal; letter-spacing: .1em; font-size: 8.5px; line-height: 1.25; overflow-wrap: anywhere; }
+  .brand h1, .brand-sub { overflow: hidden; text-overflow: ellipsis; }
+  .seg { flex: 0 0 auto; position: relative; z-index: 2; }
+}
+@media (max-width: 360px) {
+  .brand-kicker { letter-spacing: .06em; font-size: 8px; }
+  .brand-mark { display: none; }
+}
+.qa-equestrian { }
