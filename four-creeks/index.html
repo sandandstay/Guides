@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1B2A3D">
+<meta name="description" content="Digital guest guidebook for Four Creeks Retreat by Sand and Stay, 159 Main St E, Girard, PA: house guide, interactive local map, Ice Cream Crawl, fishing, day plans and emergency info.">
+<meta name="robots" content="noindex">
+<title>Four Creeks Retreat · Digital Guidebook · Sand and Stay</title>
+<link rel="icon" href="./img/emblem.png">
+<link rel="apple-touch-icon" href="./img/emblem.png">
+<link rel="preload" href="./img/cover-front.jpg" as="image">
+<link rel="stylesheet" href="./style.css?v=1">
+</head>
+<body>
+
+<!-- ============ Top bar ============ -->
+<header class="topbar" id="topbar">
+  <a class="brand" href="#top" aria-label="Sand and Stay · back to top">
+    <img src="./img/emblem.png" alt="" width="44" height="23">
+    <span class="brand-txt"><b>Sand and Stay</b><small>Four Creeks Retreat</small></span>
+  </a>
+  <nav class="jump" id="jump" aria-label="Quick jump">
+    <a href="#map" data-jump="map">Interactive Map</a>
+    <a href="#house" data-jump="house">House Guide</a>
+    <a href="#explore" data-jump="explore">Explore</a>
+    <a href="#explore" data-jump="explore" data-filter="icecream">Ice Cream Crawl</a>
+    <a href="#explore" data-jump="explore" data-filter="fishing">Fishing</a>
+    <a href="#plans" data-jump="plans">Plan My Day</a>
+    <a href="#emergency" data-jump="emergency">Emergency</a>
+  </nav>
+</header>
+
+<main id="top">
+<!-- ============ Hero ============ -->
+<section class="hero" aria-labelledby="heroTitle">
+  <img class="hero-img" src="./img/cover-front.jpg" alt="The blue front exterior and garden of Four Creeks Retreat in Girard, Pennsylvania" width="1000" height="665" fetchpriority="high">
+  <div class="hero-shade"></div>
+  <div class="hero-body">
+    <div class="hero-eyebrow"><span></span>Sand and Stay · Guest Guidebook<span></span></div>
+    <h1 id="heroTitle">Four Creeks<br><em>Retreat</em></h1>
+    <p class="hero-sub">159 Main St E · Girard, PA<br>Walking distance to Elk Creek · Steelhead Alley · Lake Erie</p>
+    <div class="hero-chips" aria-label="The home">
+      <span>6 bedrooms</span><span>Sleeps 14</span><span>Hot tub · Adults only</span><span>Koi pond</span><span>Fish-cleaning station</span>
+    </div>
+    <div class="hero-cta">
+      <a class="btn btn-gold" href="https://four-creeks-map.netlify.app" target="_blank" rel="noopener">Explore the Map</a>
+      <a class="btn btn-ghost" href="#house">House Guide</a>
+    </div>
+  </div>
+  <svg class="hero-wave" viewBox="0 0 400 14" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8c25-6 50-6 75 0s50 6 75 0 50-6 75 0 50 6 75 0 50-6 75 0 50-6 75 0 25 3 25 3V14H0z"/></svg>
+</section>
+
+<!-- ============ Welcome ============ -->
+<section class="welcome wrap" aria-labelledby="welcomeTitle">
+  <div class="kicker">Welcome</div>
+  <h2 id="welcomeTitle">Welcome to Four Creeks Retreat</h2>
+  <p>Every home has a story, and Four Creeks is a particularly special one. Meet Kim and Gary Nishizaki, the owners of Four Creeks.</p>
+  <p>For Kim, Girard isn’t just a place on the map. It’s where her story began. After years of life’s winding paths, she felt drawn back to her hometown. What started as a return to her roots became what she describes as a God-led adventure. Kim has a love for real estate, an eye for charm and a genuine gift for hospitality, and she loves bringing out a home’s character through thoughtful decorating.</p>
+  <p>For Kim and Gary, Four Creeks was always about more than restoring a beautiful home. They envisioned a place where families could reunite, friends could gather, organizations could retreat and guests could find a little rest and restoration.</p>
+  <p>We’re Michael and Vittoria, your co-hosts, and we’re grateful to be part of helping Kim and Gary share this special home with you. Funny enough, we all happened to be in Italy at the exact same time and got to share a little time together there!</p>
+  <p>Whether you’re here for a fishing getaway, a family reunion, a retreat or simply some time away, we hope Four Creeks becomes a place where you can slow down, reconnect and make memories. As Kim and Gary envisioned, this is a home for reunion, retreat and restoration.</p>
+  <p>We’re so glad you’re here. Welcome to Four Creeks!</p>
+  <div class="owners">
+    <img src="./img/owners-hosts-italy.jpg" alt="Kim &amp; Gary Nishizaki with Michael &amp; Vittoria Bean in Italy" width="1500" height="1125" loading="lazy">
+    <p><b>Kim &amp; Gary Nishizaki</b> · Owners<br><b>Michael &amp; Vittoria Bean</b> · Your hosts, Sand and Stay</p>
+  </div>
+  <div class="signoff">Warmly,<br><b>Michael &amp; Vittoria Bean</b><small>Your hosts · Sand and Stay</small></div>
+</section>
+
+<!-- ============ At a glance ============ -->
+<section class="glance wrap" aria-label="At a glance">
+  <div class="glance-grid">
+    <div class="g-card">
+      <div class="g-ico" data-ico="pin"></div>
+      <div><small>Address</small><b>159 Main St E<br>Girard, PA 16417</b>
+        <div class="g-links"><a href="https://maps.apple.com/?daddr=159+Main+St+E,+Girard,+PA+16417" target="_blank" rel="noopener">Apple Maps</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=159+Main+St+E,+Girard,+PA+16417" target="_blank" rel="noopener">Google Maps</a><button class="copy-btn" type="button" data-copy="159 Main St E, Girard, PA 16417">Copy</button></div>
+      </div>
+    </div>
+    <div class="g-card">
+      <div class="g-ico" data-ico="key"></div>
+      <div><small>Check-In · 4:00 PM</small><b>Self check-in at the blue door marked 159</b><p>Straight ahead from the parking lot. Your personal entry code and arrival instructions are sent the day before check-in.</p></div>
+    </div>
+    <div class="g-card">
+      <div class="g-ico" data-ico="clock"></div>
+      <div><small>Check-Out</small><b>10:00 AM</b><p>Simply lock the door behind you. No check-out instructions.</p></div>
+    </div>
+    <div class="g-card">
+      <div class="g-ico" data-ico="wifi"></div>
+      <div><small>Wi-Fi</small>
+        <div class="wifi-line"><span class="wl">Network</span><b id="wifiNet">SPECTRUM FOUR CREEKS HOME</b><button class="copy-btn" type="button" data-copy-target="wifiNet">Copy</button></div>
+        <div class="wifi-line"><span class="wl">Password</span><b id="wifiPw">4Creeks#426</b><button class="copy-btn" type="button" data-copy-target="wifiPw">Copy</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Interactive map promo (near top) ============ -->
+<section class="wrap map-promo-top" id="map" aria-labelledby="mapPromoTitle">
+  <a class="mapcard" href="https://four-creeks-map.netlify.app" target="_blank" rel="noopener">
+    <div class="mapcard-img">
+      <img src="./img/creek-bridge.jpg" alt="A creek and bridge near Four Creeks Retreat" width="1000" height="665" loading="lazy">
+      <span class="mapcard-badge">57 local spots · Audited Dec 2026</span>
+    </div>
+    <div class="mapcard-body">
+      <div class="kicker">Your interactive guest map</div>
+      <h3 id="mapPromoTitle">Explore the Four Creeks Local Map</h3>
+      <p>Tap any pin for directions, real photos, hours, and seasonal notes — plus the interactive Ice Cream Crawl checklist.</p>
+      <ul class="mapcard-feats"><li>Walkable spots</li><li>Food &amp; coffee</li><li>Ice Cream Crawl</li><li>Wineries &amp; brews</li><li>Fishing &amp; creeks</li><li>Seasonal hours</li></ul>
+      <span class="btn btn-gold">Open the Interactive Map</span>
+    </div>
+  </a>
+</section>
+
+<!-- ============ House Guide ============ -->
+<section class="sec sec-alt" id="house" aria-labelledby="houseTitle">
+  <div class="wrap sec-head">
+    <div class="kicker">Around the home</div>
+    <h2 id="houseTitle">House Guide</h2>
+    <p>Everything you need to know about Four Creeks Retreat. Tap a card to open it.</p>
+  </div>
+  <div class="wrap">
+    <div class="home-photos" aria-label="Around Four Creeks Retreat">
+      <figure class="hp-wide"><img src="./img/living-room.jpg" alt="Living room at Four Creeks Retreat" width="1000" height="664" loading="lazy"><figcaption>Living room</figcaption></figure>
+      <figure><img src="./img/kitchen.jpg" alt="Kitchen at Four Creeks Retreat" width="1000" height="664" loading="lazy"><figcaption>Kitchen</figcaption></figure>
+      <figure><img src="./img/hot-tub.jpg" alt="Outdoor hot tub at Four Creeks Retreat" width="1000" height="667" loading="lazy"><figcaption>Hot tub · Adults only</figcaption></figure>
+      <figure><img src="./img/koi-pond.jpg" alt="Backyard koi pond at Four Creeks Retreat" width="1000" height="665" loading="lazy"><figcaption>Backyard koi pond</figcaption></figure>
+      <figure><img src="./img/dining.jpg" alt="Dining room at Four Creeks Retreat" width="1000" height="666" loading="lazy"><figcaption>Dining room</figcaption></figure>
+    </div>
+
+    <div class="acc" id="accordion">
+      <details class="acc-item" open>
+        <summary><span class="acc-ico" data-ico="clock"></span><span class="acc-t">Check-In &amp; Check-Out</span><span class="acc-x" aria-hidden="true"></span></summary>
+        <div class="acc-body">
+          <div class="times">
+            <div><small>Check-In</small><b>4:00 PM</b><span>Self check-in</span></div>
+            <div><small>Check-Out</small><b>10:00 AM</b><span>Lock the door behind you</span></div>
+          </div>
+          <p><b>Check-in:</b> Self check-in at the blue door marked 159, straight ahead from the parking lot. Your personal entry code and arrival instructions are sent to you the day before check-in. If the code doesn’t work, message us through the booking platform you booked through and we’ll help.</p>
+          <div class="checkout-note">
+            <b>No check-out instructions.</b>
+            <p>Simply lock the door behind you when you head out by 10:00 AM — there’s no need to message us when you leave.</p>
+            <p>If you have a moment, we’d appreciate you starting the dishwasher before you go — and that’s it.</p>
+          </div>
+          <p>Late check-out must be approved in advance. Late check-out and other upgrade options are available upon availability in the Guesty guest app.</p>
+        </div>
+      </details>
+
+      <details class="acc-item">
+        <summary><span class="acc-ico" data-ico="key"></span><span class="acc-t">Arrival, Parking &amp; Bedrooms</span><span class="acc-x" aria-hidden="true"></span></summary>
+        <div class="acc-body">
+          <figure class="fig-inline"><a href="./img/arrival-parking.jpg" target="_blank" rel="noopener"><img src="./img/arrival-parking.jpg" alt="Arrival and parking graphic: enter the designated parking lot behind the home and walk straight to the blue door at the back" width="1100" height="733" loading="lazy"></a><figcaption>Arrival &amp; parking · tap to view full size</figcaption></figure>
+          <p><b>Parking:</b> Use the designated parking lot behind the garage, which fits 5+ vehicles. Please do not park in front of the garage. Temporary loading is permitted on the side of the home.</p>
+          <p><b>Entry door:</b> Park in the designated parking lot, then walk straight ahead to the blue door marked 159. Please use this door when arriving and checking in.</p>
+          <figure class="fig-inline"><img src="./img/blue-door-159.jpg" alt="The blue guest entrance door marked 159 at the back of Four Creeks Retreat" width="800" height="1066" loading="lazy"><figcaption>Your entrance · the blue door marked 159</figcaption></figure>
+          <p><b>Bedrooms &amp; baths:</b> All six bedrooms are upstairs: two kings, three queens, one double, plus a sofa bed in the living room. There are 5 full baths, four of them private en-suites, plus a half bath on the main floor. Sleeps 14.</p>
+          <p><b>Baby essentials:</b> A Pack ’n Play and a high chair are ready for you in the closet of the Bear Creek room.</p>
+        </div>
+      </details>
+
+      <details class="acc-item">
+        <summary><span class="acc-ico" data-ico="pool"></span><span class="acc-t">Hot Tub · Adults Only</span><span class="acc-x" aria-hidden="true"></span></summary>
+        <div class="acc-body">
+          <figure class="fig-inline"><img src="./img/hot-tub.jpg" alt="The outdoor hot tub at Four Creeks Retreat" width="1000" height="667" loading="lazy"></figure>
+          <p>The large hot tub is located in the backyard and is <b>for adults only</b>.</p>
+          <p><b>Setup &amp; use:</b></p>
+          <ol class="steps">
+            <li>Unstrap the cover and lift it off (two people may be needed).</li>
+            <li>The hot tub should already be on and warming.</li>
+            <li>Adjust the temperature using the digital controls on the back side of the spa.</li>
+            <li>Control the jets using the small knobs.</li>
+          </ol>
+          <p>Please close and secure the cover after each use.</p>
+          <div class="warn"><b>Important:</b> Do not touch the large knobs under any circumstances. Turning the large knobs while the system is in use will cause the entire system to malfunction.</div>
+        </div>
+      </details>
+
+      <details class="acc-item">
+        <summary><span class="acc-ico" data-ico="fish"></span><span class="acc-t">Anglers &amp; Fish-Cleaning Station</span><span class="acc-x" aria-hidden="true"></span></summary>
+        <div class="acc-body">
+          <p>Four Creeks Retreat sits in the heart of Steelhead Alley, within walking distance of Elk Creek. A dedicated <b>fish-cleaning station (the fish-cleaning table by the garage)</b> is ready for your Lake Erie, Elk Creek, and Walnut Creek catches.</p>
+          <p>Please use the fish-cleaning table by the garage, and dispose of all fish remains in the designated bin only.</p>
+          <p>Anglers 16 and older need a Pennsylvania fishing license. A Lake Erie Permit, in addition to the license, is required to fish Lake Erie, Presque Isle Bay, and their tributaries, including Elk Creek and Walnut Creek. A trout permit is also required to fish for trout. A Combination Trout/Lake Erie Permit covers both. <a href="https://huntfish.pa.gov/" target="_blank" rel="noopener">Buy online from the PA Fish and Boat Commission</a>.</p>
+        </div>
+      </details>
+
+      <details class="acc-item">
+        <summary><span class="acc-ico" data-ico="tree"></span><span class="acc-t">Backyard, Koi Pond, Patio &amp; Fire Pit</span><span class="acc-x" aria-hidden="true"></span></summary>
+        <div class="acc-body">
+          <figure class="fig-inline"><img src="./img/backyard-deck.jpg" alt="Backyard deck at Four Creeks Retreat" width="1000" height="668" loading="lazy"></figure>
+          <div class="soft-alert"><b>Koi pond · safety:</b> The backyard koi pond is approximately five feet deep. Please supervise children around the pond at all times, and please do not feed the fish.</div>
+          <p><b>Patio, courtyard &amp; motorized canopy:</b> Because of wind and rain, the patio cushions are stored in the shed near the spa, and the courtyard cushions are in the storage trunk. The canopy remote is mounted on the wall by the back door. The canopy has a wind sensor and will automatically close if winds get too strong, as a safety precaution.</p>
+          <p><b>Fire pit:</b> The backyard has a fire pit for gathering under the stars.</p>
+          <p><b>Grill:</b> Please clean the gas grill after each use.</p>
+        </div>
+      </details>
+
+      <details class="acc-item">
+        <summary><span class="acc-ico" data-ico="tv"></span><span class="acc-t">TVs, Heating &amp; Air Conditioning</span><span class="acc-x" aria-hidden="true"></span></summary>
+        <div class="acc-body">
+          <p><b>TVs &amp; remotes:</b> Each TV has two remotes: #1 Power &amp; Volume and #2 Roku Remote — select Spectrum for cable. Please leave all remotes in the room noted on them.</p>
+          <p><b>Heating &amp; air conditioning:</b> A comfortable indoor temperature is 68–71°F. Additional space heaters are available in the closets if needed.</p>
+          <figure class="fig-inline"><img src="./img/fireplace.jpg" alt="Gas fireplace at Four Creeks Retreat" width="626" height="620" loading="lazy" style="max-height:420px;object-fit:cover"><figcaption>Gas fireplace</figcaption></figure>
+        </div>
+      </details>
+
+      <details class="acc-item">
+        <summary><span class="acc-ico" data-ico="wifi"></span><span class="acc-t">Wi-Fi</span><span class="acc-x" aria-hidden="true"></span></summary>
+        <div class="acc-body">
+          <div class="wifi-grid">
+            <div class="wifi-box"><div><small>Network</small><b id="wifiNet2">SPECTRUM FOUR CREEKS HOME</b></div><button class="copy-btn" type="button" data-copy-target="wifiNet2">Copy</button></div>
+            <div class="wifi-box"><div><small>Password</small><b id="wifiPw2">4Creeks#426</b></div><button class="copy-btn" type="button" data-copy-target="wifiPw2">Copy</button></div>
+          </div>
+          <p>Can’t connect? Message us through the booking platform you booked through and we’ll help.</p>
+        </div>
+      </details>
+
+      <details class="acc-item">
+        <summary><span class="acc-ico" data-ico="trash"></span><span class="acc-t">Trash &amp; Recycling</span><span class="acc-x" aria-hidden="true"></span></summary>
+        <div class="acc-body">
+          <p>Please bag all trash, including recyclables, and place the bags inside the designated outdoor trash bin. Please do not leave loose trash or bags outside the bin. If you’re staying on a Thursday, we’d appreciate you returning the bin to its designated trash area after collection.</p>
+        </div>
+      </details>
+
+      <details class="acc-item">
+        <summary><span class="acc-ico" data-ico="rules"></span><span class="acc-t">House Rules</span><span class="acc-x" aria-hidden="true"></span></summary>
+        <div class="acc-body">
+          <ul class="rules">
+            <li><b>Hot tub · adults only</b><span>The large hot tub is for adults only. Please close and secure the cover after each use. Do not touch the large knobs under any circumstances.</span></li>
+            <li><b>Anglers</b><span>Please use the fish-cleaning table by the garage, and dispose of all fish remains in the designated bin only.</span></li>
+            <li><b>Koi pond</b><span>The backyard koi pond is approximately five feet deep. Please supervise children around the pond at all times, and please do not feed the fish.</span></li>
+            <li><b>Quiet hours</b><span>Quiet hours are 10:00 PM to 7:00 AM, with no loud music, out of respect for neighbors.</span></li>
+            <li><b>Guests &amp; events</b><span>Approved family reunions, group stays, and retreats are welcome. Unauthorized parties and events are prohibited. All visiting and overnight guests must be registered before check-in, up to 14 overnight guests. Daytime visitors need approval in advance.</span></li>
+            <li><b>Smoking</b><span>No smoking indoors. Outdoor smoking is allowed in designated areas only.</span></li>
+            <li><b>Pets</b><span>Small pets may be allowed with prior approval and a $150 pet fee. Please send a photo of your pet before booking.</span></li>
+            <li><b>Parking</b><span>Park in the designated lot behind the garage, which fits at least 5 vehicles. Please do not park in front of the garage.</span></li>
+            <li><b>Grill</b><span>Please clean the gas grill after each use.</span></li>
+            <li><b>Exterior cameras</b><span>Exterior security cameras are in place for safety.</span></li>
+            <li><b>Check-in &amp; check-out</b><span>Check-in is 4:00 PM. Check-out is 10:00 AM.</span></li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="acc-item">
+        <summary><span class="acc-ico" data-ico="help"></span><span class="acc-t">If Something Isn’t Working or Is Missing</span><span class="acc-x" aria-hidden="true"></span></summary>
+        <div class="acc-body">
+          <p>Please message us through the booking platform you booked through right away and include a photo if you can. We’ll help take care of it.</p>
+          <p>If there is a water leak or an electrical problem, please call us right away and we’ll help.</p>
+        </div>
+      </details>
+    </div>
+
+    <!-- Questions -->
+    <div class="contact" id="contact">
+      <img class="contact-photo" src="./img/hosts.jpg" alt="Michael &amp; Vittoria Bean" width="1000" height="1008" loading="lazy">
+      <div class="kicker light">Your hosts · Sand and Stay</div>
+      <h3>Questions During Your Stay?</h3>
+      <p class="contact-note">For the fastest response, we prefer you reach out through the booking platform you booked through (Airbnb, Vrbo, or direct), since more of our team is monitoring it.</p>
+      <div class="contact-btns">
+        <a class="cbtn" href="tel:5612518164"><small>Michael (Primary)</small><b>561-251-8164</b></a>
+        <a class="cbtn" href="tel:7024662544"><small>Vittoria</small><b>702-466-2544</b></a>
+        <a class="cbtn cbtn-wide" href="mailto:hello@sandandstay.com"><small>Email</small><b>hello@sandandstay.com</b></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Explore ============ -->
+<section class="sec" id="explore" aria-labelledby="exploreTitle">
+  <div class="wrap sec-head">
+    <div class="kicker">Local favorites</div>
+    <h2 id="exploreTitle">Explore Girard, Elk Creek &amp; Lake Erie</h2>
+    <p>Welcome! We’re so happy to have you staying with us in historic Girard, in the heart of Steelhead Alley. Here are some of our favorite places, with directions from Four Creeks Retreat. For all 57 spots, open the interactive map.</p>
+    <p><a class="btn btn-gold" href="https://four-creeks-map.netlify.app" target="_blank" rel="noopener">Open the Interactive Map · four-creeks-map.netlify.app</a></p>
+  </div>
+  <div class="filters-wrap" id="filtersWrap">
+    <div class="filters" id="filters" role="tablist" aria-label="Filter places by category"></div>
+  </div>
+  <div class="wrap">
+    <div class="list-meta"><span id="listCount"></span><span class="legend"><i class="lg-home"></i> From Four Creeks Retreat</span></div>
+    <div id="crawlBanner" class="crawl-banner" hidden>
+      <div class="cb-k">A Four Creeks signature</div>
+      <h3>The Four Creeks Ice Cream Crawl</h3>
+      <p><b>Seasonal · May through end of September only.</b> Build your own tasting tour through five of our favorite local ice cream spots, from house gelato on Main Street to a 1950s drive-in across the Ohio line. Check off stops with the interactive checklist on the <a href="https://four-creeks-map.netlify.app" target="_blank" rel="noopener">interactive map</a>.</p>
+      <p><b>Winter guests:</b> when the stands close, try Mama Bears Coffee &amp; Gelato (weekdays, year-round), Godfrey Run Farm Market (through New Year’s), or Niagara Creamery in Erie.</p>
+    </div>
+    <div id="spotList" class="spot-list" aria-live="polite"></div>
+    <aside class="advice">
+      <div class="kicker">A little local advice</div>
+      <ul>
+        <li>Full Circle Winery, just a few doors down, is open Thursday and Friday evenings, 4–9 PM.</li>
+        <li>Steelhead typically run up the Lake Erie tributaries from October through April. Respect posted boundaries and private property along the creeks.</li>
+        <li>Seasonal businesses and attractions change hours through the year, so please check before you go.</li>
+        <li>Pharmacy hours can differ from store hours, so please call before making a special trip.</li>
+        <li>Don’t hesitate to ask us if you need a recommendation. We are always happy to help!</li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ Plan My Day ============ -->
+<section class="sec sec-alt" id="plans" aria-labelledby="plansTitle">
+  <div class="wrap sec-head">
+    <div class="kicker">Curated itineraries</div>
+    <h2 id="plansTitle">Plan My Day</h2>
+    <p>Relaxed days around Girard, Elk Creek, and the Lake Erie shoreline. Tap any stop to see it in the list above.</p>
+  </div>
+  <div class="wrap plans" id="planList"></div>
+</section>
+
+<!-- ============ Emergency ============ -->
+<section class="sec" id="emergency" aria-labelledby="emgTitle">
+  <div class="wrap sec-head">
+    <div class="kicker">In case of emergency</div>
+    <h2 id="emgTitle">Emergency Contacts &amp; Home Safety</h2>
+  </div>
+  <div class="wrap emg-block">
+    <div class="emg-banner">
+      <div class="emg-911">IN AN EMERGENCY, CALL <a href="tel:911">911</a>.</div>
+      <p>For police, fire, or medical emergencies, call 911.</p>
+    </div>
+    <div class="emg-grid">
+      <div class="emg-item"><small>Hospital &amp; emergency room · about 30 min</small><b>UPMC Hamot</b><p>201 State St, Erie, PA 16550 · <a href="tel:8148776000">814-877-6000</a><br>Emergency rooms open 24 hours</p></div>
+      <div class="emg-item"><small>Hospital &amp; emergency room · about 30 min</small><b>AHN Saint Vincent Hospital</b><p>232 W 25th St, Erie, PA 16544 · <a href="tel:8144525000">814-452-5000</a><br>Emergency rooms open 24 hours</p></div>
+      <div class="emg-item"><small>Urgent care · about 15 min</small><b>UPMC-GoHealth Urgent Care – Erie West</b><p>5008 W Ridge Rd, Erie, PA 16506 · <a href="tel:8142286063">814-228-6063</a><br>Daily 8 AM–8 PM</p></div>
+      <div class="emg-item"><small>Police, non-emergency</small><b>Girard Borough Police</b><p><a href="tel:8148687911">814-868-7911</a></p><b style="margin-top:8px">Pennsylvania State Police</b><p><a href="tel:8147749611">814-774-9611</a><br>For emergencies, always call 911</p></div>
+      <div class="emg-item"><small>Poison control</small><b><a href="tel:18002221222">1-800-222-1222</a></b></div>
+      <div class="emg-item"><small>Safety in the home</small><b>Provided for you</b><p>A fire extinguisher, smoke and carbon monoxide detectors, and a first aid kit are provided in the home. The backyard koi pond is approximately 5 ft deep, so please supervise children around it at all times.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Book Direct ============ -->
+<section class="sec book" id="book" aria-labelledby="bookTitle">
+  <div class="wrap">
+    <div class="book-card">
+      <div class="kicker light">Next time</div>
+      <h2 id="bookTitle">Come Back to Four Creeks Retreat &amp; Save</h2>
+      <p>Loved your stay at Four Creeks Retreat? Planning a return trip? Book direct at <a href="https://sandandstay.com" target="_blank" rel="noopener">sandandstay.com</a> and mention you’re a returning guest for a special discount on your next stay here at Four Creeks Retreat — with zero third-party platform fees.</p>
+      <p class="book-small">We pass our direct-booking savings on to you. Direct bookings also include free early check-in, as early as 2:00 PM, subject to availability and when the same-day turnover allows it.</p>
+      <p class="book-small">Loved your time here? A review on the platform you booked through helps future guests discover this home, and it means the world to us.</p>
+      <a class="btn btn-gold" href="https://sandandstay.com" target="_blank" rel="noopener">Book Direct at sandandstay.com</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <img src="./img/emblem.png" alt="" width="72" height="37" loading="lazy">
+  <p class="foot-thanks">Thank you for staying with us.</p>
+  <p>We hope you love your time in Girard and along Elk Creek, and come back to see us again.</p>
+  <p><b>Four Creeks Retreat</b> · 159 Main St E, Girard, PA 16417</p>
+  <p>Owned by Kim &amp; Gary Nishizaki · Hosted by <b>Michael &amp; Vittoria Bean</b></p>
+  <p class="foot-brand">Sand and Stay · <a href="https://sandandstay.com" target="_blank" rel="noopener">sandandstay.com</a></p>
+  <p class="foot-note">Travel times are approximate. Seasonal businesses and attractions change hours through the year, so please check before you go.</p>
+</footer>
+
+<nav class="bottomnav" aria-label="Guidebook sections">
+  <a href="#map" data-jump="map"><span data-ico="map"></span>Map</a>
+  <a href="#house" data-jump="house"><span data-ico="home"></span>House</a>
+  <a href="#plans" data-jump="plans"><span data-ico="sun"></span>Plan</a>
+  <a href="#contact" data-jump="contact"><span data-ico="phone"></span>Contact</a>
+</nav>
+
+<script src="./data.js?v=1"></script>
+<script src="./app.js?v=1"></script>
+</body>
+</html>
