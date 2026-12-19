@@ -287,3 +287,8 @@ button { font: inherit; }
 .wifi-pw { color: var(--navy) !important; }
 .wifi-pw b { display: inline; font-family: var(--sans); font-size: 14px; font-weight: 700; letter-spacing: .02em; }
 .spot-actions a, .pop-actions .pop-btn { white-space: nowrap; }
+
+/* utilities list */
+.util-list { margin: 0 0 10px; padding-left: 20px; }
+.util-list li { margin: 0 0 6px; padding-left: 2px; }
+.util-list li::marker { color: var(--gold); font-weight: 600; }
