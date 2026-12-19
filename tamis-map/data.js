@@ -823,10 +823,10 @@
     "mode": "drive",
     "price": "$$",
     "address": "4075 S State Road 7, Lake Worth Beach, FL 33449",
-    "phone": "786-737-2046",
+    "phone": "561-360-7460",
     "yelp": "https://www.yelp.com/search?find_desc=Antojada+Chocolates+%26+Coffee&find_loc=4075+S+State+Road+7%2C+Lake+Worth%2C+FL+33449",
     "photo": "images/spots/antojada.jpg",
-    "desc": "Specialty coffee, espresso, matcha, pastries, and handcrafted chocolates.",
+    "desc": "Artisanal Peruvian chocolate, specialty coffee, desserts, and sandwiches at S State Rd 7 & Lake Worth Rd (typical hours 9:00 AM–6:00 PM; they also have a second café at 13833 Wellington Trace, 561-360-9578).",
     "tags": [
       "secrets"
     ],

@@ -651,6 +651,7 @@
     document.getElementById("crawlMini").textContent = n === 5 ? "Complete · 5 of 5" : "Passport · " + n + " of 5";
     const mini2 = document.getElementById("qaCrawlCount"); if (mini2) mini2.textContent = n + "/5";
     document.getElementById("celebrate").hidden = n !== 5;
+    passport.classList.toggle("won", n === 5);
     const celBonus = document.getElementById("celBonus"); if (celBonus) celBonus.hidden = !(n === 5 && b);
     return n;
   }

@@ -125,6 +125,7 @@
   /* ---------- happenings ---------- */
   function renderHaps() {
     const el = $("sec-happenings");
+    if (!el) return;
     el.innerHTML = '<div class="gsec-head"><div class="gsec-kicker"><span class="k-ico">' + xsvg("star") + '</span>Through the seasons</div>' +
       '<h2 id="hapTitle">Weekend Happenings</h2><p>Seasonal events and local happenings around Wellington’s horse country.</p></div>' +
       '<div class="hap-note">' + xsvg("info") + '<span><b>Seasonal highlights — check local event calendars for exact current dates.</b> Dates shift from year to year, so confirm before planning around them.</span></div>' +
@@ -283,7 +284,7 @@
   function refreshAll() {
     renderSections(); renderPlan(); renderSaved();
     const n = FC.getCrawl().filter(id => byId[id] && byId[id].crawl).length;
-    $("qaCrawlCount").textContent = n + "/5";
+    if ($("qaCrawlCount")) $("qaCrawlCount").textContent = n + "/5";
   }
   document.addEventListener("fc:change", refreshAll);
 
