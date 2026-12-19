@@ -11,7 +11,7 @@
     "items": [
       {
         "id": "dakota",
-        "badge": "1–3 min · On Tamis Trail",
+        "badge": "3 min walk · On Tamis Trail",
         "why": "Hunter/jumper boarding, lessons, training, and showing just a few houses down the road."
       },
       {
@@ -289,7 +289,7 @@
       },
       {
         "slot": "8:45 PM",
-        "leg": "4 min drive",
+        "leg": "5 min drive",
         "id": "lwbeach",
         "tip": "End with an ocean-breeze stroll out toward the Lake Worth Beach pier."
       }
@@ -490,25 +490,25 @@
     "steps": [
       {
         "id": "delicias",
-        "leg": "8 min from villa",
+        "leg": "7 min from villa",
         "stay": "30 min",
         "note": "Start with café cubano, pastelitos, or a pressed Cuban sandwich."
       },
       {
         "id": "dakota",
-        "leg": "8 min drive",
+        "leg": "6 min drive",
         "stay": "30 min",
         "note": "Stroll past the hunter/jumper stables right on Tamis Trail (call ahead for lessons)."
       },
       {
         "id": "wellingtonintl",
-        "leg": "22 min drive",
+        "leg": "20 min drive",
         "stay": "60 min",
         "note": "Walk the WEF grounds and watch show-jumping warm-up rings in season."
       },
       {
         "id": "polo",
-        "leg": "11 min drive",
+        "leg": "10 min drive",
         "stay": "90+ min",
         "note": "Cap it off with afternoon Sunday Polo at National Polo Center (Dec 27 – May 2)."
       }
@@ -525,13 +525,13 @@
     "steps": [
       {
         "id": "lion",
-        "leg": "29 min from villa",
+        "leg": "33 min from villa",
         "stay": "2 hrs",
         "note": "Drive through the 4-mile safari preserve first while animals are active, then explore the walk-through park."
       },
       {
         "id": "tigershark",
-        "leg": "19 min drive",
+        "leg": "24 min drive",
         "stay": "45 min",
         "note": "Let the kids climb the giant tiger shark and pirate ship playground (free entry)."
       },
@@ -566,7 +566,7 @@
       },
       {
         "id": "lwbeach",
-        "leg": "4 min drive",
+        "leg": "6 min drive",
         "stay": "45 min",
         "note": "Walk the Lake Worth Beach pier for ocean views before heading back to Wellington."
       }

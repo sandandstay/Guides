@@ -19,6 +19,19 @@
     const el = $("app");
     if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
   });
+  function goRestaurants() {
+    const si = $("mapSearch");
+    if (si && si.value) { si.value = ""; si.dispatchEvent(new Event("input")); }
+    FC.setCat("restaurants");
+    const el = $("app");
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    const chip = document.querySelector('#chips .chip[data-cat="restaurants"]');
+    const row = document.getElementById("chips");
+    if (chip && row) setTimeout(() => row.scrollTo({ left: Math.max(0, chip.offsetLeft - 14), behavior: "smooth" }), 350);
+  }
+  if ($("qaRestaurants")) $("qaRestaurants").addEventListener("click", goRestaurants);
+  if ($("navRestaurants")) $("navRestaurants").addEventListener("click", goRestaurants);
+
   const navPassport = $("navPassport");
   if (navPassport) navPassport.addEventListener("click", () => FC.openPassport());
   const stripPassportBtn = $("stripPassportBtn");

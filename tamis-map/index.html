@@ -38,6 +38,7 @@
     </div>
     <div class="lux-hero-actions" role="group" aria-label="Primary concierge actions">
       <button class="lux-hero-btn primary" id="qaExploreMap" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="10" r="3"/><path d="M12 2a8 8 0 0 0-8 8c0 5.4 8 12 8 12s8-6.6 8-12a8 8 0 0 0-8-8z"/></svg><span>Explore Map</span></button>
+      <button class="lux-hero-btn restaurants" id="qaRestaurants" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v8a2 2 0 0 0 4 0V3M9 11v10M16 3c-1.5 1.5-2 3.5-2 6 0 1.7.8 3 2 3v9"/></svg><span>Restaurants</span></button>
       <button class="lux-hero-btn" id="qaEquestrian" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20c0-6 3-10 8-10 2 0 3-2 3-4l3 2 2-1-1 3c1 2 1 5 0 7"/><path d="M8 20c0-3 1-5 3-6"/></svg><span>Equestrian &amp; Polo</span></button>
       <button class="lux-hero-btn forest" id="qaGolf" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v18M5 4h11l-2.5 4L16 12H5"/></svg><span>Public Golf</span></button>
       <a class="lux-hero-btn qa-guide" href="https://sandandstay.github.io/Guides/tamis/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>House Guidebook ↗</span></a>
@@ -67,6 +68,13 @@
         <button class="seg-btn" id="viewList" role="tab" aria-selected="false">List</button>
       </div>
     </div>
+    <div class="map-search" id="mapSearchWrap" role="search">
+      <svg class="map-search-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
+      <input type="search" id="mapSearch" class="map-search-input" placeholder="Search restaurants, coffee, polo, beach…" aria-label="Search spots" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search">
+      <span class="map-search-count" id="mapSearchCount" aria-live="polite" hidden></span>
+      <button type="button" class="map-search-clear" id="mapSearchClear" aria-label="Clear search" hidden>&times;</button>
+    </div>
+    <div class="map-search-empty" id="mapSearchEmpty" hidden></div>
     <div class="chips" id="chips" role="tablist" aria-label="Categories"></div>
   </header>
 
@@ -167,6 +175,7 @@
 <nav class="guide-nav" id="guideNav" aria-label="Guide sections">
   <div class="guide-nav-inner">
     <a href="#app" data-jump="app">Map</a>
+    <button type="button" class="gnav-btn gnav-restaurants" id="navRestaurants">🍽 Restaurants</button>
     <a href="#sec-equestrian" data-jump="sec-equestrian">Equestrian &amp; Polo</a>
     <a href="#sec-golf" data-jump="sec-golf">Public Golf</a>
     <a href="#sec-datenight" data-jump="sec-datenight">Date Night</a>

@@ -40,6 +40,7 @@
 
   /* ---------- state ---------- */
   let activeCat = "all";
+  let searchQ = "";
   let view = "map";
   let selectedId = null;
   const CRAWL_KEY = "tamisPassport.v1";
@@ -84,9 +85,19 @@
     if (cat === "walkable") return !!s.walkable;
     if (cat === "favorites") return isFav(s.id);
     if (cat === "winter") return tags.includes("winter") && (winterSub === "all" || tags.includes(winterSub));
+    if (cat === "restaurants") return s.primary === "food" || s.cats.includes("food");
     return s.cats.includes(cat) || tags.includes(cat);
   };
-  const filtered = () => SPOTS.filter(s => inCat(s, activeCat));
+  const norm = x => String(x || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’']/g, "");
+  const searchHay = {};
+  SPOTS.forEach(s => { searchHay[s.id] = norm([s.name, s.short, s.desc, s.cat, (s.cats || []).join(" "), (s.tags || []).join(" "), s.address, s.price, s.keywords].join(" ")); });
+  const matchesSearch = s => {
+    if (!searchQ) return true;
+    const hay = searchHay[s.id] || "";
+    return norm(searchQ).split(/\s+/).filter(Boolean).every(tok => hay.includes(tok));
+  };
+  const visible = s => inCat(s, activeCat) && matchesSearch(s);
+  const filtered = () => SPOTS.filter(visible);
 
   /* ---------- map ---------- */
   const map = L.map("map", { zoomControl: false, attributionControl: true, minZoom: 6, maxZoom: 19, tap: true });
@@ -205,7 +216,7 @@
   function refreshMarkers() {
     SPOTS.forEach(s => {
       const mk = markers[s.id];
-      const show = inCat(s, activeCat);
+      const show = visible(s);
       if (show && !map.hasLayer(mk)) mk.addTo(map);
       if (!show && map.hasLayer(mk)) map.removeLayer(mk);
       mk.setLatLng([s.lat, s.lng]);
@@ -259,7 +270,7 @@
     renderList();
     renderSubBar();
     document.dispatchEvent(new CustomEvent("fc:cat", { detail: cat }));
-    if (selectedId && selectedId !== "home" && !inCat(byId[selectedId], cat)) closeSheet();
+    if (selectedId && selectedId !== "home" && !visible(byId[selectedId])) closeSheet();
     if (cat === "all") initialView(true);
     else fitSpots(filtered(), { bottom: view === "list" ? 90 : 100 });
   }
@@ -281,6 +292,7 @@
       subBar.innerHTML = "";
     }
     document.body.classList.toggle("has-subbar", activeCat === "winter" || activeCat === "emergency");
+    renderSearchUi();
   }
   if (subBar) subBar?.addEventListener("click", e => {
     const w = e.target.closest("[data-wsub]");
@@ -334,7 +346,7 @@
   function renderList() {
     const list = filtered();
     const catLabel = CATS.find(c => c.id === activeCat).label;
-    let html = '<div class="list-head"><h2>' + esc(activeCat === "all" ? "All places" : catLabel) + '</h2><span>' + list.length + ' places near Tami’s Home</span></div>';
+    let html = '<div class="list-head"><h2>' + esc(activeCat === "all" ? "All places" : catLabel) + '</h2><span>' + list.length + ' places near Tami’s Home' + (searchQ ? ' matching “' + esc(searchQ) + '”' : '') + '</span></div>';
     // home card
     html += '<article class="card" data-id="home"><div class="thumb"><img loading="lazy" src="' + HOME.photo + '" alt="Tami’s Home pool at sunset"></div><div class="body"><div class="nm">Tami’s Home · Wellington Equestrian Villa</div><div class="meta"><span class="pill hl">Your home base</span></div><div class="ds">' + esc(HOME.desc) + '</div><div class="ad">' + esc(HOME.address) + '</div></div></article>';
     if (activeCat === "favorites" && !list.length) {
@@ -357,9 +369,51 @@
     } else {
       html += list.map(cardHtml).join("");
     }
+    if (searchQ && !list.length) html += searchEmptyHtml();
     html += '<div class="sheet-foot">Tami’s Home · 10820 Tamis Trail · Hosted by <b>Michael &amp; Vittoria Bean</b> · Sand and Stay</div>';
     listInner.innerHTML = html;
   }
+  function searchEmptyHtml() {
+    return '<div class="empty-fav search-empty"><b>No spots match “' + esc(searchQ) + '”</b><span>Try a different word, like pizza, coffee, polo, golf, or beach.</span><button type="button" class="search-reset" data-search-reset>Clear search &amp; show all</button></div>';
+  }
+  /* ---------- v3 instant search (map pins + list cards) ---------- */
+  const searchInput = document.getElementById("mapSearch");
+  const searchClear = document.getElementById("mapSearchClear");
+  const searchCount = document.getElementById("mapSearchCount");
+  const searchEmptyMap = document.getElementById("mapSearchEmpty");
+  function renderSearchUi() {
+    const n = filtered().length;
+    if (searchClear) searchClear.hidden = !searchQ;
+    if (searchCount) { searchCount.hidden = !searchQ; searchCount.textContent = n + (n === 1 ? " match" : " matches"); }
+    if (searchEmptyMap) { searchEmptyMap.hidden = !(searchQ && n === 0 && view === "map"); if (!searchEmptyMap.hidden) searchEmptyMap.innerHTML = searchEmptyHtml(); }
+    document.body.classList.toggle("is-searching", !!searchQ);
+  }
+  function setSearch(q, opts) {
+    searchQ = (q || "").trim();
+    if (searchInput && searchInput.value !== (q || "")) searchInput.value = q || "";
+    refreshMarkers();
+    renderList();
+    renderSearchUi();
+    if (selectedId && selectedId !== "home" && !visible(byId[selectedId])) closeSheet();
+    if (!(opts && opts.noFit)) {
+      if (!searchQ && activeCat === "all") initialView(true);
+      else if (filtered().length) fitSpots(filtered(), { bottom: view === "list" ? 90 : 100 });
+    }
+  }
+  function resetSearchAll() {
+    searchQ = "";
+    if (searchInput) searchInput.value = "";
+    if (activeCat !== "all") setCat("all");
+    else { refreshMarkers(); renderList(); initialView(true); }
+    renderSearchUi();
+  }
+  if (searchInput) {
+    searchInput.addEventListener("input", () => setSearch(searchInput.value));
+    searchInput.addEventListener("keydown", e => { if (e.key === "Escape") { setSearch(""); searchInput.blur(); } if (e.key === "Enter") { e.preventDefault(); searchInput.blur(); } });
+  }
+  if (searchClear) searchClear.addEventListener("click", () => { setSearch(""); if (searchInput) searchInput.focus(); });
+  document.addEventListener("click", e => { if (e.target.closest("[data-search-reset]")) resetSearchAll(); });
+
   function winterHeadHtml() {
     return '<div class="list-head"><h2>⛳ Public Golf Courses</h2><span>' + filtered().length + ' verified public courses near Tami’s Home</span></div>' +
       '<p class="sub-note">All five courses are open to the public with no private club membership required. Published greens fees vary by season — tap any course for verified rates, phone, Yelp reviews, and directions.</p>';
@@ -409,6 +463,7 @@
     document.body.classList.toggle("is-list", isList);
     if (typeof placeListPad === "function") placeListPad();
     if (!isList) setTimeout(() => map.invalidateSize(), 50);
+    if (typeof renderSearchUi === "function") renderSearchUi();
   }
   viewMapBtn?.addEventListener("click", () => setView("map"));
   viewListBtn?.addEventListener("click", () => { closeSheet(); setView("list"); });
@@ -752,5 +807,5 @@
   window.FC_CONFETTI = confetti;
   window.FC = { map, markers, openSheet, closeSheet, setCat, setView, openPassport, closePassport, refreshMarkers, renderList, renderPassport,
     toggleFav, toggleVisited, isFav, isVisited, getFavs: () => favs.slice(), getVisited: () => visited.slice(), getCrawl: () => crawl.slice(),
-    getCat: () => activeCat, byId, svg, esc, toast, directions, SPOTS, HOME, setWinterSub: (id) => window.FC_setWinterSub(id), getWinterSub: () => winterSub };
+    getCat: () => activeCat, setSearch, getSearch: () => searchQ, resetSearchAll, byId, svg, esc, toast, directions, SPOTS, HOME, setWinterSub: (id) => window.FC_setWinterSub(id), getWinterSub: () => winterSub };
 })();
