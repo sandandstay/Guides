@@ -67,7 +67,7 @@
 
   /* ---------- guide cards ---------- */
   function tipcard(it) {
-    return '<div class="gcard tipcard"><div class="gimg"><img loading="lazy" src="images/palm-drive-hero.jpg" alt="Sunflowers in bloom">' + '<span class="gtag pick">' + esc(it.badge || "Local tip") + '</span></div>' +
+    return '<div class="gcard tipcard"><div class="gimg"><img loading="lazy" src="images/boynton-beach.jpg" alt="Sunflowers in bloom">' + '<span class="gtag pick">' + esc(it.badge || "Local tip") + '</span></div>' +
       '<div class="gbody"><div class="gnm">' + esc(it.title) + '</div><div class="gwhy">' + esc(it.why) + '</div>' +
       '<div class="gmeta"><span>' + esc(it.meta || "") + '</span><span class="go tipnote">Kim’s local tip</span></div></div></div>';
   }
@@ -79,7 +79,7 @@
   }
   function gcard(id, why, badge) {
     if (id === "passport") {
-      return '<button class="gcard" type="button" data-jump-spot="passport"><div class="gimg"><img loading="lazy" src="images/palm-drive-hero.jpg" alt="Nature Passport">' + '<span class="gtag">Activity</span></div>' +
+      return '<button class="gcard" type="button" data-jump-spot="passport"><div class="gimg"><img loading="lazy" src="images/boynton-beach.jpg" alt="Nature Passport">' + '<span class="gtag">Activity</span></div>' +
         '<div class="gbody"><div class="gnm">Nature Passport</div><div class="gwhy">' + esc(why) + '</div><div class="gmeta"><span>5 nature stops</span><span class="go">Open passport ' + xsvg("arrow") + '</span></div></div></button>';
     }
     const s = byId[id]; if (!s) return "";
@@ -93,7 +93,7 @@
   }
   function renderSections() {
     const host = $("guideSections");
-    host.innerHTML = (window.FC_SECTIONS || []).map(sec =>
+    host.innerHTML = (window.FC_SECTIONS || []).filter(sec => sec.id !== "datenight").map(sec =>
       '<section class="gsec" id="sec-' + sec.id + '" aria-labelledby="t-' + sec.id + '">' +
       '<div class="gsec-head"><div class="gsec-kicker"><span class="k-ico">' + xsvg(sec.icon) + '</span>' + esc(sec.kicker) + '</div>' +
       '<h2 id="t-' + sec.id + '">' + esc(sec.title) + '</h2><p>' + esc(sec.intro) + '</p></div>' +
@@ -283,7 +283,7 @@
   function refreshAll() {
     renderSections(); renderPlan(); renderSaved();
     const n = FC.getCrawl().filter(id => byId[id] && byId[id].crawl).length;
-    $("qaCrawlCount").textContent = n + "/5";
+    if ($("qaCrawlCount")) $("qaCrawlCount").textContent = n + "/5";
   }
   document.addEventListener("fc:change", refreshAll);
 

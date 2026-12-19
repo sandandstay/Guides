@@ -80,7 +80,7 @@
   let winterSub = "all";
   const inCat = (s, cat) => {
     const tags = s.tags || [];
-    if (cat === "all") return true; // All includes every spot: golf, dining, parks, and essentials
+    if (cat === "all") return true; // winter-only / emergency-only spots stay off the default map
     if (cat === "walkable") return !!s.walkable;
     if (cat === "favorites") return isFav(s.id);
     if (cat === "winter") return tags.includes("winter") && (winterSub === "all" || tags.includes(winterSub));
@@ -349,7 +349,7 @@
     } else if (activeCat === "icecream") {
       html += list.slice().sort((a, b) => (a.crawl || 99) - (b.crawl || 99)).map(cardHtml).join("");
     } else if (activeCat === "all") {
-      ["golf", "food", "coffee", "waterfront", "parks", "drinks", "explore", "essentials", "emergency"].forEach(c => {
+      ["food", "coffee", "waterfront", "parks", "drinks", "explore", "essentials", "emergency"].forEach(c => {
         const grp = list.filter(s => s.primary === c);
         if (!grp.length) return;
         html += '<div class="list-group"><h3>' + esc(META[c].label) + '</h3>' + grp.map(cardHtml).join("") + '</div>';
@@ -447,6 +447,7 @@
     if (s.note) h += '<div class="note">' + svg("info") + '<span>' + esc(s.note) + '</span></div>';
     const dir = directions(s);
     h += '<div class="addr">' + svg("pin") + '<span>' + esc(s.address) + (s.phone ? '<small>' + esc(s.phone) + '</small>' : '') + '</span></div>';
+    if (s.hours) h += '<div class="addr">' + svg("info") + '<span>' + esc(s.hours) + '</span></div>';
     if (isHome) {
       h += '<div class="hosts">' +
         '<div class="row"><span class="lbl">Michael · Primary</span><a href="tel:+15612518164">561-251-8164</a></div>' +
