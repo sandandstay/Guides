@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1B2A3D">
+<meta name="description" content="Digital guest guidebook for Golden Mango Oasis by Sand and Stay: a private tropical retreat in Boynton Beach, FL, with a screened, heated pool. House guide, interactive local map, day plans, groceries and emergency info.">
+<meta name="robots" content="noindex">
+<title>Golden Mango Oasis · Digital Guidebook · Sand and Stay</title>
+<link rel="icon" href="./img/emblem.png">
+<link rel="apple-touch-icon" href="./img/emblem.png">
+<link rel="preload" href="./img/cover-pool.jpg" as="image">
+<link rel="stylesheet" href="./vendor/leaflet.css">
+<link rel="stylesheet" href="./style.css?v=1">
+</head>
+<body>
+
+<!-- ============ Top bar ============ -->
+<header class="topbar" id="topbar">
+  <a class="brand" href="#top" aria-label="Sand and Stay · back to top">
+    <img src="./img/emblem.png" alt="" width="44" height="23">
+    <span class="brand-txt"><b>Sand and Stay</b><small>Golden Mango Oasis</small></span>
+  </a>
+  <nav class="jump" id="jump" aria-label="Quick jump">
+    <a href="#map" data-jump="map">Interactive Map</a>
+    <a href="#house" data-jump="house">House Guide</a>
+    <a href="#plans" data-jump="plans">Plan My Day</a>
+    <a href="#map" data-jump="map" data-filter="dining">Dining</a>
+    <a href="#map" data-jump="map" data-filter="explore">Beaches &amp; Things to Do</a>
+    <a href="#map" data-jump="map" data-filter="groceries">Groceries</a>
+    <a href="#map" data-jump="map" data-filter="emergency">Emergency</a>
+  </nav>
+</header>
+
+<main id="top">
+<!-- ============ Hero ============ -->
+<section class="hero" aria-labelledby="heroTitle">
+  <img class="hero-img" src="./img/cover-pool.jpg" alt="The screened pool at Golden Mango Oasis, with sun loungers and an umbrella dining table surrounded by palms" width="1500" height="1182" fetchpriority="high">
+  <div class="hero-shade"></div>
+  <div class="hero-body">
+    <div class="hero-eyebrow"><span></span>Sand and Stay · Guest Guidebook<span></span></div>
+    <h1 id="heroTitle">Golden Mango<br><em>Oasis</em></h1>
+    <p class="hero-sub">A private tropical retreat behind a mango farm<br>Boynton Beach, FL</p>
+    <div class="hero-chips" aria-label="The home">
+      <span>3 bedrooms</span><span>2 baths</span><span>Sleeps 6</span><span>Screened, heated pool</span>
+    </div>
+    <div class="hero-cta">
+      <a class="btn btn-gold" href="#map">Explore the Map</a>
+      <a class="btn btn-ghost" href="#house">House Guide</a>
+    </div>
+  </div>
+  <svg class="hero-wave" viewBox="0 0 400 14" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8c25-6 50-6 75 0s50 6 75 0 50-6 75 0 50 6 75 0 50-6 75 0 25 3 25 3V14H0z"/></svg>
+</section>
+
+<!-- ============ Welcome ============ -->
+<section class="welcome wrap" aria-labelledby="welcomeTitle">
+  <div class="kicker">Welcome</div>
+  <h2 id="welcomeTitle">Welcome to Golden Mango Oasis</h2>
+  <p>We’re so happy to welcome you to Golden Mango Oasis! Beautifully remodeled and designed for a relaxing getaway, this three-bedroom home is a private tropical retreat in Boynton Beach, nestled behind a mango farm, with a Florida room overlooking the mango plantation, a lush backyard with a mature avocado tree, and a screened, heated pool surrounded by palm trees in the front yard.</p>
+  <p>Whether you’re starting your morning with coffee in the sunshine, enjoying a quiet afternoon by the pool, or winding down after a day at the beach, we hope this home gives you a place to slow down and feel right at home.</p>
+  <p>You’ll find High Ridge Scrub Natural Area just a short walk away, and the Boynton Beach oceanfront only a short drive toward the coast. We’ve put together this guidebook with everything you need to make the most of your stay, including home information, local favorites, and a few helpful tips.</p>
+  <p>Most importantly, we’re here if you need anything. We personally host and take pride in making sure our guests have a wonderful experience. Enjoy your stay!</p>
+  <div class="signoff">Warmly,<br><b>Michael &amp; Vittoria Bean</b><small>Your hosts · Sand and Stay</small></div>
+</section>
+
+<!-- ============ At a glance ============ -->
+<section class="glance wrap" aria-label="At a glance">
+  <div class="glance-grid">
+    <div class="g-card">
+      <div class="g-ico" data-ico="pin"></div>
+      <div><small>Address</small><b>1896 71st Street South<br>Boynton Beach, FL 33426</b>
+        <div class="g-links"><a href="https://maps.apple.com/?daddr=1896+71st+Street+South,+Boynton+Beach,+FL+33426" target="_blank" rel="noopener">Apple Maps</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=1896+71st+Street+South,+Boynton+Beach,+FL+33426" target="_blank" rel="noopener">Google Maps</a></div>
+      </div>
+    </div>
+    <div class="g-card">
+      <div class="g-ico" data-ico="key"></div>
+      <div><small>Check-In · 4:00 PM</small><b>Self check-in</b><p>Self check-in with a keypad lock. Your personal door code is sent in your booking messages before arrival.</p></div>
+    </div>
+    <div class="g-card">
+      <div class="g-ico" data-ico="clock"></div>
+      <div><small>Check-Out</small><b>10:00 AM</b><p>Simply lock the door behind you. No check-out instructions.</p></div>
+    </div>
+    <div class="g-card">
+      <div class="g-ico" data-ico="wifi"></div>
+      <div><small>Wi-Fi</small><b>Network: Golden oasis</b><p class="wifi-pw">Password: <b>Goldenoasis</b></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Map ============ -->
+<section class="sec" id="map" aria-labelledby="mapTitle">
+  <div class="wrap sec-head">
+    <div class="kicker">Local favorites</div>
+    <h2 id="mapTitle">Interactive Map</h2>
+    <p>Welcome to Boynton Beach! Tap a category to filter the map and list, or tap a pin to see the details.</p>
+  </div>
+  <div class="wrap">
+    <div class="map-shell">
+      <div id="leaflet" role="region" aria-label="Map of places near Golden Mango Oasis"></div>
+      <button class="map-reset" id="mapReset" type="button" aria-label="Fit all visible pins">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Fit pins</span>
+      </button>
+    </div>
+  </div>
+  <div class="filters-wrap" id="filtersWrap">
+    <div class="filters" id="filters" role="tablist" aria-label="Filter places by category"></div>
+  </div>
+  <div class="wrap">
+    <div class="list-meta"><span id="listCount"></span><span class="legend"><i class="lg-home"></i> Your oasis</span></div>
+    <div id="emergencyPanel" class="emergency-panel" hidden>
+      <div class="emg-banner">
+        <div class="emg-911">IN AN EMERGENCY, CALL <a href="tel:911">911</a>.</div>
+        <p>For police, fire, or medical emergencies, call 911.</p>
+      </div>
+      <div class="emg-calls">
+        <a class="emg-call" href="tel:18002221222"><small>Poison Control</small><b>1-800-222-1222</b></a>
+        <a class="emg-call" href="tel:5616883000"><small>Sheriff, non-emergency · Palm Beach County Sheriff’s Office</small><b>561-688-3000</b></a>
+      </div>
+      <p class="emg-safety"><b>Safety in the home:</b> A fire extinguisher, smoke and carbon monoxide detectors, and a first aid kit are provided in the home.</p>
+    </div>
+    <div id="spotList" class="spot-list" aria-live="polite"></div>
+    <aside class="advice">
+      <div class="kicker">A little local advice</div>
+      <ul>
+        <li>Downtown Delray Beach and Atlantic Avenue get busy on weekend evenings, so allow extra time and consider a reservation for dinner.</li>
+        <li>Weekend breakfast spots can get busy. Arriving early is always a good idea.</li>
+        <li>If you’re planning a beach day, bring sunscreen, water, and the pool and beach towels from the bin to the right of the TV.</li>
+        <li>Check restaurant hours and event schedules before heading out, as seasonal hours can change.</li>
+        <li>Don’t hesitate to ask us if you need a recommendation. We are always happy to help!</li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ House Guide ============ -->
+<section class="sec sec-alt" id="house" aria-labelledby="houseTitle">
+  <div class="wrap sec-head">
+    <div class="kicker">Around the home</div>
+    <h2 id="houseTitle">House Guide</h2>
+    <p>Everything you need to know about Golden Mango Oasis. Tap a card to open it.</p>
+  </div>
+  <div class="wrap">
+    <div class="well" role="note">
+      <div class="well-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5c-3.2 4.2-5.5 7.2-5.5 10.2a5.5 5.5 0 0 0 11 0c0-3-2.3-6-5.5-10.2z"/><path d="M9.4 14.2a2.6 2.6 0 0 0 2.6 2.6"/></svg></div>
+      <div>
+        <b>Private Well Water · Please Read</b>
+        <p>This home is on well water, a natural, fresh water source from our private well. To keep the water pressure and supply great for everyone, please kindly space showers about <strong>30 minutes apart</strong>, and allow about 30 minutes between showers and wash cycles. Thank you for helping us care for our home!</p>
+        <p class="well-sub">The home is on a private well and septic system. Please flush only toilet paper: no wipes (including “flushable” ones), feminine products, or paper towels.</p>
+      </div>
+    </div>
+
+    <div class="acc" id="accordion">
+      <details class="acc-item" open>
+        <summary><span class="acc-ico" data-ico="clock"></span><span class="acc-t">Check-In &amp; Check-Out</span><span class="acc-x" aria-hidden="true"></span></summary>
+        <div class="acc-body">
+          <div class="times">
+            <div><small>Check-In</small><b>4:00 PM</b><span>Self check-in with a keypad lock</span></div>
+            <div><small>Check-Out</small><b>10:00 AM</b><span>Lock the door behind you</span></div>
+          </div>
+          <p><b>Check-in:</b> Self check-in with a keypad lock. Your personal door code is sent in your booking messages before arrival. It is active only for your stay and expires at checkout. If the code doesn’t work, message us and we’ll help.</p>
+          <div class="checkout-note">
+            <b>No check-out instructions.</b>
+            <p>Simply lock the door behind you when you head out by 10:00 AM — there’s no need to message us when you leave.</p>
+            <p>If you have a moment, we’d appreciate you starting the dishwasher before you go — and that’s it.</p>
+          </div>
+          <p>Late checkout must be approved in advance. Late check-out and other upgrade options are available upon availability in the Guesty guest app.</p>
+        </div>
+      </details>
+
+      <details class="acc-item">
+        <summary><span class="acc-ico" data-ico="key"></span><span class="acc-t">Entry, Parking &amp; Bedrooms</span><span class="acc-x" aria-hidden="true"></span></summary>
+        <div class="acc-body">
+          <p><b>Entry:</b> Self check-in with a keypad lock. Enter your personal door code on the keypad to unlock the door. If the code doesn’t work, message us and we’ll help.</p>
+          <p><b>Locking up:</b> To lock the front door, press the LOCK button on the outside keypad.</p>
+          <p><b>Parking:</b> There are two free on-site parking spaces for your stay.</p>
+          <p><b>Bedrooms:</b> 3 bedrooms, 2 full bathrooms, sleeps 6. Primary bedroom: king bed. Bedroom 2: queen bed. Bedroom 3: two twin beds.</p>
+          <p><b>Baby essentials:</b> A Pack ’n Play travel crib and a high chair are in the home.</p>
+        </div>
+      </details>
+
+      <details class="acc-item">
+        <summary><span class="acc-ico" data-ico="pool"></span><span class="acc-t">Pool &amp; Outdoor Spaces</span><span class="acc-x" aria-hidden="true"></span></summary>
+        <div class="acc-body">
+          <p>The private pool is screened and heated, with four sun loungers. There’s also a covered screened patio with outdoor dining and a gas BBQ. The pool is serviced weekly, typically on Thursdays — please leave the automatic pool vacuum connected and in the pool.</p>
+          <p>Propane for the grill is guest-provided, though some may remain from a previous stay. Please clean the gas BBQ grill after each use.</p>
+          <p><b>Beach essentials:</b> Pool and beach towels are in the bin to the right of the TV, along with pool accessories for your stay.</p>
+          <p class="soft-alert"><b>Pool safety:</b> No children under 16 are allowed unattended in the pool at any time. There is no lifeguard on duty, and no glass in or around the pool area — please use the plastic drinkware provided.</p>
+        </div>
+      </details>
+
+      <details class="acc-item">
+        <summary><span class="acc-ico" data-ico="kitchen"></span><span class="acc-t">Kitchen, Laundry &amp; Air Conditioning</span><span class="acc-x" aria-hidden="true"></span></summary>
+        <div class="acc-body">
+          <p><b>Kitchen:</b> A chef’s kitchen with a quartz island, fully equipped with cookware, dishes, an espresso machine, and a dishwasher.</p>
+          <p><b>Laundry:</b> A Whirlpool front-load washer and dryer are provided for your stay, along with a broom in the laundry room. The bedrooms have 100% cotton linens, and cotton towels are provided. Please clean the dryer lint trap after every load.</p>
+          <p class="soft-alert"><b>Well water:</b> Please allow about 30 minutes between showers and wash cycles.</p>
+          <p><b>Air conditioning:</b> The home has air conditioning and heating. If you need help with the thermostat, just message us.</p>
+        </div>
+      </details>
+
+      <details class="acc-item">
+        <summary><span class="acc-ico" data-ico="tv"></span><span class="acc-t">TV &amp; Streaming</span><span class="acc-x" aria-hidden="true"></span></summary>
+        <div class="acc-body">
+          <p>Smart TVs with streaming apps are in every bedroom. Only Netflix is included. You’re welcome to sign in to your own streaming apps.</p>
+        </div>
+      </details>
+
+      <details class="acc-item">
+        <summary><span class="acc-ico" data-ico="wifi"></span><span class="acc-t">Wi-Fi</span><span class="acc-x" aria-hidden="true"></span></summary>
+        <div class="acc-body">
+          <p><b>Network:</b> Golden oasis<br><b>Password:</b> Goldenoasis</p>
+          <p>Can’t connect? Message us through the booking platform you booked through and we’ll help.</p>
+        </div>
+      </details>
+
+      <details class="acc-item">
+        <summary><span class="acc-ico" data-ico="trash"></span><span class="acc-t">Trash &amp; Recycling</span><span class="acc-x" aria-hidden="true"></span></summary>
+        <div class="acc-body">
+          <p>Garbage is picked up Wednesday and Saturday, and recycling is picked up Saturday. Our trash service handles Wednesday pickup for you. For Saturday pickup, if the bins are getting full, feel free to roll them to the curb Friday night and bring them back within 24 hours.</p>
+        </div>
+      </details>
+
+      <details class="acc-item">
+        <summary><span class="acc-ico" data-ico="rules"></span><span class="acc-t">House Rules</span><span class="acc-x" aria-hidden="true"></span></summary>
+        <div class="acc-body">
+          <ul class="rules">
+            <li><b>Quiet hours</b><span>Quiet hours are 10:00 PM to 7:00 AM, with no loud music, out of respect for neighbors.</span></li>
+            <li><b>Guests &amp; gatherings</b><span>No parties, events, large groups, or commercial photography or filming. Only registered guests may stay overnight, up to 6 guests. The lead guest must be at least 25.</span></li>
+            <li><b>No smoking</b><span>No smoking or vaping of any kind anywhere on the property, indoors or outdoors.</span></li>
+            <li><b>Pets</b><span>No animals allowed.</span></li>
+            <li><b>Locking up</b><span>To lock the front door, press the LOCK button on the outside keypad.</span></li>
+            <li><b>Bedrooms</b><span>Please no food in the bedrooms.</span></li>
+            <li><b>No drugs</b><span>No drugs are allowed on the premises.</span></li>
+            <li><b>Pool</b><span>No children under 16 are allowed unattended in the pool at any time. There is no lifeguard on duty, and no glass in or around the pool area — please use the plastic drinkware provided.</span></li>
+            <li><b>Well &amp; plumbing</b><span>The home is on a private well and septic system. Please allow about 30 minutes between showers and wash cycles. Flush only toilet paper: no wipes (including “flushable” ones), feminine products, or paper towels.</span></li>
+            <li><b>Checkout</b><span>Checkout is 10:00 AM. Late checkout must be approved in advance.</span></li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="acc-item">
+        <summary><span class="acc-ico" data-ico="help"></span><span class="acc-t">If Something Isn’t Working or Is Missing</span><span class="acc-x" aria-hidden="true"></span></summary>
+        <div class="acc-body">
+          <p>Please message us through the booking platform you booked through right away and include a photo if you can. We’ll help take care of it.</p>
+        </div>
+      </details>
+    </div>
+
+    <!-- Questions -->
+    <div class="contact" id="contact">
+      <img class="contact-photo" src="./img/hosts.jpg" alt="Michael &amp; Vittoria Bean" width="695" height="700" loading="lazy">
+      <div class="kicker light">Your hosts · Sand and Stay</div>
+      <h3>Questions During Your Stay?</h3>
+      <p class="contact-note">For the fastest response, we prefer you reach out through the booking platform you booked through (Airbnb, Vrbo, or direct), since more of our team is monitoring it.</p>
+      <div class="contact-btns">
+        <a class="cbtn" href="tel:5612518164"><small>Michael (Primary)</small><b>561-251-8164</b></a>
+        <a class="cbtn" href="tel:7024662544"><small>Vittoria</small><b>702-466-2544</b></a>
+        <a class="cbtn cbtn-wide" href="mailto:hello@sandandstay.com"><small>Email</small><b>hello@sandandstay.com</b></a>
+        <a class="cbtn cbtn-wide" href="https://goldenmangooasis.com" target="_blank" rel="noopener"><small>Web</small><b>goldenmangooasis.com</b></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Plan My Day ============ -->
+<section class="sec" id="plans" aria-labelledby="plansTitle">
+  <div class="wrap sec-head">
+    <div class="kicker">Curated itineraries</div>
+    <h2 id="plansTitle">Plan My Day</h2>
+    <p>Four relaxed days around the oasis, the beach, downtown Delray Beach, and local nature. Tap any stop to see it on the map.</p>
+  </div>
+  <div class="wrap plans" id="planList"></div>
+</section>
+
+<!-- ============ Book Direct ============ -->
+<section class="sec book" id="book" aria-labelledby="bookTitle">
+  <div class="wrap">
+    <div class="book-card">
+      <div class="kicker light">Next time</div>
+      <h2 id="bookTitle">Come Back to Golden Mango Oasis</h2>
+      <p>Loved your stay at Golden Mango Oasis? Planning a return trip to Boynton Beach? Book Golden Mango Oasis direct at <a href="https://goldenmangooasis.com" target="_blank" rel="noopener">goldenmangooasis.com</a> and mention you’re a returning guest for a special discount on your next stay here.</p>
+      <p class="book-small">We pass our direct-booking savings on to you. Direct bookings also include free early check-in, as early as 2:00 PM, when the same-day turnover allows it. Feel free to share the link with friends and family.</p>
+      <a class="btn btn-gold" href="https://goldenmangooasis.com" target="_blank" rel="noopener">Book Direct at goldenmangooasis.com</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <img src="./img/emblem.png" alt="" width="72" height="37" loading="lazy">
+  <p class="foot-thanks">Thank you for staying with us.</p>
+  <p>We hope you love your time in Boynton Beach and come back to see us again.</p>
+  <p><a href="https://goldenmangooasis.com" target="_blank" rel="noopener">goldenmangooasis.com</a></p>
+  <p><b>Golden Mango Oasis</b> · 1896 71st Street South, Boynton Beach, FL 33426</p>
+  <p>Hosted by <b>Michael &amp; Vittoria Bean</b></p>
+  <p class="foot-brand">Sand and Stay</p>
+  <p class="foot-note">Drive times are approximate. Seasonal businesses and attractions change hours through the year, so please check before you go.</p>
+</footer>
+
+<nav class="bottomnav" aria-label="Guidebook sections">
+  <a href="#map" data-jump="map"><span data-ico="map"></span>Map</a>
+  <a href="#house" data-jump="house"><span data-ico="home"></span>House</a>
+  <a href="#plans" data-jump="plans"><span data-ico="sun"></span>Plan</a>
+  <a href="#contact" data-jump="contact"><span data-ico="phone"></span>Contact</a>
+</nav>
+
+<script src="./vendor/leaflet.js"></script>
+<script src="./data.js?v=1"></script>
+<script src="./app.js?v=1"></script>
+</body>
+</html>
