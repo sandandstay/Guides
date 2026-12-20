@@ -496,7 +496,7 @@
       h += '<button class="check-crawl' + (checked ? ' checked' : '') + '" data-crawl="' + s.id + '"><span class="box">' + svg("check") + '</span>' + (checked ? 'Stamped · ' + lbl : 'Stamp my passport · ' + lbl) + '</button>';
     }
     if (isHome) {
-      h += '<div style="margin-top:10px"><a class="act outline full" style="display:flex" href="https://sandandstay.com" target="_blank" rel="noopener">Planning a return trip? Book direct at sandandstay.com</a></div>';
+      h += '<div style="margin-top:10px"><a class="act outline full" style="display:flex" href="https://sandandstay.com/properties/delray-beach-pool-in-law-suite" target="_blank" rel="noopener">Planning a return trip? Book direct at sandandstay.com</a></div>';
     }
     if (!isHome) h += '<div class="gr-mount" id="grMount" data-spot="' + s.id + '"></div>';
     h += '<div class="sheet-foot">3206 Palm Drive · Hosted by <b>Michael &amp; Vittoria Bean</b> · Sand and Stay</div>';
