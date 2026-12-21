@@ -56,10 +56,13 @@
   function card(s) {
     return '<button type="button" class="calm-card" data-calm-spot="' + s.id + '">' +
       '<div class="cc-img"><img loading="lazy" src="' + s.photo + '" alt="' + esc(s.name) + '">' +
+      '<span class="cc-badge">' + esc(((window.FC_CAT_META || {})[s.primary] || {}).label || "") + '</span>' +
+      '<span class="cc-time">' + esc(s.time) + '</span>' +
+      (s.price ? '<span class="cc-img-price">' + esc(s.price) + "</span>" : "") +
       (FC.isFav(s.id) ? '<span class="cc-heart"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 7.8 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.3 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg></span>' : "") +
       "</div>" +
       '<div class="cc-body"><div class="cc-name">' + esc(s.name) + "</div>" +
-      '<div class="cc-meta"><span>' + esc(s.time) + '</span>' + (s.price ? '<span class="dot">·</span><span class="cc-price">' + esc(s.price) + "</span>" : "") + "</div>" +
+      '<div class="cc-meta"><span>' + esc(s.time) + " from home</span>" + (s.price ? '<span class="dot">·</span><span class="cc-price">' + esc(s.price) + "</span>" : "") + "</div>" +
       '<div class="cc-hook">' + esc(hookFor(s)) + "</div></div></button>";
   }
   function renderResults() {
@@ -297,6 +300,37 @@
   const gm = $("guide");
   if (gm) new MutationObserver(() => relabelCards()).observe(gm, { childList: true, subtree: true });
   relabelCards();
+
+  /* ---------- v2: Home Base resort card + frosted time badges on guide cards ---------- */
+  document.addEventListener("click", e => {
+    if (e.target.closest("[data-calm-home]")) { FC.openSheet("home"); }
+  });
+  function decorateCards() {
+    document.querySelectorAll("main.guide .gcard[data-jump-spot]").forEach(cardEl => {
+      const s = byId[cardEl.dataset.jumpSpot];
+      const img = cardEl.querySelector(".gimg");
+      if (!s || !img || img.querySelector(".cc-time")) return;
+      const t = document.createElement("span");
+      t.className = "cc-time";
+      t.textContent = s.time;
+      img.appendChild(t);
+    });
+  }
+  const guideRoot = $("guide");
+  if (guideRoot) new MutationObserver(() => decorateCards()).observe(guideRoot, { childList: true, subtree: true });
+  decorateCards();
+  // keep bottom bar highlight in sync with the section in view
+  const bottomItems = Array.from(document.querySelectorAll(".cb-item[data-cb]"));
+  function syncBottom() {
+    if (mode !== "guide") return;
+    const plan = $("plan"), saved = $("saved");
+    const mid = window.scrollY + window.innerHeight * 0.45;
+    let cur = "guide";
+    if (saved && saved.offsetTop <= mid && !saved.closest("[hidden]")) cur = "saved";
+    else if (plan && plan.offsetTop <= mid && !plan.closest("[hidden]")) cur = "plans";
+    bottomItems.forEach(b => b.classList.toggle("active", b.dataset.cb === cur));
+  }
+  window.addEventListener("scroll", () => syncBottom(), { passive: true });
 
   /* ---------- init ---------- */
   renderCats(); renderResults(); updateBadge(); setToggle();
