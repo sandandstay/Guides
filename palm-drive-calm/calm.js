@@ -22,6 +22,8 @@
     if (c === "all") return true;
     if (c === "restaurants") return (s.cats || []).includes("food");
     if (c === "favorites") return FC.isFav(s.id);
+    if (c === "essentials") return (s.cats || []).includes("essentials") || (s.cats || []).includes("emergency") || tags.includes("essentials");
+    if (c === "kids") return isKidSpot(s);
     return (s.cats || []).includes(c) || tags.includes(c);
   }
   function matches(s) {
@@ -34,8 +36,26 @@
 
   /* ---------- category pills ---------- */
   const catsEl = $("calmCats");
+  /* v5: the chip row under Search shows exactly these 9 buttons, in this order (guide sections below are untouched) */
+  const CHIP_CATS = [
+    { id: "all", label: "All" },
+    { id: "restaurants", label: "Restaurants" },
+    { id: "essentials", label: "Essentials" },
+    { id: "parks", label: "Beaches & Parks" },
+    { id: "golf", label: "Golf" },
+    { id: "coffee", label: "Coffee & Sweets" },
+    { id: "kids", label: "Kid Fun" },
+    { id: "drinks", label: "Bars & Breweries" },
+    { id: "favorites", label: "Favorites" }
+  ];
+  // same pool as Surprise Me → Kid-Friendly
+  function isKidSpot(s) {
+
+    const tags = s.tags || [];
+    return (KID_IDS.includes(s.id) || KID_EXTRA_IDS.includes(s.id)) && tags.includes("family") && !isAdultBar(s);
+  }
   function renderCats() {
-    catsEl.innerHTML = CATS.map(c => {
+    catsEl.innerHTML = CHIP_CATS.map(c => {
       const n = SPOTS.filter(s => inCat(s, c.id)).length;
       return '<button type="button" class="calm-cat' + (c.id === cat ? " active" : "") + '" role="tab" aria-selected="' + (c.id === cat) + '" data-calm-cat="' + c.id + '">' +
         esc(c.label) + '<span class="n">' + n + "</span></button>";
@@ -72,7 +92,7 @@
     const nav = $("guideNav"); if (nav) nav.hidden = on;
     if (!on) { results.innerHTML = ""; return; }
     const list = SPOTS.filter(s => inCat(s, cat) && matches(s));
-    const label = cat === "all" ? "Search results" : ((CATS.find(c => c.id === cat) || {}).label || cat);
+    const label = cat === "all" ? "Search results" : ((CHIP_CATS.find(c => c.id === cat) || CATS.find(c => c.id === cat) || {}).label || cat);
     let h = '<div class="calm-results-head"><h2>' + esc(label.replace(/^⛳\s*/, "")) + "</h2><span>" + list.length + (list.length === 1 ? " place" : " places") +
       (query.trim() ? " matching “" + esc(query.trim()) + "”" : "") + '</span></div>';
     if (!list.length) {
@@ -670,9 +690,60 @@
     const d = e.target.closest("[data-gc-details]");
     if (d) { e.preventDefault(); e.stopPropagation(); FC.openSheet(d.dataset.gcDetails); }
   }, true);
-  new MutationObserver(() => golfCardActions()).observe(document.body, { childList: true, subtree: true });
+/* ---------- v5: restaurant cards get Book a Reservation (OpenTable / Resy) + Details action row ---------- */
+  function restaurantCardActions() {
+    document.querySelectorAll("main.guide .gcard[data-jump-spot], #calmResults .calm-card[data-calm-spot], #savedGrid .gcard[data-jump-spot]").forEach(cardEl => {
+      const id = cardEl.dataset.jumpSpot || cardEl.dataset.calmSpot;
+      const r = RESERVATIONS[id];
+      if (!r || cardEl.querySelector(".gc-actions")) return;
+      const body = cardEl.querySelector(".gbody, .cc-body"); if (!body) return;
+      cardEl.classList.add("gc-rest-card");
+      const row = document.createElement("div");
+      row.className = "gc-actions gc-rest-actions";
+      row.innerHTML = '<a class="gc-btn tee reserve" href="' + r.url + '" target="_blank" rel="noopener noreferrer" data-gc-stop aria-label="Book a Reservation at ' + esc((byId[id] || {}).name || "") + ' on ' + esc(r.platform) + '">' + BOOK_ICON + 'Book a Reservation</a>' +
+        '<button type="button" class="gc-btn details" data-gc-details="' + id + '">Details <i aria-hidden="true">→</i></button>';
+      body.appendChild(row);
+    });
+  }
+  new MutationObserver(() => { golfCardActions(); restaurantCardActions(); }).observe(document.body, { childList: true, subtree: true });
   golfCardActions();
+  restaurantCardActions();
 
+
+  /* ---------- v5: chip row scroll affordances (right-edge fade + › / ‹ chevrons) ---------- */
+  (function chipScrollHints() {
+    if (!catsEl || catsEl.parentElement.classList.contains("calm-cats-wrap")) return;
+    const wrap = document.createElement("div");
+    wrap.className = "calm-cats-wrap";
+    catsEl.parentNode.insertBefore(wrap, catsEl);
+    wrap.appendChild(catsEl);
+    const mk = (dir) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "calm-cats-chev " + dir;
+      b.setAttribute("aria-label", dir === "right" ? "Scroll categories right" : "Scroll categories left");
+      b.innerHTML = dir === "right" ? "&#8250;" : "&#8249;";
+      b.addEventListener("click", () => catsEl.scrollBy({ left: dir === "right" ? 180 : -180, behavior: "smooth" }));
+      wrap.appendChild(b);
+      return b;
+    };
+    const fadeR = document.createElement("span"); fadeR.className = "calm-cats-fade right"; fadeR.setAttribute("aria-hidden", "true"); wrap.appendChild(fadeR);
+    const fadeL = document.createElement("span"); fadeL.className = "calm-cats-fade left"; fadeL.setAttribute("aria-hidden", "true"); wrap.appendChild(fadeL);
+    const right = mk("right"), left = mk("left");
+    const sync = () => {
+      const max = catsEl.scrollWidth - catsEl.clientWidth;
+      const atEnd = catsEl.scrollLeft >= max - 4;
+      const atStart = catsEl.scrollLeft <= 4;
+      wrap.classList.toggle("can-right", max > 4 && !atEnd);
+      wrap.classList.toggle("can-left", max > 4 && !atStart);
+      right.hidden = !(max > 4 && !atEnd);
+      left.hidden = !(max > 4 && !atStart);
+    };
+    catsEl.addEventListener("scroll", sync, { passive: true });
+    window.addEventListener("resize", () => setTimeout(sync, 120));
+    new MutationObserver(sync).observe(catsEl, { childList: true });
+    sync(); setTimeout(sync, 400);
+  })();
 
   /* ---------- init ---------- */
   renderCats(); renderResults(); updateBadge(); setToggle(); lockMap(); setTimeout(framePreview, 60); setTimeout(framePreview, 500); window.addEventListener("resize", () => setTimeout(framePreview, 220));

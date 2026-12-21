@@ -7,7 +7,7 @@
   "address": "3206 Palm Drive, Delray Beach, FL 33483",
   "lat": 26.495093,
   "lng": -80.061194,
-  "photo": "images/palm-drive-hero.jpg",
+  "photo": "images/palm-drive-home-pool.jpg",
   "desc": "Your coastal home base in East Delray Beach — minutes from Atlantic Avenue, Delray Municipal Beach, Gulfstream Park, and Palm Beach County’s best public golf courses.",
   "note": "Check-in 4:00 PM · Check-out 10:00 AM · Hosted by Michael & Vittoria Bean"
 };
