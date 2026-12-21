@@ -91,7 +91,9 @@
     if (guideMain) guideMain.hidden = on;
     const nav = $("guideNav"); if (nav) nav.hidden = on;
     if (!on) { results.innerHTML = ""; return; }
-    const list = SPOTS.filter(s => inCat(s, cat) && matches(s));
+    let list = SPOTS.filter(s => inCat(s, cat) && matches(s));
+    // v6: in Restaurants, spots with a verified Book a Reservation link come first (stable within each group)
+    if (cat === "restaurants") list = list.filter(s => RESERVATIONS[s.id]).concat(list.filter(s => !RESERVATIONS[s.id]));
     const label = cat === "all" ? "Search results" : ((CHIP_CATS.find(c => c.id === cat) || CATS.find(c => c.id === cat) || {}).label || cat);
     let h = '<div class="calm-results-head"><h2>' + esc(label.replace(/^⛳\s*/, "")) + "</h2><span>" + list.length + (list.length === 1 ? " place" : " places") +
       (query.trim() ? " matching “" + esc(query.trim()) + "”" : "") + '</span></div>';
@@ -574,7 +576,11 @@
     primecatch: { platform: "OpenTable", url: "https://www.opentable.com/prime-catch-on-the-waterfront" },
     bananaboat: { platform: "OpenTable", url: "https://www.opentable.com/r/banana-boat-on-the-intracoastal-waterway-boyton-beach" },
     garyrack:   { platform: "Resy", url: "https://resy.com/cities/delray-beach-fl/venues/gary-racks-farmhouse-delray" },
-    lesorelle:  { platform: "Resy", url: "https://resy.com/cities/delray-beach-fl/venues/le-sorelle-delray" }
+    lesorelle:  { platform: "Resy", url: "https://resy.com/cities/delray-beach-fl/venues/le-sorelle-delray" },
+    /* v6: verified on each restaurant's official site / booking page (Dec 21, 2026) */
+    deck84:     { platform: "SevenRooms", url: "https://www.sevenrooms.com/explore/deck84/reservations/create/search" },
+    tramonti:   { platform: "SevenRooms", url: "https://www.sevenrooms.com/explore/tramonti/reservations/create/search" },
+    sweetwater: { platform: "Sweetwater", url: "https://www.sweetwater33.com/reservations-waitlist" }
   };
   function addReservation() {
     if (!sheetScroll) return;
