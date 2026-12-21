@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=5">
-<meta name="theme-color" content="#f7f4ee">
+<meta name="theme-color" content="#0D5C63">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Private Digital Concierge & Guest Map for Palm Drive (3206 Palm Drive, Delray Beach, FL 33483) — public golf courses, beach day planner, date night itineraries, half-day adventures, local events, and essentials.">
@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://a.basemaps.cartocdn.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="vendor/leaflet.css">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="v2.css">
@@ -23,14 +23,25 @@
 <body class="calm-guide">
 <!-- Calm preview: airy Guide-first header (prototype, does not replace palm-drive-map) -->
 <header class="calm-head" id="calmHead">
-  <div class="calm-head-inner">
-    <div class="calm-eyebrow">Sand and Stay · Delray Beach</div>
-    <h1 class="calm-title">Palm Drive</h1>
-    <p class="calm-sub">Your local guide to Delray Beach, curated by <b>Michael &amp; Vittoria Bean</b>. Browse calmly below, and open the map only when you want it.</p>
-    <div class="calm-toggle" role="tablist" aria-label="Guide or Map">
-      <button type="button" class="calm-tog active" id="calmTogGuide" role="tab" aria-selected="true" data-calm-view="guide">Guide</button>
-      <button type="button" class="calm-tog" id="calmTogMap" role="tab" aria-selected="false" data-calm-view="map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z"/><path d="M9 4v13.5M15 6.5V20"/></svg>Map</button>
+  <div class="calm-hero">
+    <img class="calm-hero-img" src="images/spots/spanishriver.jpg" alt="Sunset over the Atlantic coast near Delray Beach" fetchpriority="high">
+    <div class="calm-hero-scrim" aria-hidden="true"></div>
+    <div class="calm-hero-top">
+      <span class="calm-hero-brand"><img src="images/emblem.png" alt="">Sand and Stay</span>
+      <span class="calm-hero-addr">3206 Palm Drive</span>
     </div>
+    <div class="calm-hero-copy">
+      <div class="calm-eyebrow">Delray Beach · Sand and Stay Concierge</div>
+      <h1 class="calm-title">Palm Drive</h1>
+      <p class="calm-sub">Sun, sand &amp; local favorites, curated by <b>Michael &amp; Vittoria Bean</b>.</p>
+      <div class="calm-toggle" role="tablist" aria-label="Guide or Map">
+        <button type="button" class="calm-tog active" id="calmTogGuide" role="tab" aria-selected="true" data-calm-view="guide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16"/></svg>Guide</button>
+        <button type="button" class="calm-tog" id="calmTogMap" role="tab" aria-selected="false" data-calm-view="map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z"/><path d="M9 4v13.5M15 6.5V20"/></svg>Map</button>
+      </div>
+    </div>
+    <svg class="calm-hero-wave" viewBox="0 0 400 28" preserveAspectRatio="none" aria-hidden="true"><path d="M0 16c40-12 80-12 120 0s80 12 120 0 80-12 120 0 40 6 40 6V28H0z"/></svg>
+  </div>
+  <div class="calm-head-inner">
     <div class="calm-search" role="search">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
       <input id="calmSearch" type="search" inputmode="search" autocomplete="off" enterkeyhint="search" placeholder="Search pizza, coffee, golf, beach, Publix…" aria-label="Search places by name, cuisine, or keyword">
@@ -214,6 +225,20 @@
 </nav>
 
 <main class="guide" id="guide">
+  <!-- Calm v2: boutique resort Home Base welcome card -->
+  <section class="calm-home" id="calmHome" aria-label="Your home base at Palm Drive">
+    <button type="button" class="calm-home-card" data-calm-home>
+      <div class="calm-home-img"><img src="images/palm-drive-hero.jpg" alt="Palm Drive home base on the Delray Beach coast"><span class="calm-home-badge">Your Home Base</span></div>
+      <div class="calm-home-body">
+        <div class="calm-home-kicker">Welcome to</div>
+        <div class="calm-home-name">Palm Drive · Private Heated Pool Villa</div>
+        <p class="calm-home-desc">Your coastal home base in East Delray Beach — minutes from Atlantic Avenue, Delray Municipal Beach, Gulfstream Park, and Palm Beach County’s best public golf courses.</p>
+        <div class="calm-home-meta"><span>3206 Palm Drive, Delray Beach, FL 33483</span></div>
+        <div class="calm-home-note">Check-in 4:00 PM · Check-out 10:00 AM · Hosted by Michael &amp; Vittoria Bean</div>
+        <span class="calm-home-cta">Home base details &amp; directions <i aria-hidden="true">→</i></span>
+      </div>
+    </button>
+  </section>
   <!-- Compact Nature Passport Strip (refined, non-dominant) -->
   <section class="passport-strip" id="sec-passport-strip" aria-label="Nature Passport quick tracker">
     <div class="ps-left">
