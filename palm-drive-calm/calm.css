@@ -310,3 +310,256 @@ body.calm-map .crawl-pill{background:var(--calm-accent) !important}
 
 /* footer */
 body.calm-guide .guide-foot{border-top:1px solid rgba(214,196,170,.6)}
+
+/* ================= v3: Surprise Me vibe picker ================= */
+.csp{position:fixed;inset:0;z-index:2400;display:flex;align-items:flex-end;justify-content:center;font-family:var(--calm-sans)}
+.csp[hidden]{display:none!important}
+.csp-backdrop{position:absolute;inset:0;background:rgba(13,44,48,.46);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .28s ease}
+.csp.open .csp-backdrop{opacity:1}
+.csp-sheet{position:relative;z-index:1;width:100%;max-width:560px;max-height:92dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  background:radial-gradient(120% 60% at 100% 0%,rgba(230,243,242,.95) 0%,rgba(230,243,242,0) 60%),radial-gradient(90% 50% at 0% 100%,rgba(246,228,210,.8) 0%,rgba(246,228,210,0) 60%),#FBF7F0;
+  border-radius:28px 28px 0 0;padding:12px 18px calc(20px + env(safe-area-inset-bottom));
+  box-shadow:0 -24px 60px -20px rgba(8,40,44,.5);transform:translateY(100%);transition:transform .34s cubic-bezier(.2,.9,.25,1);color:var(--calm-ink)}
+.csp.open .csp-sheet{transform:translateY(0)}
+.csp-handle{width:44px;height:5px;border-radius:999px;background:#D9CBB6;margin:0 auto 12px}
+.csp-close{position:absolute;top:14px;right:16px;width:38px;height:38px;border-radius:50%;border:1px solid var(--calm-line);background:rgba(255,255,255,.85);display:grid;place-items:center;color:var(--calm-ink);cursor:pointer;box-shadow:0 4px 12px -8px rgba(20,60,64,.5)}
+.csp-close svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.csp-head{padding:4px 46px 16px 4px}
+.csp-kicker{display:inline-flex;align-items:center;gap:6px;font:700 10.5px/1 var(--calm-sans);letter-spacing:.16em;text-transform:uppercase;color:var(--calm-coral)}
+.csp-kicker svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.csp-title{font:500 30px/1.1 var(--calm-serif);letter-spacing:-.01em;color:var(--calm-accent);margin:8px 0 6px}
+.csp-lead{margin:0;font:400 14.5px/1.45 var(--calm-sans);color:var(--calm-muted)}
+.csp-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.csp-tile{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:10px;text-align:left;min-height:128px;padding:14px 14px 13px;border-radius:20px;border:1px solid rgba(214,196,170,.7);background:rgba(255,255,255,.86);box-shadow:0 10px 24px -18px rgba(20,60,64,.55);cursor:pointer;color:var(--calm-ink);font-family:var(--calm-sans);transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
+.csp-tile:active{transform:scale(.975)}
+.csp-tile:focus-visible{outline:3px solid rgba(20,116,124,.45);outline-offset:2px}
+.csp-ico{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:var(--calm-accent-soft);color:var(--calm-accent)}
+.csp-ico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.csp-tile.tone-coral .csp-ico{background:#FBEAE3;color:var(--calm-coral)}
+.csp-txt{display:flex;flex-direction:column;gap:3px}
+.csp-label{font:500 17.5px/1.15 var(--calm-serif);color:var(--calm-ink)}
+.csp-desc{font:400 12px/1.35 var(--calm-sans);color:var(--calm-muted)}
+.csp-count{margin-top:auto;display:inline-flex;align-items:center;font:600 11px/1 var(--calm-sans);letter-spacing:.03em;color:var(--calm-accent);background:var(--calm-accent-soft);padding:6px 9px;border-radius:999px}
+.csp-tile.tone-coral .csp-count{color:#A4543B;background:#FBEAE3}
+.csp-tile.featured{grid-column:1 / -1;flex-direction:row;align-items:center;gap:14px;min-height:92px;padding:16px 16px;border:0;color:#fff;
+  background:linear-gradient(135deg,#0B4F56 0%,#0D5C63 45%,#1A8389 100%);box-shadow:0 18px 34px -18px rgba(8,60,66,.85);overflow:hidden}
+.csp-tile.featured::after{content:"";position:absolute;right:-40px;top:-50px;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,rgba(255,214,170,.28),rgba(255,214,170,0) 70%);pointer-events:none}
+.csp-tile.featured .csp-ico{flex:0 0 auto;width:52px;height:52px;border-radius:17px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.32);color:#fff;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.csp-tile.featured .csp-ico svg{width:26px;height:26px}
+.csp-tile.featured .csp-txt{flex:1 1 auto;min-width:0}
+.csp-tile.featured .csp-label{font-size:21px;color:#fff}
+.csp-tile.featured .csp-desc{color:rgba(255,255,255,.82);font-size:12.5px}
+.csp-tile.featured .csp-count{margin-top:6px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);color:#fff}
+.csp-go{flex:0 0 auto;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--calm-accent)}
+.csp-go svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.csp-foot{margin-top:14px;text-align:center;font:400 12px/1.4 var(--calm-sans);color:var(--calm-muted)}
+.csp-foot b{color:var(--calm-accent);font-weight:600}
+body.csp-lock{overflow:hidden}
+@media (min-width:640px){
+  .csp{align-items:center;padding:24px}
+  .csp-sheet{border-radius:28px;max-width:600px;transform:translateY(24px) scale(.98);opacity:0;transition:transform .3s ease,opacity .3s ease}
+  .csp.open .csp-sheet{transform:none;opacity:1}
+  .csp-handle{display:none}
+}
+@media (max-width:359px){.csp-grid{grid-template-columns:1fr}.csp-tile{min-height:0}}
+@media (prefers-reduced-motion:reduce){.csp-sheet,.csp-backdrop{transition:none}}
+
+/* reveal overlay sits above the map and sheets */
+.surprise.calm-surprise-ov{z-index:2600}
+.surprise.calm-surprise-ov .surprise-card{background:#FFFDF9;border:1px solid rgba(214,196,170,.8);box-shadow:0 24px 60px rgba(8,40,44,.35)}
+.surprise.calm-surprise-ov .surprise-kicker{color:var(--calm-coral);font-family:var(--calm-sans)}
+.surprise.calm-surprise-ov .surprise-name{font-family:var(--calm-serif);font-weight:500;color:var(--calm-accent)}
+
+/* surprise banner inside the detail sheet */
+.csp-bar{margin:0 0 14px;padding:12px 12px 12px;border-radius:18px;background:linear-gradient(135deg,#E6F3F2 0%,#F3F7F2 55%,#FBF1E6 100%);border:1px solid rgba(20,116,124,.18);font-family:var(--calm-sans)}
+.csp-bar-kicker{display:inline-flex;align-items:center;gap:6px;font:700 10.5px/1 var(--calm-sans);letter-spacing:.14em;text-transform:uppercase;color:var(--calm-accent);margin:0 0 10px 2px}
+.csp-bar-kicker svg{width:14px;height:14px;fill:none;stroke:var(--calm-coral);stroke-width:1.8;stroke-linecap:round}
+.csp-bar-actions{display:flex;gap:8px}
+.csp-bar-btn{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:10px 12px;border-radius:999px;font:600 13px/1.15 var(--calm-sans);cursor:pointer;border:1px solid transparent}
+.csp-bar-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+.csp-bar-btn.roll{flex:1.6 1 auto;background:linear-gradient(135deg,var(--calm-accent),var(--calm-accent-2));color:#fff;box-shadow:0 10px 20px -12px rgba(8,60,66,.8)}
+.csp-bar-btn.change{flex:1 1 auto;background:rgba(255,255,255,.9);border-color:rgba(20,116,124,.3);color:var(--calm-accent)}
+/* v3: fit all six vibe tiles on a phone screen */
+@media (max-width:639px) and (max-height:900px){
+  .csp-sheet{padding-top:10px}
+  .csp-handle{margin-bottom:8px}
+  .csp-head{padding-bottom:12px}
+  .csp-title{font-size:28px;margin:6px 0 4px}
+  .csp-grid{gap:9px}
+  .csp-tile{min-height:112px;padding:12px 13px 11px;gap:8px}
+  .csp-ico{width:38px;height:38px;border-radius:13px}
+  .csp-ico svg{width:20px;height:20px}
+  .csp-tile.featured{min-height:84px;padding:14px}
+  .csp-foot{margin-top:11px}
+}
+
+/* =====================================================================
+   Palm Drive · Calm v3 — locked focal-point map hero on the Guide screen
+   ===================================================================== */
+/* compact coastal top bar */
+body.calm-guide .calm-top{max-width:1080px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 16px) 20px 14px}
+.calm-top-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.calm-top-brand{display:inline-flex;align-items:center;gap:8px;padding:5px 14px 5px 5px;border-radius:999px;background:linear-gradient(135deg,var(--calm-accent),var(--calm-accent-2));color:#fff;font:600 11px/1 var(--calm-sans);letter-spacing:.16em;text-transform:uppercase;box-shadow:0 8px 18px -12px rgba(13,92,99,.9)}
+.calm-top-brand img{width:24px;height:24px;border-radius:50%;object-fit:cover;background:#fff}
+.calm-top-addr{padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.8);border:1px solid var(--calm-line);color:var(--calm-accent);font:600 11.5px/1 var(--calm-sans);letter-spacing:.03em}
+body.calm-guide .calm-top .calm-eyebrow{font:600 10.5px/1.3 var(--calm-sans);letter-spacing:.22em;text-transform:uppercase;color:var(--calm-coral)}
+body.calm-guide .calm-top .calm-title{font-family:var(--calm-serif);font-weight:500;font-size:clamp(32px,8.6vw,46px);line-height:1.02;letter-spacing:-.015em;margin:6px 0 6px;color:var(--calm-accent)}
+body.calm-guide .calm-top .calm-title span{font-style:italic;font-weight:400;color:var(--calm-ink);opacity:.78;font-size:.72em}
+body.calm-guide .calm-top .calm-sub{margin:0;font:400 14px/1.5 var(--calm-sans);color:#52666a;max-width:560px}
+body.calm-guide .calm-top .calm-sub b{color:var(--calm-ink);font-weight:600}
+
+/* locked map preview frame */
+body.calm-guide #app{display:block !important;position:relative !important;inset:auto !important;width:auto !important;height:360px !important;max-width:1040px;margin:2px 16px 0;border-radius:28px;overflow:hidden;border:1px solid rgba(214,196,170,.9);background:#e9eef0;box-shadow:0 26px 50px -28px rgba(13,60,66,.6), 0 2px 0 rgba(255,255,255,.9) inset;z-index:1}
+body.calm-guide #app #topbar,
+body.calm-guide #app #controls,
+body.calm-guide #app #crawlBtn,
+body.calm-guide #app #subBar,
+body.calm-guide #app #listView{display:none !important}
+body.calm-guide #map{position:absolute;inset:0}
+body.calm-guide #map .leaflet-tile-pane{filter:saturate(1.08) contrast(1.02)}
+.calm-lock{display:none}
+body.calm-guide .calm-lock{display:block;position:absolute;inset:0;z-index:900;touch-action:pan-y;cursor:pointer;background:linear-gradient(180deg,rgba(13,60,66,.10) 0%,rgba(13,60,66,0) 18%,rgba(13,60,66,0) 72%,rgba(13,60,66,.22) 100%);-webkit-tap-highlight-color:transparent}
+body.calm-guide .calm-lock:focus-visible{outline:3px solid rgba(20,116,124,.6);outline-offset:-3px;border-radius:28px}
+.calm-lock-hint{position:absolute;left:12px;top:12px;display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:999px;background:rgba(255,255,255,.78);border:1px solid rgba(255,255,255,.75);-webkit-backdrop-filter:blur(12px) saturate(1.3);backdrop-filter:blur(12px) saturate(1.3);color:var(--calm-accent);font:600 11px/1 var(--calm-sans);letter-spacing:.02em;box-shadow:0 6px 16px -10px rgba(13,60,66,.6)}
+.calm-lock-hint svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.calm-openfull{position:absolute;right:12px;bottom:14px;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:11px 18px 11px 15px;border-radius:999px;background:rgba(255,255,255,.84);border:1px solid rgba(255,255,255,.85);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);color:var(--calm-accent);font:700 13.5px/1 var(--calm-sans);box-shadow:0 12px 26px -12px rgba(8,40,46,.7)}
+.calm-openfull svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+body.calm-guide .calm-lock:active .calm-openfull{transform:scale(.97)}
+
+/* search + categories now sit below the map preview */
+.calm-filters-wrap{display:block}
+body.calm-map .calm-filters-wrap{display:none !important}
+body.calm-guide .calm-head-inner{padding-top:16px}
+
+/* full-screen map: prominent Back to Guide */
+.calm-close-map{display:none}
+body.calm-map .calm-close-map{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:9px 16px 9px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.7);background:linear-gradient(135deg,var(--calm-accent),var(--calm-accent-2));color:#fff;font:700 13px/1 var(--calm-sans);white-space:nowrap;box-shadow:0 8px 18px -10px rgba(8,50,56,.8);cursor:pointer}
+.calm-close-map svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+body.calm-map .calm-map-switch{display:none !important}
+
+@media (min-width:760px){
+  body.calm-guide #app{height:460px !important;margin:4px auto 0;width:calc(100% - 40px) !important;border-radius:32px}
+  body.calm-guide .calm-top{padding-top:26px}
+}
+@media (max-width:380px){ .calm-lock-hint{font-size:10px;padding:6px 9px} }
+body.calm-guide.calm-filtering #app{display:none !important}
+.calm-toggle[hidden]{display:none !important}
+/* preview: slightly smaller pins so the coastline stays readable */
+body.calm-guide #map .pin{transform:scale(.8);transform-origin:50% 100%}
+body.calm-guide #map .home-pin, body.calm-guide #map .pin.home{transform:none}
+
+/* ================= v3 polish: Medical pill + Back to Top ================= */
+body.calm-guide .emg-float-btn{width:auto;height:46px;padding:0 16px 0 12px;border-radius:999px;justify-content:center;gap:8px;right:14px;background:rgba(255,255,255,.92);border:1px solid #F1CFC6;color:#B42318;-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);box-shadow:0 12px 26px -14px rgba(140,40,30,.55);font:700 13.5px/1 var(--calm-sans);letter-spacing:.01em}
+body.calm-guide .emg-float-btn span:not(.ef-cross){position:static;width:auto;height:auto;overflow:visible;clip:auto;white-space:nowrap;color:#B42318}
+body.calm-guide .emg-float-btn .ef-cross{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:7px;background:#D92D20;color:#fff !important;font-size:15px;line-height:1;box-shadow:0 2px 6px rgba(180,30,20,.35)}
+.calm-top-btn{position:fixed;left:14px;bottom:calc(var(--calm-bottom-h) + env(safe-area-inset-bottom) + 14px);z-index:1090;display:inline-flex;align-items:center;gap:6px;height:46px;padding:0 16px 0 13px;border-radius:999px;border:1px solid rgba(20,116,124,.28);background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);color:var(--calm-accent);font:700 13.5px/1 var(--calm-sans);box-shadow:0 12px 26px -14px rgba(13,60,66,.6);cursor:pointer;opacity:0;transform:translateY(10px);transition:opacity .25s ease,transform .25s ease;pointer-events:none}
+.calm-top-btn[hidden]{display:none !important}
+.calm-top-btn.show{opacity:1;transform:none;pointer-events:auto}
+.calm-top-btn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+body.calm-map .calm-top-btn{display:none !important}
+body.csp-lock .calm-top-btn{opacity:0 !important;pointer-events:none}
+@media (min-width:760px){.calm-top-btn{left:calc(50% - 260px - 110px)} body.calm-guide .emg-float-btn{right:calc(50% - 260px - 130px)}}
+@media (prefers-reduced-motion:reduce){.calm-top-btn{transition:none}}
+/* v3: keep all six surprise tiles visible on phones */
+@media (max-width:639px){
+  .csp-sheet{max-height:96dvh;padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+  .csp-tile{min-height:100px;padding:11px 13px 10px;gap:7px}
+  .csp-ico{width:36px;height:36px}
+  .csp-desc{font-size:11.5px}
+  .csp-tile.featured{min-height:78px}
+  .csp-head{padding-bottom:10px}
+  .csp-foot{margin-top:9px}
+}
+/* v3: Book a Reservation button in restaurant detail sheets */
+.calm-reserve{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:50px;margin:16px 0 10px;padding:13px 18px;border-radius:16px;background:linear-gradient(135deg,#0B4F56 0%,var(--calm-accent) 50%,var(--calm-accent-2) 100%);color:#fff !important;text-decoration:none;font:700 15px/1.1 var(--calm-sans);box-shadow:0 14px 28px -14px rgba(8,60,66,.85);border:1px solid rgba(255,255,255,.25)}
+.calm-reserve svg{width:19px;height:19px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+.calm-reserve small{font-weight:500;opacity:.88;font-size:13.5px}
+.calm-reserve i{font-style:normal;opacity:.85;font-size:14px}
+.calm-reserve:active{transform:scale(.985)}
+
+/* ================= v3: House Manual links ================= */
+.calm-top-right{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.calm-top-manual{display:inline-flex;align-items:center;gap:6px;padding:7px 13px 7px 11px;border-radius:999px;background:linear-gradient(135deg,var(--calm-accent),var(--calm-accent-2));color:#fff !important;text-decoration:none;font:700 12px/1 var(--calm-sans);letter-spacing:.02em;box-shadow:0 8px 18px -10px rgba(13,92,99,.9);white-space:nowrap}
+.calm-top-manual svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.calm-home-actions{display:flex;gap:10px;flex-wrap:wrap;margin:12px 2px 0}
+.calm-home-manual{flex:1 1 160px;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:11px 18px;border-radius:999px;background:linear-gradient(135deg,#0B4F56,var(--calm-accent) 55%,var(--calm-accent-2));color:#fff !important;text-decoration:none;font:700 14px/1 var(--calm-sans);box-shadow:0 12px 24px -14px rgba(8,60,66,.85)}
+.calm-home-manual svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.calm-home-details{flex:1 1 160px;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:11px 18px;border-radius:999px;border:1px solid rgba(20,116,124,.35);background:rgba(255,255,255,.9);color:var(--calm-accent);font:700 14px/1 var(--calm-sans);cursor:pointer}
+.calm-home-details i{font-style:normal}
+.calm-home-card:focus-visible{outline:3px solid rgba(20,116,124,.45);outline-offset:2px}
+.guide-foot a.foot-manual{font-weight:700;color:var(--calm-accent)}
+
+/* ================= v3: golf courses hide Yelp + price tiers ================= */
+.calm-golf .gimg-price, .calm-golf .cc-img-price, .calm-golf .gprice, .calm-golf .cc-price, .calm-golf .g-yelp, .calm-golf a[href*="yelp.com"],
+.calm-golf-sheet .pill.price, .calm-golf-sheet .pill.yelp, .calm-golf-sheet .act.yelp, .calm-golf-sheet a[href*="yelp.com"]{display:none !important}
+.calm-golf .cc-meta .cc-price + *, .calm-golf .cc-meta .dot:has(+ .cc-price){display:none !important}
+.calm-golf .cc-meta .dot:has(+ .cc-price){display:none !important}
+/* v3 polish: keep header pills on one line, tidy Home Base buttons, room above floating pills */
+.calm-top-brand{white-space:nowrap}
+.calm-top-right{flex-direction:column;align-items:flex-end;gap:6px}
+.calm-home-details,.calm-home-manual{white-space:nowrap}
+body.calm-guide{padding-bottom:calc(var(--calm-bottom-h) + env(safe-area-inset-bottom) + 84px)}
+
+/* ================= v4: header logo (no circle) + prominent House Manual ================= */
+body.calm-guide .calm-top-brand{display:inline-flex;align-items:center;gap:10px;padding:0;border-radius:0;background:none;box-shadow:none;color:var(--calm-accent);white-space:nowrap}
+body.calm-guide .calm-top-brand img{width:auto;height:46px;border-radius:0;background:none;object-fit:contain;display:block;filter:drop-shadow(0 2px 4px rgba(120,90,40,.10))}
+.calm-top-wordmark{font:600 15px/1 var(--calm-sans);letter-spacing:.2em;text-transform:uppercase;color:var(--calm-accent)}
+.calm-top-right{flex-direction:row;align-items:center}
+.calm-top-manual{gap:9px;min-height:48px;padding:12px 20px 12px 16px;font:700 15px/1 var(--calm-sans);letter-spacing:.01em;border:1px solid rgba(255,255,255,.35);box-shadow:0 12px 24px -12px rgba(13,92,99,.95), inset 0 1px 0 rgba(255,255,255,.25)}
+.calm-top-manual svg{width:19px;height:19px;stroke-width:2}
+@media (max-width:380px){ body.calm-guide .calm-top-brand img{height:40px} .calm-top-wordmark{font-size:13px;letter-spacing:.16em} .calm-top-manual{padding:11px 15px 11px 13px;font-size:14px} }
+@media (min-width:760px){ body.calm-guide .calm-top-brand img{height:58px} .calm-top-wordmark{font-size:18px} .calm-top-manual{min-height:52px;padding:14px 24px 14px 20px;font-size:16px} }
+
+/* ================= v4: golf card action row ================= */
+.gc-golf-card .gwhy, .gc-golf-card .gmeta, .gc-golf-card .cc-meta, .gc-golf-card .cc-hook{display:none !important}
+.gc-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+.gc-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:10px 16px;border-radius:999px;font:700 13.5px/1 var(--calm-sans);text-decoration:none;cursor:pointer;border:1px solid transparent;white-space:nowrap}
+.gc-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.gc-btn.tee{background:linear-gradient(135deg,#0B4F56,var(--calm-accent) 55%,var(--calm-accent-2));color:#fff !important;box-shadow:0 10px 20px -12px rgba(8,60,66,.85)}
+.gc-btn.call{background:var(--calm-accent-soft);border-color:rgba(20,116,124,.3);color:var(--calm-accent) !important}
+.gc-btn.details{background:rgba(255,255,255,.95);border-color:rgba(20,116,124,.32);color:var(--calm-accent)}
+.gc-btn.details i{font-style:normal}
+.gc-btn:active{transform:scale(.97)}
+/* v4: fit logo + wordmark + House Manual on narrow phones */
+@media (max-width:480px){
+  body.calm-guide .calm-top-brand{gap:8px}
+  body.calm-guide .calm-top-brand img{height:42px}
+  .calm-top-wordmark{font-size:12.5px;letter-spacing:.11em}
+  .calm-top-manual{min-height:46px;padding:11px 15px 11px 13px;font-size:14px;gap:7px}
+  .calm-top-manual svg{width:17px;height:17px}
+  .calm-top-row{gap:8px}
+}
+@media (max-width:350px){ .calm-top-wordmark{display:none} }
+
+/* v5: header shows only the clean Sand and Stay emblem (no wordmark) */
+body.calm-guide .calm-top-wordmark{display:none !important}
+body.calm-guide .calm-top-brand img{height:48px}
+@media (max-width:480px){ body.calm-guide .calm-top-brand img{height:46px} }
+@media (max-width:380px){ body.calm-guide .calm-top-brand img{height:42px} }
+@media (min-width:760px){ body.calm-guide .calm-top-brand img{height:60px} }
+
+/* v5: Book a Reservation on restaurant cards */
+.gc-rest-actions{margin-top:10px}
+.gc-rest-card .gmeta .go{display:none}
+@media (max-width:380px){.gc-rest-actions .gc-btn{padding:10px 13px;font-size:13px}}
+
+/* ================= v5: chip row scroll affordance ================= */
+.calm-cats-wrap{position:relative}
+.calm-cats-fade{position:absolute;top:0;bottom:10px;width:72px;pointer-events:none;opacity:0;transition:opacity .2s;z-index:2}
+.calm-cats-fade.right{right:-20px;background:linear-gradient(to right, rgba(250,246,239,0), #FAF6EF 75%)}
+.calm-cats-fade.left{left:-20px;width:56px;background:linear-gradient(to left, rgba(250,246,239,0), #FAF6EF 75%)}
+.calm-cats-wrap.can-right .calm-cats-fade.right,.calm-cats-wrap.can-left .calm-cats-fade.left{opacity:1}
+.calm-cats-chev{position:absolute;top:calc(50% - 5px);transform:translateY(-50%);z-index:3;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;padding:0 0 3px;border:1px solid rgba(13,92,99,.28);background:rgba(255,253,249,.82);-webkit-backdrop-filter:blur(10px) saturate(1.3);backdrop-filter:blur(10px) saturate(1.3);color:#0D5C63;font:500 26px/1 "Fraunces",Georgia,serif;box-shadow:0 6px 16px -8px rgba(13,60,66,.55);cursor:pointer}
+.calm-cats-chev.right{right:-8px}
+.calm-cats-chev.left{left:-8px}
+.calm-cats-chev[hidden]{display:none !important}
+.calm-cats-chev:active{transform:translateY(-50%) scale(.94)}
+.calm-cats-wrap .calm-cats{scroll-padding:0 44px}
+/* v5: keep the chevrons in the side gutters so they never cover a chip */
+.calm-cats-wrap .calm-cats{margin-right:14px;padding-right:6px;transition:margin .2s}
+.calm-cats-wrap.can-left .calm-cats{margin-left:14px;padding-left:6px}
+.calm-cats-chev{width:32px;height:32px}
+.calm-cats-chev.right{right:-18px}
+.calm-cats-chev.left{left:-18px}
+.calm-cats-fade.right{right:-20px;width:64px}
+.calm-cats-fade.left{left:-20px;width:64px}

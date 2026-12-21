@@ -18,36 +18,24 @@
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="v2.css">
 <link rel="stylesheet" href="v3.css">
-<link rel="stylesheet" href="calm.css?v=2">
+<link rel="stylesheet" href="calm.css?v=5">
+<link rel="stylesheet" href="journal.css?v=5">
 </head>
 <body class="calm-guide">
 <!-- Calm preview: airy Guide-first header (prototype, does not replace palm-drive-map) -->
 <header class="calm-head" id="calmHead">
-  <div class="calm-hero">
-    <img class="calm-hero-img" src="images/spots/spanishriver.jpg" alt="Sunset over the Atlantic coast near Delray Beach" fetchpriority="high">
-    <div class="calm-hero-scrim" aria-hidden="true"></div>
-    <div class="calm-hero-top">
-      <span class="calm-hero-brand"><img src="images/emblem.png" alt="">Sand and Stay</span>
-      <span class="calm-hero-addr">3206 Palm Drive</span>
+  <div class="calm-top">
+    <div class="calm-top-row">
+      <span class="calm-top-brand"><img src="images/emblem.png" alt="Sand and Stay logo" width="480" height="248"></span>
+      <span class="calm-top-right"><a class="calm-top-manual" href="https://sandandstay.github.io/Guides/palm-drive/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16"/><path d="M8 7.5h8M8 11h6"/></svg>House Manual</a></span>
     </div>
-    <div class="calm-hero-copy">
-      <div class="calm-eyebrow">Delray Beach · Sand and Stay Concierge</div>
-      <h1 class="calm-title">Palm Drive</h1>
-      <p class="calm-sub">Sun, sand &amp; local favorites, curated by <b>Michael &amp; Vittoria Bean</b>.</p>
-      <div class="calm-toggle" role="tablist" aria-label="Guide or Map">
-        <button type="button" class="calm-tog active" id="calmTogGuide" role="tab" aria-selected="true" data-calm-view="guide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16"/></svg>Guide</button>
-        <button type="button" class="calm-tog" id="calmTogMap" role="tab" aria-selected="false" data-calm-view="map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z"/><path d="M9 4v13.5M15 6.5V20"/></svg>Map</button>
-      </div>
+    <div class="calm-eyebrow">Delray Beach · Sand and Stay Concierge</div>
+    <h1 class="calm-title">Palm Drive <span>· Delray Beach</span></h1>
+    <p class="calm-sub">Thoughtfully curated by <b>Sand and Stay</b></p>
+    <div class="calm-toggle" role="tablist" aria-label="Guide or Map" hidden>
+      <button type="button" class="calm-tog active" id="calmTogGuide" role="tab" aria-selected="true" data-calm-view="guide">Guide</button>
+      <button type="button" class="calm-tog" id="calmTogMap" role="tab" aria-selected="false" data-calm-view="map">Map</button>
     </div>
-    <svg class="calm-hero-wave" viewBox="0 0 400 28" preserveAspectRatio="none" aria-hidden="true"><path d="M0 16c40-12 80-12 120 0s80 12 120 0 80-12 120 0 40 6 40 6V28H0z"/></svg>
-  </div>
-  <div class="calm-head-inner">
-    <div class="calm-search" role="search">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
-      <input id="calmSearch" type="search" inputmode="search" autocomplete="off" enterkeyhint="search" placeholder="Search pizza, coffee, golf, beach, Publix…" aria-label="Search places by name, cuisine, or keyword">
-      <button type="button" class="calm-search-clear" id="calmSearchClear" aria-label="Clear search" hidden>&times;</button>
-    </div>
-    <div class="calm-cats" id="calmCats" role="tablist" aria-label="Categories"></div>
   </div>
 </header>
 <section class="calm-results" id="calmResults" hidden aria-live="polite"></section>
@@ -132,11 +120,28 @@
     </button>
   </div>
 
+  <!-- Calm v3: transparent lock layer over the focal-point map preview (vertical page scroll passes through) -->
+  <div class="calm-lock" id="calmLock" role="button" tabindex="0" aria-label="Map preview of Delray Beach. Tap to open the full interactive map.">
+    <span class="calm-lock-hint"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Preview · stays still while you scroll</span>
+    <span class="calm-openfull" id="calmOpenFull"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg>Open Full Map</span>
+  </div>
+
   <!-- List view -->
   <section id="listView" class="list-view" hidden aria-label="List of places">
     <div class="list-inner" id="listInner"></div>
   </section>
 
+</div>
+
+<div class="calm-filters-wrap" id="calmFiltersWrap">
+  <div class="calm-head-inner" id="calmFilters">
+    <div class="calm-search" role="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <input id="calmSearch" type="search" inputmode="search" autocomplete="off" enterkeyhint="search" placeholder="Search pizza, coffee, golf, beach, Publix…" aria-label="Search places by name, cuisine, or keyword">
+      <button type="button" class="calm-search-clear" id="calmSearchClear" aria-label="Clear search" hidden>&times;</button>
+    </div>
+    <div class="calm-cats" id="calmCats" role="tablist" aria-label="Categories"></div>
+  </div>
 </div>
 
 <!-- Calm preview: overlays moved outside #app so the detail sheet & passport open on the Guide screen too -->
@@ -227,8 +232,8 @@
 <main class="guide" id="guide">
   <!-- Calm v2: boutique resort Home Base welcome card -->
   <section class="calm-home" id="calmHome" aria-label="Your home base at Palm Drive">
-    <button type="button" class="calm-home-card" data-calm-home>
-      <div class="calm-home-img"><img src="images/palm-drive-hero.jpg" alt="Palm Drive home base on the Delray Beach coast"><span class="calm-home-badge">Your Home Base</span></div>
+    <div class="calm-home-card" data-calm-home role="button" tabindex="0" aria-label="Palm Drive home base details and directions">
+      <div class="calm-home-img"><img src="images/palm-drive-home-pool.jpg" alt="The Palm Drive home and private pool"><span class="calm-home-badge">Your Home Base</span></div>
       <div class="calm-home-body">
         <div class="calm-home-kicker">Welcome to</div>
         <div class="calm-home-name">Palm Drive · Private Heated Pool Villa</div>
@@ -237,7 +242,8 @@
         <div class="calm-home-note">Check-in 4:00 PM · Check-out 10:00 AM · Hosted by Michael &amp; Vittoria Bean</div>
         <span class="calm-home-cta">Home base details &amp; directions <i aria-hidden="true">→</i></span>
       </div>
-    </button>
+    </div>
+    <div class="calm-home-actions"><a class="calm-home-manual" href="https://sandandstay.github.io/Guides/palm-drive/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16"/><path d="M8 7.5h8M8 11h6"/></svg>House Manual</a><button type="button" class="calm-home-details" data-calm-home>Home base details <i aria-hidden="true">→</i></button></div>
   </section>
   <!-- Compact Nature Passport Strip (refined, non-dominant) -->
   <section class="passport-strip" id="sec-passport-strip" aria-label="Nature Passport quick tracker">
@@ -423,7 +429,7 @@
 
 <footer class="guide-foot">
   <svg class="foot-orn" viewBox="0 0 120 16" aria-hidden="true"><path d="M0 8h44M76 8h44"/><path d="M60 2c3 3 3 9 0 12-3-3-3-9 0-12z"/><path d="M52 8c2-3 5-3 6 0-1 3-4 3-6 0zM68 8c-2-3-5-3-6 0 1 3 4 3 6 0z"/></svg>
-  <div>3206 Palm Drive · Delray Beach, FL 33483 · <a href="https://sandandstay.github.io/Guides/palm-drive/" target="_blank" rel="noopener">Digital House Guidebook ↗</a> · <a href="https://sandandstay.com/properties/delray-beach-pool-in-law-suite" target="_blank" rel="noopener">Book Direct ↗</a></div>
+  <div>3206 Palm Drive · Delray Beach, FL 33483 · <a class="foot-manual" href="https://sandandstay.github.io/Guides/palm-drive/" target="_blank" rel="noopener noreferrer">House Manual ↗</a> · <a href="https://sandandstay.com/properties/delray-beach-pool-in-law-suite" target="_blank" rel="noopener">Book Direct ↗</a></div>
   <div>Hosted by <b>Michael &amp; Vittoria Bean</b></div>
   <div class="foot-brand">Sand and Stay · <a href="https://sandandstay.com" target="_blank" rel="noopener">sandandstay.com</a></div>
   <p class="foot-note">Drive times, hours, and seasonal golf greens fees are approximate and subject to change — please confirm tee times and hours directly before heading out.</p>
@@ -432,7 +438,7 @@
 <!-- 3. Persistent Emergency & Essentials Shortcut (Accessible from Anywhere) -->
 <button type="button" class="emg-float-btn" id="emgFloatBtn" aria-label="Open Emergency and Essentials">
   <span class="ef-cross" aria-hidden="true">✚</span>
-  <span>Emergency &amp; Essentials</span>
+  <span class="ef-label">Medical</span>
 </button>
 
 <div id="emgModal" class="emg-modal" role="dialog" aria-modal="true" aria-labelledby="emgModalTitle" hidden>
@@ -493,6 +499,9 @@
   </div>
 </div>
 
+<!-- Calm v3: Back to Top (appears after scrolling) -->
+<button type="button" class="calm-top-btn" id="calmBackTop" aria-label="Back to top" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg><span>Top</span></button>
+
 <!-- Calm preview: subtle app-style bottom bar -->
 <nav class="calm-bottom" id="calmBottom" aria-label="Concierge shortcuts">
   <button type="button" class="cb-item active" data-cb="guide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16"/><path d="M8 7.5h8M8 11h6"/></svg><span>Guide</span></button>
@@ -511,6 +520,24 @@
 <script src="v3.js"></script>
 <script src="concierge.js"></script>
 <script src="concierge-v2.js"></script>
-<script src="calm.js?v=2"></script>
+<!-- Calm v3: Surprise Me vibe picker (bottom sheet) -->
+<div class="csp" id="calmSurprisePicker" hidden>
+  <div class="csp-backdrop" data-csp-close></div>
+  <div class="csp-sheet" role="dialog" aria-modal="true" aria-labelledby="cspTitle">
+    <div class="csp-handle" aria-hidden="true"></div>
+    <button type="button" class="csp-close" data-csp-close aria-label="Close surprise picker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="csp-head">
+      <div class="csp-kicker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="2.6"/></svg>Sand and Stay Concierge</div>
+      <h2 class="csp-title" id="cspTitle">What kind of surprise?</h2>
+      <p class="csp-lead">Pick a vibe and we’ll reveal a local favorite near Palm Drive.</p>
+    </div>
+    <div class="csp-grid" id="cspGrid"></div>
+    <div class="csp-foot">Every pick comes with directions, Yelp, and a one-tap <b>Show on Map</b>.</div>
+
+  </div>
+</div>
+<!-- My Delray Experience: personal vacation journal (Sand and Stay) -->
+<script src="journal.js?v=5"></script>
+<script src="calm.js?v=5"></script>
 </body>
 </html>
