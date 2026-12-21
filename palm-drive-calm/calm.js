@@ -639,6 +639,41 @@
   });
 
 
+  /* ---------- v4: golf cards get Book a Tee Time / Call + Details action row ---------- */
+  function telFor(p) { return "tel:+1" + String(p || "").replace(/\D/g, ""); }
+  function golfCardActions() {
+    document.querySelectorAll("main.guide .gcard[data-jump-spot], #calmResults .calm-card[data-calm-spot]").forEach(cardEl => {
+      const id = cardEl.dataset.jumpSpot || cardEl.dataset.calmSpot;
+      if (!GOLF_IDS.includes(id) || cardEl.querySelector(".gc-actions")) return;
+      const s = byId[id]; if (!s) return;
+      const body = cardEl.querySelector(".gbody, .cc-body"); if (!body) return;
+      const name = body.querySelector(".gnm, .cc-name"); if (!name) return;
+      cardEl.classList.add("gc-golf-card");
+      const tee = TEE_TIMES[id];
+      const row = document.createElement("div");
+      row.className = "gc-actions";
+      let h = "";
+      if (tee) {
+        h += '<a class="gc-btn tee" href="' + tee.url + '" target="_blank" rel="noopener noreferrer" data-gc-stop><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/><path d="m8.5 15 2.2 2.2 4.3-4.4"/></svg>Book a Tee Time</a>';
+      } else if (s.phone) {
+        h += '<a class="gc-btn call" href="' + telFor(s.phone) + '" data-gc-stop aria-label="Call ' + esc(s.name) + ' at ' + esc(s.phone) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Call</a>';
+      }
+      h += '<button type="button" class="gc-btn details" data-gc-details="' + id + '">Details <i aria-hidden="true">→</i></button>';
+      row.innerHTML = h;
+      name.insertAdjacentElement("afterend", row);
+    });
+  }
+  // capture phase: booking / call links act directly and never open the detail sheet
+  document.addEventListener("click", e => {
+    const stop = e.target.closest("[data-gc-stop]");
+    if (stop) { e.stopPropagation(); return; }
+    const d = e.target.closest("[data-gc-details]");
+    if (d) { e.preventDefault(); e.stopPropagation(); FC.openSheet(d.dataset.gcDetails); }
+  }, true);
+  new MutationObserver(() => golfCardActions()).observe(document.body, { childList: true, subtree: true });
+  golfCardActions();
+
+
   /* ---------- init ---------- */
   renderCats(); renderResults(); updateBadge(); setToggle(); lockMap(); setTimeout(framePreview, 60); setTimeout(framePreview, 500); window.addEventListener("resize", () => setTimeout(framePreview, 220));
   // deep links such as #plan or #saved

@@ -499,3 +499,34 @@ body.csp-lock .calm-top-btn{opacity:0 !important;pointer-events:none}
 .calm-top-right{flex-direction:column;align-items:flex-end;gap:6px}
 .calm-home-details,.calm-home-manual{white-space:nowrap}
 body.calm-guide{padding-bottom:calc(var(--calm-bottom-h) + env(safe-area-inset-bottom) + 84px)}
+
+/* ================= v4: header logo (no circle) + prominent House Manual ================= */
+body.calm-guide .calm-top-brand{display:inline-flex;align-items:center;gap:10px;padding:0;border-radius:0;background:none;box-shadow:none;color:var(--calm-accent);white-space:nowrap}
+body.calm-guide .calm-top-brand img{width:auto;height:46px;border-radius:0;background:none;object-fit:contain;display:block;filter:drop-shadow(0 2px 4px rgba(120,90,40,.10))}
+.calm-top-wordmark{font:600 15px/1 var(--calm-sans);letter-spacing:.2em;text-transform:uppercase;color:var(--calm-accent)}
+.calm-top-right{flex-direction:row;align-items:center}
+.calm-top-manual{gap:9px;min-height:48px;padding:12px 20px 12px 16px;font:700 15px/1 var(--calm-sans);letter-spacing:.01em;border:1px solid rgba(255,255,255,.35);box-shadow:0 12px 24px -12px rgba(13,92,99,.95), inset 0 1px 0 rgba(255,255,255,.25)}
+.calm-top-manual svg{width:19px;height:19px;stroke-width:2}
+@media (max-width:380px){ body.calm-guide .calm-top-brand img{height:40px} .calm-top-wordmark{font-size:13px;letter-spacing:.16em} .calm-top-manual{padding:11px 15px 11px 13px;font-size:14px} }
+@media (min-width:760px){ body.calm-guide .calm-top-brand img{height:58px} .calm-top-wordmark{font-size:18px} .calm-top-manual{min-height:52px;padding:14px 24px 14px 20px;font-size:16px} }
+
+/* ================= v4: golf card action row ================= */
+.gc-golf-card .gwhy, .gc-golf-card .gmeta, .gc-golf-card .cc-meta, .gc-golf-card .cc-hook{display:none !important}
+.gc-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+.gc-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:10px 16px;border-radius:999px;font:700 13.5px/1 var(--calm-sans);text-decoration:none;cursor:pointer;border:1px solid transparent;white-space:nowrap}
+.gc-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.gc-btn.tee{background:linear-gradient(135deg,#0B4F56,var(--calm-accent) 55%,var(--calm-accent-2));color:#fff !important;box-shadow:0 10px 20px -12px rgba(8,60,66,.85)}
+.gc-btn.call{background:var(--calm-accent-soft);border-color:rgba(20,116,124,.3);color:var(--calm-accent) !important}
+.gc-btn.details{background:rgba(255,255,255,.95);border-color:rgba(20,116,124,.32);color:var(--calm-accent)}
+.gc-btn.details i{font-style:normal}
+.gc-btn:active{transform:scale(.97)}
+/* v4: fit logo + wordmark + House Manual on narrow phones */
+@media (max-width:480px){
+  body.calm-guide .calm-top-brand{gap:8px}
+  body.calm-guide .calm-top-brand img{height:42px}
+  .calm-top-wordmark{font-size:12.5px;letter-spacing:.11em}
+  .calm-top-manual{min-height:46px;padding:11px 15px 11px 13px;font-size:14px;gap:7px}
+  .calm-top-manual svg{width:17px;height:17px}
+  .calm-top-row{gap:8px}
+}
+@media (max-width:350px){ .calm-top-wordmark{display:none} }
