@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Private Digital Concierge & Guest Map for Golden Mango Oasis (1896 71st Street South, Boynton Beach, FL 33426) — public golf courses, beach day planner, date night itineraries, half-day adventures, local events, and essentials.">
-<title>Golden Mango Oasis · Boynton Beach Digital Concierge · Sand and Stay</title>
+<title>Golden Mango Oasis · Boynton Beach Local Guide · Curated by Sand and Stay</title>
 <link rel="icon" href="images/emblem.png">
 <link rel="apple-touch-icon" href="images/emblem.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,9 +18,9 @@
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="v2.css">
 <link rel="stylesheet" href="v3.css">
-<link rel="stylesheet" href="calm.css?v=2">
-<link rel="stylesheet" href="journal.css?v=2">
-<link rel="stylesheet" href="day-plan-builder.css?v=2">
+<link rel="stylesheet" href="calm.css?v=3">
+<link rel="stylesheet" href="journal.css?v=3">
+<link rel="stylesheet" href="day-plan-builder.css?v=3">
 </head>
 <body class="calm-guide">
 <!-- Golden Mango Oasis · Calm Guide-first interactive guest concierge (Sand and Stay) -->
@@ -30,7 +30,7 @@
       <span class="calm-top-brand"><img src="images/emblem.png" alt="Sand and Stay logo" width="480" height="248"></span>
       <span class="calm-top-right"><a class="calm-top-manual" href="https://sandandstay.github.io/Guides/mango-oasis/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16"/><path d="M8 7.5h8M8 11h6"/></svg>House Manual</a></span>
     </div>
-    <div class="calm-eyebrow">Boynton Beach · Sand and Stay Concierge</div>
+    <div class="calm-eyebrow">Boynton Beach · Curated by Sand and Stay</div>
     <h1 class="calm-title">Golden Mango Oasis <span>· Boynton Beach</span></h1>
     <p class="calm-sub">Thoughtfully curated by <b>Sand and Stay</b></p>
     <div class="calm-toggle" role="tablist" aria-label="Guide or Map" hidden>
@@ -44,7 +44,7 @@
 <header class="welcome concierge-hero" id="welcome">
   <div class="welcome-inner">
     <div class="welcome-copy">
-      <div class="concierge-pill"><span class="cp-dot"></span>Sand and Stay · Private Digital Concierge</div>
+      <div class="concierge-pill"><span class="cp-dot"></span>Curated by Sand and Stay · Private Guest Guide</div>
       <div class="welcome-eyebrow"><span class="eyebrow-rule"></span>1896 71st Street South · Boynton Beach, Florida<span class="eyebrow-rule"></span></div>
       <h1 class="welcome-title">Welcome to Boynton Beach.<br><em>Your local concierge awaits.</em></h1>
       <p class="welcome-sub">Curated personally by <b>Michael &amp; Vittoria Bean</b> for your stay at Golden Mango Oasis — verified public golf courses, beach day planning, Atlantic Avenue favorites, half-day adventures, and local secrets.</p>
@@ -81,7 +81,7 @@
           <svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
         </div>
         <div class="brand-text">
-          <div class="brand-kicker">Sand and Stay<span class="kicker-ext"> · Digital Concierge</span></div>
+          <div class="brand-kicker">Curated by Sand and Stay<span class="kicker-ext"> · Local Guide</span></div>
           <h1>Golden Mango Oasis</h1>
           <div class="brand-sub">Delray Beach · Coastal Palm Beach</div>
         </div>
@@ -490,7 +490,7 @@
   <div class="sp-backdrop" id="spBackdrop"></div>
   <div class="sp-card">
     <button type="button" class="sp-close" id="spClose" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-    <div class="sp-kicker" id="spKicker">Sand and Stay Concierge</div>
+    <div class="sp-kicker" id="spKicker">Curated by Sand and Stay</div>
     <h3 class="sp-title" id="spTitle">Surprise Pick</h3>
     <div class="sp-stage" id="spStage"></div>
     <div class="sp-actions">
@@ -513,13 +513,13 @@
 </nav>
 
 <script src="vendor/leaflet.js"></script>
-<script src="data.js?v=2"></script>
+<script src="data.js?v=3"></script>
 <script src="extras.js"></script>
 <script src="winter-essentials.js"></script>
-<script src="app.js?v=2"></script>
+<script src="app.js?v=3"></script>
 <script src="v2.js"></script>
 <script src="v3.js"></script>
-<script src="concierge.js"></script>
+<script src="concierge.js?v=3"></script>
 <script src="concierge-v2.js"></script>
 <!-- Calm v3: Surprise Me vibe picker (bottom sheet) -->
 <div class="csp" id="calmSurprisePicker" hidden>
@@ -528,7 +528,7 @@
     <div class="csp-handle" aria-hidden="true"></div>
     <button type="button" class="csp-close" data-csp-close aria-label="Close surprise picker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     <div class="csp-head">
-      <div class="csp-kicker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="2.6"/></svg>Sand and Stay Concierge</div>
+      <div class="csp-kicker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="2.6"/></svg>Curated by Sand and Stay</div>
       <h2 class="csp-title" id="cspTitle">What kind of surprise?</h2>
       <p class="csp-lead">Pick a vibe and we’ll reveal a local favorite near Golden Mango Oasis.</p>
     </div>
@@ -538,9 +538,9 @@
   </div>
 </div>
 <!-- My Delray Experience: personal vacation journal (Sand and Stay) -->
-<script src="journal.js?v=2"></script>
-<script src="calm.js?v=2"></script>
+<script src="journal.js?v=3"></script>
+<script src="calm.js?v=3"></script>
 <!-- Create Your Own Day Plan builder (Sand and Stay) -->
-<script src="day-plan-builder.js?v=2"></script>
+<script src="day-plan-builder.js?v=3"></script>
 </body>
 </html>

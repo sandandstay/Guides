@@ -508,7 +508,7 @@
       "<title>My Golden Mango Experience · Sand and Stay</title>" +
       '<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">' +
       "<style>" + css + "</style></head><body class=\"jr-keepsake\">" + postcardHtml(true) +
-      '<p class="jr-keepsake-note">Saved from the Golden Mango Oasis Digital Concierge · Sand and Stay</p></body></html>';
+      '<p class="jr-keepsake-note">Saved from the Golden Mango Oasis Local Guide · Curated by Sand and Stay</p></body></html>';
   }
   function keepsakeCss() {
     return "body.jr-keepsake{margin:0;padding:32px 16px;background:#FAF6EF;color:#1D2B30;font-family:'Plus Jakarta Sans',system-ui,sans-serif}" +

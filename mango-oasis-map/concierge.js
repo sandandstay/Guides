@@ -84,7 +84,7 @@
     if (!s) return;
     currentPick = s;
 
-    kickerEl.textContent = mode === "kid" ? "Sand and Stay · Family Concierge" : "Sand and Stay · Date Night Concierge";
+    kickerEl.textContent = mode === "kid" ? "Curated by Sand and Stay · Family Picks" : "Curated by Sand and Stay · Date Night Picks";
     titleEl.textContent = mode === "kid" ? "Surprise Kid Fun Activity" : "Surprise Date Night";
 
     stage.classList.remove("sp-reveal");
