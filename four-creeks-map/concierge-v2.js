@@ -1,4 +1,5 @@
-/* Four Creeks Retreat · Boutique Coastal Luxury Concierge Modules (Beach Planner, Half-Day Adventures, Live Events, Upgrades, Unified Date Night, Emergency Drawer) */
+/* Four Creeks Retreat · Girard, PA & Lake Erie Concierge Modules
+   (Lake Erie Shores & Parks Planner, Half-Day Adventures, Erie County Events, Upgrades, Date Night, Emergency Drawer) */
 (function () {
   "use strict";
   const FC = window.FC;
@@ -14,16 +15,15 @@
   }
 
   function dirLinks(lat, lng) {
-    const o = HOME.lat + "," + HOME.lng;
-    const d = lat + "," + lng;
+    const o = HOME.lat + "," + HOME.lng, d = lat + "," + lng;
     return {
-      apple: "https://maps.apple.com/?saddr=" + o + "&daddr=" + d + "&dirflg=d",
-      google: "https://www.google.com/maps/dir/?api=1&origin=" + o + "&destination=" + d + "&travelmode=driving"
+      google: "https://www.google.com/maps/dir/?api=1&origin=" + o + "&destination=" + d + "&travelmode=driving",
+      apple: "https://maps.apple.com/?saddr=" + o + "&daddr=" + d + "&dirflg=d"
     };
   }
 
   /* =========================================================================
-     1. UNIFIED DATE NIGHT EXPERIENCE (Browse Spots | Build Your Evening | Surprise)
+     1. UNIFIED DATE NIGHT CONCIERGE (Browse Spots + Ready-Made Evenings)
      ========================================================================= */
   const dnModeTabs = $("dnModeTabs");
   const dnPaneBrowse = $("dnPaneBrowse");
@@ -32,92 +32,92 @@
   function renderDateBrowse() {
     const grid = $("dnBrowseGrid");
     if (!grid) return;
-    const sec = (window.FC_SECTIONS || []).find(s => s.id === "datenight");
-    if (!sec) return;
-    grid.innerHTML = sec.items.map(it => {
-      const s = byId[it.id];
-      if (!s) return "";
+    const secs = window.FC_SECTIONS || [];
+    const dn = secs.find(s => s.id === "datenight");
+    const items = (dn && dn.items) ? dn.items : [
+      { id: "olivers", badge: "Waterfront", why: "Lake Erie bayfront views, craft cocktails, and upscale dinner on Erie’s waterfront (open year-round)." },
+      { id: "cork", badge: "Date Night", why: "Wood-fired steaks, creative small plates, and craft cocktails in a stylish Erie setting (open year-round)." },
+      { id: "fullcircle", badge: "Walkable", why: "Cozy family-owned winery & wine bar just a 2-minute walk down Main Street (open year-round)." },
+      { id: "mike", badge: "Local Favorite", why: "Warm neighborhood Italian comfort food in Girard — easy walk or 2-minute drive (open year-round)." },
+      { id: "twistedelk", badge: "Craft Brews", why: "Craft beer, flatbreads, and cozy pub atmosphere right in Girard (open year-round)." },
+      { id: "lecpark", badge: "Sunset", why: "Dramatic Lake Erie bluff overlooks just 7 minutes away — stunning sunsets all four seasons." }
+    ];
+    grid.innerHTML = items.map(it => {
+      const s = byId[it.id]; if (!s) return "";
+      const pill = window.FC_SEASON_PILL ? window.FC_SEASON_PILL(s, "in-gcard") : "";
       return '<button class="gcard" type="button" data-jump-spot="' + s.id + '">' +
-        '<div class="gimg"><img loading="lazy" src="' + s.photo + '" alt="' + esc(s.name) + '">' +
-        (it.badge ? '<span class="gtag">' + esc(it.badge) + '</span>' : '') +
-        (s.price ? '<span class="gimg-price">' + esc(s.price) + '</span>' : '') +
-        '</div>' +
-        '<div class="gbody"><div class="gnm">' + esc(s.name) + '</div>' +
-        '<div class="gwhy">' + esc(it.why) + '</div>' +
-        '<div class="gmeta"><span>' + esc(s.time) + (s.price ? ' · <b class="gprice">' + esc(s.price) + '</b>' : '') + '</span>' +
-        (s.yelp ? '<a class="g-yelp" href="' + esc(s.yelp) + '" target="_blank" rel="noopener">Yelp ↗</a>' : '<span class="go">View on map ›</span>') +
-        '</div></div></button>';
+        '<div class="gimg"><img loading="lazy" src="' + s.photo + '" alt="' + esc(s.short || s.name) + '">' +
+        '<span class="gtag' + (it.badge ? ' pick' : '') + '">' + esc(it.badge || 'Date Night') + '</span></div>' +
+        '<div class="gbody"><div class="gnm">' + esc(s.short || s.name) + '</div>' +
+        (pill ? '<div class="gseason">' + pill + '</div>' : '') +
+        '<div class="gwhy">' + esc(it.why || s.desc) + '</div>' +
+        '<div class="gmeta"><span>' + esc(s.time) + ' from home</span><span class="go">View on map ›</span></div></div></button>';
     }).join("");
-    grid.addEventListener("click", e => {
-      if (e.target.closest("a")) return;
-      const b = e.target.closest("[data-jump-spot]");
-      if (b) jump(b.dataset.jumpSpot);
-    });
   }
   renderDateBrowse();
 
   if (dnModeTabs) {
     dnModeTabs.addEventListener("click", e => {
-      const b = e.target.closest("[data-dn-mode]");
-      if (!b) return;
-      const mode = b.dataset.dnMode;
-      if (mode === "surprise") {
-        if (window.FC_CONCIERGE && FC_CONCIERGE.openSurprise) FC_CONCIERGE.openSurprise("date");
-        return;
-      }
-      dnModeTabs.querySelectorAll("[data-dn-mode]").forEach(x => {
-        const on = x === b;
-        x.classList.toggle("active", on);
-        x.setAttribute("aria-selected", String(on));
+      const btn = e.target.closest("[data-dn-mode]"); if (!btn) return;
+      const mode = btn.dataset.dnMode;
+      dnModeTabs.querySelectorAll("[data-dn-mode]").forEach(b => {
+        const on = b.dataset.dnMode === mode;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-selected", on);
       });
       if (dnPaneBrowse) dnPaneBrowse.hidden = mode !== "browse";
       if (dnPanePlans) dnPanePlans.hidden = mode !== "plans";
     });
   }
 
+  document.addEventListener("click", e => {
+    const j = e.target.closest("#dnBrowseGrid [data-jump-spot]");
+    if (j) jump(j.dataset.jumpSpot);
+  });
+
   /* =========================================================================
-     2. BEACH DAY PLANNER
+     2. LAKE ERIE SHORES & PARKS PLANNER (Year-Round & Seasonal Guidance)
      ========================================================================= */
   const BEACHES = [
     {
-      id: "delraybeach",
-      tag: "Signature · Steps to Atlantic Ave",
-      access: "Direct walk-on access at S Ocean Blvd & E Atlantic Ave with lifeguards (9 AM–5 PM) and wide golden sand.",
-      parking: "Metered street & public beach lots along A1A and side streets (pay by app/kiosk; arrive before 10 AM on weekends).",
-      facilities: "Public restrooms, outdoor freshwater rinse showers, and bike racks along the pavilion entrances.",
-      rentals: "Oceanside Beach Service sets up chairs, umbrellas, and cabanas right on the sand (or bring the complimentary beach towels & gear from Four Creeks Retreat).",
-      dining: ["deck84", "garyrack", "sloans"],
-      sunset: "Walk west across the bridge to Deck 84 for golden-hour drinks on the Intracoastal, or linger on the sand for pastel evening skies."
+      id: "presque",
+      tag: "Signature · 7 Miles of Sandy Beaches & Winter Ice Views",
+      access: "301 Peninsula Dr, Erie — PA’s iconic 3,200-acre sandy peninsula jutting into Lake Erie. Open year-round 5 AM–sunset.",
+      parking: "Free state park parking lots at all 11 beaches, trails, and Perry Monument — no entrance fee.",
+      facilities: "Restrooms, bathhouses, paved 13.5-mile multi-use trail, Tom Ridge Environmental Center, and seasonal kayak/bike rentals.",
+      rentals: "Lifeguarded swimming beaches & kayak/pontoon/bike rentals run Memorial Day – Labor Day. In winter, trails & ice-dune overlooks stay open.",
+      nearby: ["saras", "olivers", "maritime"],
+      sunset: "Sunset Point or Beach 10 for panoramic Lake Erie sunsets year-round. In summer (Apr–Sept), stop at Sara’s on the way out."
     },
     {
-      id: "atlanticdunes",
-      tag: "Quieter · Shaded Boardwalk",
-      access: "1605 S Ocean Blvd — walk through a shaded coastal hammock nature boardwalk straight to a calmer, locals-loved stretch of Delray sand.",
-      parking: "121-space metered public lot open 8:00 AM to dusk — typically much easier to park than central Atlantic Ave.",
-      facilities: "Restrooms, outdoor showers, drinking fountains, shaded picnic pavilion, and nature trail.",
-      rentals: "No on-sand chair vendor — pack the villa’s beach towels and chairs for an uncrowded, laid-back setup.",
-      dining: ["grelma", "deck84", "amar"],
-      sunset: "Stroll the quiet dune boardwalk as the breeze cools, then head 5 minutes north to Atlantic Avenue for dinner at Amar or Dada."
+      id: "lecpark",
+      tag: "Closest · 7 Min from Home · Bluff Overlooks",
+      access: "10192 Lake Rd, Lake City — peaceful Lake Erie bluff park just 7 minutes from Four Creeks Retreat. Open year-round.",
+      parking: "Free public parking right near the lake overlook and picnic pavilions.",
+      facilities: "Bluff overlooks, walking paths, playground, picnic shelters, and seasonal access down to the rocky shoreline.",
+      rentals: "No rentals on site — bring a blanket, warm thermos in winter, or folding chairs for sunset.",
+      nearby: ["godfrey", "twistedelk", "mamabears"],
+      sunset: "One of the easiest, least-crowded sunset spots on Lake Erie — 7 minutes back to Four Creeks Retreat."
     },
     {
-      id: "oceanfront",
-      tag: "Nature Passport Stop #1",
-      access: "6415 N Ocean Blvd (Ocean Ridge) — raised wooden dune boardwalk leading to lifeguarded turquoise water. Open sunrise to 9:00 PM.",
-      parking: "Paid public lot via ParkMobile app right at the park entrance — easy 10–14 minute coastal drive north of Four Creeks Retreat.",
-      facilities: "Clean restrooms, rinse showers, shaded picnic pavilions, and snack/concession stand (seasonal hours).",
-      rentals: "Chair and umbrella rentals available seasonally near the main boardwalk; plenty of open space for your own setup.",
-      dining: ["bananaboat", "twogeorges", "primecatch"],
-      sunset: "Drive 4 minutes north to Boynton Beach Inlet to watch boats return at dusk, or grab a waterfront table at Prime Catch."
+      id: "eriebluffs",
+      tag: "Wild & Quiet · 90-Foot Lake Erie Bluffs",
+      access: "11100 W Lake Rd, Lake City — PA’s largest undeveloped stretch of Lake Erie shoreline with towering 90-foot bluffs and wooded trails.",
+      parking: "Free gravel state park lots off Route 5 (West Lake Rd). Open year-round sunrise–sunset.",
+      facilities: "Primitive natural state park — wooded trails, Elk Creek mouth views, and bald eagle spotting (bring sturdy shoes in winter).",
+      rentals: "Natural preserve — no rentals or concessions; pack water and layers.",
+      nearby: ["elkbridge", "folly", "dinor"],
+      sunset: "Walk the bluff trail for quiet, dramatic views over Lake Erie and the mouth of Elk Creek."
     },
     {
-      id: "spanishriver",
-      tag: "Blue Flag Beach · Tunnels & Lagoons",
-      access: "3001 N Ocean Blvd (Boca Raton) — park on the lush Intracoastal side and walk through one of three shaded tunnels under A1A to a Blue Flag lifeguarded beach.",
-      parking: "Paid daily park entry lot open 8:00 AM to sunset (check City of Boca Raton seasonal daily rates; card accepted at gatehouse).",
-      facilities: "Restrooms, outdoor showers, shaded picnic groves with grills, playground, and Intracoastal observation tower.",
-      rentals: "Bring your own chairs, umbrellas, and cooler from Four Creeks Retreat for a full picnic-to-beach day.",
-      dining: ["grelma", "deck84", "bourbon"],
-      sunset: "Climb the Intracoastal observation tower before closing, or pair the afternoon with Gumbo Limbo Nature Center 3 minutes south."
+      id: "pool",
+      tag: "2-Min Walk · Pool Summer Only (Jun–Aug) · Park Year-Round",
+      access: "400 Park Ave, Girard — Girard Borough Park is a 2-minute walk from Four Creeks Retreat. Park open year-round; pool is summer-only.",
+      parking: "Walk straight from the house in 2 minutes, or free street/park parking.",
+      facilities: "Shady park, playground, pavilions (year-round), plus the municipal swimming pool (early June – late August only).",
+      rentals: "Municipal pool admission at the gate during summer public swim (1–7 PM) and adult swim (7–8 PM). Closed fall & winter.",
+      nearby: ["mamabears", "dinor", "cakery"],
+      sunset: "Pair an afternoon park stroll with gelato at Mama Bears (weekdays, year-round) or dinner at Mike N’ Dangelo’s."
     }
   ];
 
@@ -126,123 +126,117 @@
     const tabs = $("beachTabs"), panel = $("beachPanel");
     if (!tabs || !panel) return;
     tabs.innerHTML = BEACHES.map(b => {
-      const s = byId[b.id];
-      return '<button type="button" class="bp-tab' + (b.id === activeBeach ? ' active' : '') + '" role="tab" aria-selected="' + (b.id === activeBeach) + '" data-beach="' + b.id + '">' + esc(s ? s.name : b.id) + '</button>';
+      const s = byId[b.id]; if (!s) return "";
+      const on = b.id === activeBeach;
+      return '<button type="button" class="bp-tab' + (on ? ' active' : '') + '" role="tab" aria-selected="' + on + '" data-beach="' + b.id + '">' +
+        '<b>' + esc(s.short || s.name) + '</b><span>' + esc(s.time) + '</span></button>';
     }).join("");
-
     const cur = BEACHES.find(b => b.id === activeBeach) || BEACHES[0];
-    const s = byId[cur.id];
-    if (!s) return;
+    const s = byId[cur.id]; if (!s) return;
     const d = dirLinks(s.lat, s.lng);
-    const nearbyHtml = cur.dining.map(id => {
-      const r = byId[id];
-      return r ? '<button type="button" class="bp-chip" data-jump-spot="' + r.id + '">' + esc(r.name) + (r.price ? ' <span>' + esc(r.price) + '</span>' : '') + '</button>' : '';
+    const pill = window.FC_SEASON_PILL ? window.FC_SEASON_PILL(s) : "";
+    const nearHtml = cur.nearby.map(nid => {
+      const ns = byId[nid]; if (!ns) return "";
+      return '<button type="button" class="bp-near-chip" data-jump-spot="' + ns.id + '">' + esc(ns.short || ns.name) + ' · ' + esc(ns.time) + '</button>';
     }).join("");
-
     panel.innerHTML =
       '<div class="bp-card">' +
         '<div class="bp-hero">' +
           '<img loading="lazy" src="' + s.photo + '" alt="' + esc(s.name) + '">' +
-          '<span class="gtag">' + esc(cur.tag) + '</span>' +
-          '<span class="gimg-price">' + esc(s.price) + '</span>' +
+          '<div class="bp-hero-ov">' +
+            '<span class="bp-tag">' + esc(cur.tag) + '</span>' +
+            '<h3>' + esc(s.name) + '</h3>' +
+            '<div class="bp-hero-meta">' + esc(s.time) + ' from Four Creeks Retreat · ' + esc(s.address) + '</div>' +
+          '</div>' +
         '</div>' +
         '<div class="bp-body">' +
-          '<div class="bp-head">' +
-            '<div><h3>' + esc(s.name) + '</h3><div class="bp-meta">' + esc(s.time) + ' · ' + esc(s.address) + '</div></div>' +
-            '<div class="bp-actions">' +
-              '<a class="bp-btn primary" href="' + d.apple + '" target="_blank" rel="noopener">Apple Maps</a>' +
-              '<a class="bp-btn" href="' + d.google + '" target="_blank" rel="noopener">Google Maps</a>' +
-              '<button type="button" class="bp-btn" data-jump-spot="' + s.id + '">Map Pin</button>' +
-              (s.yelp ? '<a class="bp-btn" href="' + esc(s.yelp) + '" target="_blank" rel="noopener">Yelp ↗</a>' : '') +
-            '</div>' +
-          '</div>' +
+          (pill ? '<div style="margin-bottom:10px">' + pill + '</div>' : '') +
           '<div class="bp-grid">' +
-            '<div class="bp-item"><b>Beach Access</b><p>' + esc(cur.access) + '</p></div>' +
-            '<div class="bp-item"><b>Parking</b><p>' + esc(cur.parking) + '</p></div>' +
-            '<div class="bp-item"><b>Restrooms &amp; Showers</b><p>' + esc(cur.facilities) + '</p></div>' +
-            '<div class="bp-item"><b>Chairs &amp; Rentals</b><p>' + esc(cur.rentals) + '</p></div>' +
+            '<div class="bp-cell"><div class="bp-lbl">Access &amp; Seasonality</div><p>' + esc(cur.access) + '</p></div>' +
+            '<div class="bp-cell"><div class="bp-lbl">Parking</div><p>' + esc(cur.parking) + '</p></div>' +
+            '<div class="bp-cell"><div class="bp-lbl">Facilities &amp; Trails</div><p>' + esc(cur.facilities) + '</p></div>' +
+            '<div class="bp-cell"><div class="bp-lbl">Summer vs. Winter Notes</div><p>' + esc(cur.rentals) + '</p></div>' +
           '</div>' +
-          '<div class="bp-row"><b>Nearby Coffee &amp; Dining:</b><div class="bp-chips">' + nearbyHtml + '</div></div>' +
-          '<div class="bp-sunset"><b>Sunset Recommendation:</b> ' + esc(cur.sunset) + '</div>' +
+          '<div class="bp-sunset"><b>Lake Erie Sunset &amp; Tips:</b> ' + esc(cur.sunset) + '</div>' +
+          '<div class="bp-near"><span class="bp-lbl">Nearby Food &amp; Stops</span><div class="bp-near-row">' + nearHtml + '</div></div>' +
+          '<div class="bp-acts">' +
+            '<a class="bp-btn primary" href="' + d.google + '" target="_blank" rel="noopener">Google Maps Directions</a>' +
+            '<a class="bp-btn" href="' + d.apple + '" target="_blank" rel="noopener">Apple Maps</a>' +
+            '<button type="button" class="bp-btn ghost" data-jump-spot="' + s.id + '">Full Spot Card →</button>' +
+          '</div>' +
         '</div>' +
       '</div>';
   }
+  renderBeachPlanner();
+
   if ($("beachTabs")) {
     $("beachTabs").addEventListener("click", e => {
-      const b = e.target.closest("[data-beach]");
-      if (!b) return;
+      const b = e.target.closest("[data-beach]"); if (!b) return;
       activeBeach = b.dataset.beach;
       renderBeachPlanner();
     });
   }
   if ($("beachPanel")) {
     $("beachPanel").addEventListener("click", e => {
-      const b = e.target.closest("[data-jump-spot]");
-      if (b) jump(b.dataset.jumpSpot);
+      const j = e.target.closest("[data-jump-spot]");
+      if (j) jump(j.dataset.jumpSpot);
     });
   }
-  renderBeachPlanner();
 
   /* =========================================================================
-     3. HALF-DAY ADVENTURES (Verified OSRM road legs + suggested durations)
+     3. HALF-DAY ADVENTURES (Girard, Steelhead Alley, Presque Isle & Winter)
      ========================================================================= */
   const ADVENTURES = [
     {
-      id: "arts-ave",
-      title: "Arts, Coffee & Intracoastal",
-      duration: "3.5 hours",
-      kicker: "Downtown Delray · Culture & Waterfront",
-      blurb: "A relaxed morning-to-lunch loop pairing Pineapple Grove specialty coffee, murals, a restored 1913 art museum, and waterfront tacos.",
-      gRoute: "https://www.google.com/maps/dir/3206+Palm+Drive,+Delray+Beach,+FL+33483/325+NE+3rd+Ave,+Delray+Beach,+FL+33444/51+N+Swinton+Ave,+Delray+Beach,+FL+33444/840+E+Atlantic+Ave,+Delray+Beach,+FL+33483",
-      aRoute: "https://maps.apple.com/?saddr=26.495093,-80.061194&daddr=26.461498,-80.064675&dirflg=d",
+      id: "steelhead-morning",
+      title: "Steelhead Alley & Elk Creek",
+      duration: "3–4 hours",
+      kicker: "Oct–Apr Peak Run · Walkable & Local",
+      blurb: "Gear up at the closest tackle shop, fish or watch the steelhead run along Elk Creek, and warm up with breakfast at the Girard Dinor.",
+      gRoute: "https://www.google.com/maps/dir/159+Main+St+E,+Girard,+PA+16417/8600+US-20,+Girard,+PA+16417/West+Main+St+Bridge,+Girard,+PA+16417/102+E+Main+St,+Girard,+PA+16417",
       stops: [
-        { id: "glimmer", leg: "7–9 min drive from Four Creeks Retreat", stay: "30 min", note: "Start with iced lattes and morning pastries in Pineapple Grove." },
-        { id: "pineapplegrove", leg: "2 min walk (0.2 mi)", stay: "45 min", note: "Wander colorful street murals, sculptures, and indie boutiques." },
-        { id: "cornell", leg: "2–4 min drive / 7 min walk", stay: "60 min", note: "Explore contemporary art inside Delray’s 1913 schoolhouse museum (Wed–Sun)." },
-        { id: "deck84", leg: "3–5 min drive (0.6 mi)", stay: "75 min", note: "Finish with dockside lunch and boat-watching on the Intracoastal." }
+        { id: "folly", leg: "5-min drive from Four Creeks Retreat", stay: "25 min", note: "Pick up fresh bait, flies, and local creek reports (call ahead for seasonal hours)." },
+        { id: "elkbridge", leg: "5-min drive / 10-min walk from home", stay: "2 hrs", note: "Elk Creek public access — peak fall & winter steelhead run runs October through April." },
+        { id: "dinor", leg: "3-min walk to Main Street", stay: "45 min", note: "Warm up with classic Girard Dinor breakfast or lunch (open year-round; closed Tue)." }
       ]
     },
     {
-      id: "golf-coastal",
-      title: "Morning Public Golf & Quiet Sand",
-      duration: "4 hours",
-      kicker: "Delray Executive Golf · Beach · Italian Bakery",
-      blurb: "Play a breezy walkable public round in Delray, cool off at a locals-favorite beach boardwalk, and grab Italian pastries on the way home.",
-      gRoute: "https://www.google.com/maps/dir/3206+Palm+Drive,+Delray+Beach,+FL+33483/1200+Dover+Rd,+Delray+Beach,+FL+33445/1605+S+Ocean+Blvd,+Delray+Beach,+FL+33483/3125+S+Federal+Hwy,+Delray+Beach,+FL+33483",
-      aRoute: "https://maps.apple.com/?saddr=26.495093,-80.061194&daddr=26.443526,-80.106723&dirflg=d",
+      id: "winter-snow-cozy",
+      title: "Winter Trails, Bowling & Fireside",
+      duration: "3–4 hours",
+      kicker: "100% Winter-Ready · Open All Season",
+      blurb: "An easy cold-weather outing: wooded winter hike or sledding at Pleasant Ridge, duckpin bowling at Westway Lanes, and a cozy glass of wine steps from home.",
+      gRoute: "https://www.google.com/maps/dir/159+Main+St+E,+Girard,+PA+16417/8271+Barker+Rd,+Girard,+PA+16417/8674+W+Ridge+Rd,+Girard,+PA+16417/118+Main+St+E,+Girard,+PA+16417",
       stops: [
-        { id: "lakeviewgolf", leg: "17–22 min drive from Four Creeks Retreat", stay: "2 hrs", note: "Walkable par-60 executive public course (~$38–$60) — brisk, scenic morning round." },
-        { id: "atlanticdunes", leg: "9–13 min drive (3.3 mi)", stay: "60 min", note: "Rinse off the morning with a swim via the shaded coastal hammock boardwalk." },
-        { id: "grelma", leg: "5–7 min drive (1.7 mi)", stay: "35 min", note: "Reward yourself with espresso, panini, and authentic Italian cannoli (Tue–Sun)." }
+        { id: "pleasant", leg: "7-min drive from Four Creeks Retreat", stay: "60 min", note: "80-acre wooded trails open year-round dawn to dusk — great for winter hiking or sledding." },
+        { id: "westway", leg: "5-min drive east on W Ridge Rd", stay: "75 min", note: "Neighborhood regular & duckpin bowling indoors (open year-round; call ahead for league hours)." },
+        { id: "fullcircle", leg: "4-min drive back to Main St (2-min walk home)", stay: "60 min", note: "Your one winery stop of the day — cozy tasting room just doors from Four Creeks (Thu–Fri)." }
       ]
     },
     {
-      id: "wetlands-gardens",
-      title: "Wetlands Boardwalks & Japanese Gardens",
-      duration: "4 hours",
-      kicker: "Nature Passport Loop · West Delray",
-      blurb: "Check off three of South Florida’s most peaceful natural sanctuaries in one effortless half-day route.",
-      gRoute: "https://www.google.com/maps/dir/3206+Palm+Drive,+Delray+Beach,+FL+33483/13270+Jog+Rd,+Delray+Beach,+FL+33446/12800+Hagen+Ranch+Rd,+Boynton+Beach,+FL+33437/4000+Morikami+Park+Rd,+Delray+Beach,+FL+33446",
-      aRoute: "https://maps.apple.com/?saddr=26.495093,-80.061194&daddr=26.428992,-80.156465&dirflg=d",
+      id: "presque-sunset",
+      title: "Presque Isle & Bayfront Loop",
+      duration: "3.5–4.5 hours",
+      kicker: "Lake Erie Peninsula · All Four Seasons",
+      blurb: "Explore Presque Isle’s beaches or dramatic winter ice dunes, then pair with Sara’s in warm weather (Apr–Sept) or bayfront dining at Oliver’s year-round.",
+      gRoute: "https://www.google.com/maps/dir/159+Main+St+E,+Girard,+PA+16417/301+Peninsula+Dr,+Erie,+PA+16505/25+Peninsula+Dr,+Erie,+PA+16505/130+E+Bayfront+Pkwy,+Erie,+PA+16507",
       stops: [
-        { id: "wakodahatchee", leg: "19–26 min drive from Four Creeks Retreat", stay: "60 min", note: "Early-morning 3/4-mile boardwalk walk for herons, spoonbills, and turtles (Free)." },
-        { id: "greencay", leg: "5–8 min drive (2.1 mi)", stay: "60 min", note: "Quiet 1.5-mile restored wetlands loop — bring water and binoculars (Free)." },
-        { id: "morikami", leg: "17–22 min drive (5.8 mi)", stay: "90 min", note: "Stroll six authentic Japanese gardens, koi ponds, and the lakeside café (Tue–Sun)." }
+        { id: "presque", leg: "25-min drive from Four Creeks Retreat", stay: "2 hrs", note: "Open year-round: sandy beaches Memorial–Labor Day, scenic drives & ice views in winter." },
+        { id: "saras", leg: "5-min drive to Peninsula gateway", stay: "30 min", note: "Seasonal bonus stop (open Apr–Sept, closed for winter) — orange-vanilla twist & onion rings." },
+        { id: "olivers", leg: "12-min drive to Erie bayfront", stay: "90 min", note: "Open year-round waterfront dining overlooking Presque Isle Bay." }
       ]
     },
     {
-      id: "family-coastal",
-      title: "Family Putting, Beach & Arcade",
-      duration: "3.5 hours",
-      kicker: "All-Ages Favorites · Minimal Driving",
-      blurb: "Four guaranteed crowd-pleasers close to Four Creeks Retreat — from Tiger Woods putting courses to vintage free-play pinball and waffle cones.",
-      gRoute: "https://www.google.com/maps/dir/3206+Palm+Drive,+Delray+Beach,+FL+33483/1314+N+Federal+Hwy,+Delray+Beach,+FL+33483/4489+N+Ocean+Blvd,+Gulfstream,+FL+33483/19+NE+3rd+Ave,+Delray+Beach,+FL+33483",
-      aRoute: "https://maps.apple.com/?saddr=26.495093,-80.061194&daddr=26.478814,-80.067044&dirflg=d",
+      id: "girard-walkable",
+      title: "Walkable Main Street & Brews",
+      duration: "3 hours",
+      kicker: "No Car Needed · Year-Round Favorites",
+      blurb: "Park the car and enjoy historic Girard on foot — coffee & gelato, Elk Creek trails, craft beer, and local Italian dinner.",
+      gRoute: "https://www.google.com/maps/dir/159+Main+St+E,+Girard,+PA+16417/108+Main+St+W,+Girard,+PA+16417/256+Main+St+W,+Girard,+PA+16417/227+Main+St+W,+Girard,+PA+16417",
       stops: [
-        { id: "popstroke", leg: "4–6 min drive from Four Creeks Retreat", stay: "60 min", note: "Two 18-hole putting courses plus a shaded kids playground." },
-        { id: "gulfstream", leg: "10–14 min drive (3.2 mi)", stay: "60 min", note: "Ocean swim, beachfront playground, and free parking right on A1A." },
-        { id: "silverball", leg: "12–16 min drive (3.8 mi)", stay: "60 min", note: "150+ vintage pinball and classic arcade cabinets on free play." },
-        { id: "sloans", leg: "2–4 min walk (0.2 mi)", stay: "25 min", note: "Celebrate the high scores with homemade ice cream on Atlantic Ave." }
+        { id: "mamabears", leg: "2-min walk from Four Creeks Retreat", stay: "30 min", note: "Year-round coffee & gelato on weekdays — our favorite winter ice cream stop." },
+        { id: "waterworks", leg: "6-min walk to Elk Creek Trail", stay: "60 min", note: "Scenic creek trail year-round, steelhead spotting Oct–Apr, sledding after snowfall." },
+        { id: "twistedelk", leg: "4-min walk back to Main St", stay: "60 min", note: "Craft brews and warm pub plates (open year-round; closed Tuesdays)." }
       ]
     }
   ];
@@ -251,115 +245,89 @@
   function renderAdventures() {
     const tabs = $("advTabs"), panel = $("advPanel");
     if (!tabs || !panel) return;
-    tabs.innerHTML = ADVENTURES.map(a =>
-      '<button type="button" class="bp-tab' + (a.id === activeAdv ? ' active' : '') + '" role="tab" aria-selected="' + (a.id === activeAdv) + '" data-adv="' + a.id + '">' + esc(a.title) + '</button>'
-    ).join("");
+    tabs.innerHTML = ADVENTURES.map(a => {
+      const on = a.id === activeAdv;
+      return '<button type="button" class="adv-tab' + (on ? ' active' : '') + '" role="tab" aria-selected="' + on + '" data-adv="' + a.id + '">' +
+        '<b>' + esc(a.title) + '</b><span>' + esc(a.duration) + '</span></button>';
+    }).join("");
     const cur = ADVENTURES.find(a => a.id === activeAdv) || ADVENTURES[0];
     panel.innerHTML =
       '<div class="adv-card">' +
-        '<div class="adv-top">' +
-          '<div><div class="adv-kicker">' + esc(cur.kicker) + ' · <b>' + esc(cur.duration) + '</b></div><h3>' + esc(cur.title) + '</h3><p>' + esc(cur.blurb) + '</p></div>' +
-          '<div class="bp-actions"><a class="bp-btn primary" href="' + cur.gRoute + '" target="_blank" rel="noopener">Google Maps Route</a><a class="bp-btn" href="' + cur.aRoute + '" target="_blank" rel="noopener">Apple Maps</a></div>' +
+        '<div class="adv-head">' +
+          '<div><div class="adv-kicker">' + esc(cur.kicker) + ' · ' + esc(cur.duration) + '</div><h3>' + esc(cur.title) + '</h3><p>' + esc(cur.blurb) + '</p></div>' +
+          '<a class="adv-route-btn" href="' + cur.gRoute + '" target="_blank" rel="noopener">Open Full Route in Google Maps ↗</a>' +
         '</div>' +
         '<ol class="adv-stops">' + cur.stops.map((st, idx) => {
-          const s = byId[st.id];
-          if (!s) return "";
-          return '<li class="adv-stop" role="button" tabindex="0" data-jump-spot="' + s.id + '">' +
+          const s = byId[st.id]; if (!s) return "";
+          const pill = window.FC_SEASON_PILL ? window.FC_SEASON_PILL(s, "in-gcard") : "";
+          return '<li class="adv-stop" data-jump-spot="' + s.id + '" role="button" tabindex="0">' +
             '<div class="adv-num">0' + (idx + 1) + '</div>' +
-            '<img class="adv-thumb" loading="lazy" src="' + s.photo + '" alt="' + esc(s.name) + '">' +
-            '<div class="adv-body">' +
-              '<div class="adv-leg">' + esc(st.leg) + ' · <span>Suggested stay: ' + esc(st.stay) + '</span></div>' +
-              '<div class="adv-nm">' + esc(s.name) + (s.price ? ' <b class="gprice">' + esc(s.price) + '</b>' : '') + '</div>' +
+            '<img class="adv-thumb" loading="lazy" src="' + s.photo + '" alt="' + esc(s.short || s.name) + '">' +
+            '<div class="adv-info">' +
+              '<div class="adv-top"><b>' + esc(s.short || s.name) + '</b><span class="adv-stay">~' + esc(st.stay) + '</span></div>' +
+              '<div class="adv-leg">' + esc(st.leg) + '</div>' +
+              (pill ? '<div style="margin:4px 0">' + pill + '</div>' : '') +
               '<p>' + esc(st.note) + '</p>' +
             '</div>' +
-            '<span class="adv-go">Map ›</span>' +
           '</li>';
         }).join("") + '</ol>' +
       '</div>';
   }
+  renderAdventures();
+
   if ($("advTabs")) {
     $("advTabs").addEventListener("click", e => {
-      const b = e.target.closest("[data-adv]");
-      if (!b) return;
+      const b = e.target.closest("[data-adv]"); if (!b) return;
       activeAdv = b.dataset.adv;
       renderAdventures();
     });
   }
   if ($("advPanel")) {
     $("advPanel").addEventListener("click", e => {
-      if (e.target.closest("a")) return;
-      const b = e.target.closest("[data-jump-spot]");
-      if (b) jump(b.dataset.jumpSpot);
+      const j = e.target.closest("[data-jump-spot]");
+      if (j) jump(j.dataset.jumpSpot);
     });
   }
-  renderAdventures();
 
   /* =========================================================================
-     4. WHAT'S HAPPENING THIS WEEK (Strict Auto-Expiring Client-Side Filter!)
+     4. WHAT'S HAPPENING IN ERIE COUNTY & LIVE CALENDARS
      ========================================================================= */
-  const DATED_EVENTS = [
-    {
-      title: "Delray’s 100-Foot Christmas Tree & Holiday Village",
-      when: "Dec 19–27, 2026 · 1 PM–9 PM (Dec 24–25: 5 PM–9 PM Tree & Carousel)",
-      where: "Old School Square · 51 N Swinton Ave, Lake Erie",
-      desc: "Walk inside Delray’s iconic 100-foot illuminated tree, ride the carousel, and explore the holiday village in the heart of downtown.",
-      url: "https://downtowndelraybeach.com/do/delrays-100-ft-christmas-tree-lighting",
-      source: "Downtown Lake Erie DDA",
-      expires: "2026-12-27"
-    },
-    {
-      title: "Artist Market at Creative Arts School",
-      when: "Saturday, Dec 19, 2026 · 10:30 AM–1:30 PM",
-      where: "Old School Square · 51 N Swinton Ave, Lake Erie",
-      desc: "Browse original works by local Palm Beach artists and makers right beside the Old School Square lawn.",
-      url: "https://downtowndelraybeach.com/do/artist-market",
-      source: "Downtown Lake Erie DDA",
-      expires: "2026-12-19"
-    },
-    {
-      title: "Live Music: Gwen Hughes & The Retro Kats",
-      when: "Saturday, Dec 19, 2026 · 8:00 PM",
-      where: "Arts Garage · 94 NE 2nd Ave, Lake Erie",
-      desc: "Intimate cabaret-style live jazz, swing, and soul in Pineapple Grove’s signature listening room.",
-      url: "https://artsgarage.org/events/2026-12-19/",
-      source: "Arts Garage Official",
-      expires: "2026-12-19"
-    },
-    {
-      title: "Double Vision: The Music of Al Jarreau & David Sanborn",
-      when: "Sunday, Dec 20, 2026 · Evening Performance",
-      where: "Arts Garage · 94 NE 2nd Ave, Lake Erie",
-      desc: "Live tribute performance celebrating the jazz and R&B classics of Al Jarreau and David Sanborn.",
-      url: "https://artsgarage.org/",
-      source: "Arts Garage Official",
-      expires: "2026-12-20"
-    }
-  ];
-
+  const DATED_EVENTS = [];
   const RECURRING_EVENTS = [
     {
-      title: "Lake Erie Winter GreenMarket",
-      when: "Every Saturday · 9:00 AM–2:00 PM (Winter Season, Oct–May)",
-      where: "Old School Square Lawn · 51 N Swinton Ave",
-      desc: "Over 50 local vendors offering fresh Florida produce, baked breads, flowers, iced coffee, and live music.",
-      url: "https://delraycra.org/green-market/",
-      source: "Lake Erie CRA"
+      title: "Steelhead Alley Fishing Season (Elk & Walnut Creeks)",
+      when: "October – April · Peak Fall & Winter",
+      where: "Elk Creek (10-min walk) & Walnut Creek Access",
+      desc: "World-class Lake Erie tributary steelhead fishing right outside Four Creeks Retreat. Check PA Fish & Boat license rules and water conditions.",
+      url: "https://www.pa.gov/agencies/fishandboat/fishing/regulations.html",
+      tag: "Fall & Winter"
+    },
+    {
+      title: "Erie Otters OHL Home Games & Public Ice Skating",
+      when: "Fall & Winter · Sept–Mar (Skating Nov 20–Feb 28)",
+      where: "Erie Insurance Arena & Flo Fabrizio Ice Center",
+      desc: "Cheer on the Erie Otters downtown or lace up skates for weekend public skating sessions at the Erie Zoo ice rink.",
+      url: "https://erieotters.com/",
+      tag: "Winter"
+    },
+    {
+      title: "Presque Isle & Visit Erie Seasonal Events",
+      when: "Year-Round · Live Erie County Calendar",
+      where: "Erie, Girard & Lake Erie Wine Country",
+      desc: "Winter festivals, holiday markets, summer concerts, Dan Rice Days (late July/early Aug), and wine harvest events.",
+      url: "https://www.visiterie.com/events/",
+      tag: "Live Calendar"
     }
   ];
 
   const LIVE_CALENDARS = [
-    { label: "Downtown Lake Erie Events ↗", url: "https://downtowndelraybeach.com/events" },
-    { label: "Old School Square Calendar ↗", url: "https://delrayoldschoolsquare.com/events" },
-    { label: "Arts Garage Live Music ↗", url: "https://artsgarage.org/" },
-    { label: "Morikami Museum Events ↗", url: "https://morikami.org/events/" }
+    { label: "Visit Erie Live Events ↗", url: "https://www.visiterie.com/events/" },
+    { label: "Presque Isle State Park Calendar ↗", url: "https://events.dcnr.pa.gov/presque_isle_state_park" },
+    { label: "Erie Otters Hockey Schedule ↗", url: "https://erieotters.com/schedule" },
+    { label: "Borough of Girard ↗", url: "https://girardborough.com/" }
   ];
 
   function todayIsoLocal() {
-    // Format local date in YYYY-MM-DD (America/New_York when available)
-    try {
-      const parts = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
-      if (/^\d{4}-\d{2}-\d{2}$/.test(parts)) return parts;
-    } catch (e) {}
     const d = new Date();
     return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
   }
@@ -368,15 +336,14 @@
     const grid = $("happeningGrid"), cals = $("happeningCals");
     if (!grid) return;
     const today = todayIsoLocal();
-    const activeDated = DATED_EVENTS.filter(ev => ev.expires >= today);
-    const items = activeDated.concat(RECURRING_EVENTS);
+    const items = DATED_EVENTS.filter(ev => ev.expires >= today).concat(RECURRING_EVENTS);
     grid.innerHTML = items.map(ev =>
-      '<article class="ev-card" data-expires="' + esc(ev.expires || "recurring") + '">' +
-        '<div class="ev-when">' + esc(ev.when) + '</div>' +
+      '<article class="ev-card">' +
+        '<div class="ev-top"><span class="ev-tag">' + esc(ev.tag) + '</span><span class="ev-when">' + esc(ev.when) + '</span></div>' +
         '<h3>' + esc(ev.title) + '</h3>' +
         '<div class="ev-where">' + esc(ev.where) + '</div>' +
         '<p>' + esc(ev.desc) + '</p>' +
-        '<div class="ev-foot"><span class="ev-src">' + esc(ev.source) + '</span><a class="ev-link" href="' + esc(ev.url) + '" target="_blank" rel="noopener">Official Details ↗</a></div>' +
+        '<a class="ev-link" href="' + esc(ev.url) + '" target="_blank" rel="noopener">Official event info ↗</a>' +
       '</article>'
     ).join("");
     if (cals) {
@@ -386,36 +353,30 @@
   renderHappening();
 
   /* =========================================================================
-     5. COMPACT NATURE PASSPORT INLINE WIDGET SYNC
+     5. COMPACT ICE CREAM CRAWL PASSPORT STRIP
      ========================================================================= */
   const openPassportInline = $("openPassportInline");
-  if (openPassportInline) {
-    openPassportInline.addEventListener("click", () => {
-      const btn = $("crawlBtn");
-      if (btn) btn.click();
-    });
-  }
+  if (openPassportInline) openPassportInline.addEventListener("click", () => FC.openPassport());
+
   function syncCompactPassport() {
-    const label = $("progressLabel");
-    const mini = $("compactPassportCount");
-    const dots = $("compactPassportDots");
-    if (!label || !mini) return;
-    const txt = label.textContent || "0 of 5";
-    const m = txt.match(/(\d+)/);
-    const n = m ? parseInt(m[1], 10) : 0;
-    mini.textContent = n + " of 5 stamped";
-    if (dots) {
-      dots.querySelectorAll("i").forEach((el, idx) => el.classList.toggle("on", idx < n));
-    }
+    const cnt = $("compactPassportCount"), dots = $("compactPassportDots");
+    if (!cnt) return;
+    let n = 0;
+    try {
+      const saved = JSON.parse(localStorage.getItem("sandandstay_four_creeks_crawl_v1") || "[]");
+      n = saved.filter(id => byId[id] && byId[id].crawl).length;
+    } catch (e) {}
+    cnt.textContent = n + " of 5 stamped";
+    if (dots) dots.innerHTML = [0, 1, 2, 3, 4].map(i => '<i class="' + (i < n ? 'on' : '') + '"></i>').join("");
   }
   syncCompactPassport();
   const progObsTarget = $("progressLabel");
-  if (progObsTarget && typeof MutationObserver !== "undefined") {
+  if (progObsTarget && window.MutationObserver) {
     new MutationObserver(syncCompactPassport).observe(progObsTarget, { childList: true, characterData: true, subtree: true });
   }
 
   /* =========================================================================
-     6. PERSISTENT EMERGENCY & ESSENTIALS DRAWER (Accessible from Anywhere!)
+     6. FLOATING EMERGENCY & ESSENTIALS QUICK-ACCESS DRAWER
      ========================================================================= */
   const emgFloatBtn = $("emgFloatBtn");
   const emgModal = $("emgModal");
@@ -425,19 +386,17 @@
   function buildEmgDrawerContent() {
     const mount = $("emgDrawerSpots");
     if (!mount) return;
-    const ids = ["bethesda", "mdnow", "walgreens", "publix", "publixdelray", "traderjoes"];
+    const ids = ["lecom", "upmchamot", "ahnurgent", "gohealth", "pharmacy", "gianteagle", "walmart"];
     mount.innerHTML = ids.map(id => {
-      const s = byId[id];
-      if (!s) return "";
+      const s = byId[id]; if (!s) return "";
       const d = dirLinks(s.lat, s.lng);
-      const tel = s.phone ? "tel:+1" + s.phone.replace(/\D/g, "") : "";
-      return '<div class="emd-item">' +
-        '<div><div class="emd-nm">' + esc(s.name) + '</div><div class="emd-sub">' + esc(s.time) + ' · ' + esc(s.address) + '</div></div>' +
-        '<div class="emd-acts">' +
-          (tel ? '<a class="emd-btn call" href="' + tel + '">Call</a>' : '') +
-          '<a class="emd-btn" href="' + d.apple + '" target="_blank" rel="noopener">Apple</a>' +
-          '<a class="emd-btn" href="' + d.google + '" target="_blank" rel="noopener">Google</a>' +
-        '</div></div>';
+      return '<div class="emd-spot">' +
+        '<div><b>' + esc(s.name) + '</b><small>' + esc(s.time) + ' · ' + esc(s.address) + '</small></div>' +
+        '<div class="emd-spot-acts">' +
+          (s.phone ? '<a href="tel:+1' + s.phone.replace(/\D/g, "") + '">Call</a>' : '') +
+          '<a href="' + d.google + '" target="_blank" rel="noopener">Directions</a>' +
+        '</div>' +
+      '</div>';
     }).join("");
   }
   buildEmgDrawerContent();
@@ -445,12 +404,12 @@
   function openEmgModal() {
     if (!emgModal) return;
     emgModal.hidden = false;
-    requestAnimationFrame(() => emgModal.classList.add("show"));
+    requestAnimationFrame(() => emgModal.classList.add("open"));
   }
   function closeEmgModal() {
     if (!emgModal) return;
-    emgModal.classList.remove("show");
-    setTimeout(() => { emgModal.hidden = true; }, 180);
+    emgModal.classList.remove("open");
+    setTimeout(() => { emgModal.hidden = true; }, 220);
   }
   if (emgFloatBtn) emgFloatBtn.addEventListener("click", openEmgModal);
   if (emgModalClose) emgModalClose.addEventListener("click", closeEmgModal);
@@ -458,23 +417,21 @@
   document.addEventListener("keydown", e => { if (e.key === "Escape" && emgModal && !emgModal.hidden) closeEmgModal(); });
 
   /* =========================================================================
-     7. HERO SMOOTH NAVIGATION HELPERS
+     7. HERO QUICK ACTIONS + SMOOTH ANCHORS
      ========================================================================= */
   const heroJumpMap = {
-    qaExploreMap: "app",
-    qaGolf: "sec-golf",
+    qaWinter: "sec-winter",
+    qaBeach: "sec-beach",
     qaDateNight: "sec-datenight",
-    qaBeachPlanner: "sec-beach",
-    qaHalfDay: "sec-adventures",
-    qaHappening: "sec-happening",
+    qaAdventures: "sec-adventures",
     qaUpgrades: "sec-upgrades"
   };
-  Object.entries(heroJumpMap).forEach(([btnId, targetId]) => {
-    const b = $(btnId);
-    if (!b) return;
-    b.addEventListener("click", () => {
-      const el = $(targetId);
-      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  Object.keys(heroJumpMap).forEach(btnId => {
+    const btn = $(btnId);
+    if (!btn) return;
+    btn.addEventListener("click", () => {
+      const target = $(heroJumpMap[btnId]);
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
     });
   });
 

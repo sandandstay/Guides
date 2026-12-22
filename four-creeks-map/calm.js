@@ -23,13 +23,15 @@
     if (c === "restaurants") return (s.cats || []).includes("food");
     if (c === "favorites") return FC.isFav(s.id);
     if (c === "essentials") return (s.cats || []).includes("essentials") || (s.cats || []).includes("emergency") || tags.includes("essentials");
+    if (c === "winter") return window.FC_IS_OPEN_WINTER ? window.FC_IS_OPEN_WINTER(s) : tags.includes("winter");
+    if (c === "walkable") return s.mode === "walk" || tags.includes("walkable");
     if (c === "kids") return isKidSpot(s);
     return (s.cats || []).includes(c) || tags.includes(c);
   }
   function matches(s) {
     const q = normQ(query).trim();
     if (!q) return true;
-    const blob = normQ([s.name, s.short, s.desc, s.cat, (s.cats || []).join(" "), (s.tags || []).join(" "), s.address, s.price, s.hours, s.keywords, s.rateNote].join(" "));
+    const blob = normQ([s.name, s.short, s.desc, s.season, s.when, s.cat, (s.cats || []).join(" "), (s.tags || []).join(" "), s.address, s.price, s.hours, s.keywords].join(" "));
     return q.split(/\s+/).every(tok => blob.includes(tok));
   }
   const filtering = () => cat !== "all" || query.trim() !== "";
@@ -39,6 +41,7 @@
   /* v5: the chip row under Search shows exactly these 9 buttons, in this order (guide sections below are untouched) */
   const CHIP_CATS = [
     { id: "all", label: "All" },
+    { id: "winter", label: "❄️ Winter & Year-Round" },
     { id: "restaurants", label: "Restaurants" },
     { id: "essentials", label: "Essentials" },
     { id: "parks", label: "Parks & Lake" },
@@ -82,6 +85,7 @@
       (FC.isFav(s.id) ? '<span class="cc-heart"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 7.8 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.3 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg></span>' : "") +
       "</div>" +
       '<div class="cc-body"><div class="cc-name">' + esc(s.name) + "</div>" +
+      (window.FC_SEASON_PILL && s.season ? '<div class="cc-season">' + window.FC_SEASON_PILL(s, "in-cc") + '</div>' : "") +
       '<div class="cc-meta"><span>' + esc(s.time) + " from home</span>" + (s.price ? '<span class="dot">·</span><span class="cc-price">' + esc(s.price) + "</span>" : "") + "</div>" +
       '<div class="cc-hook">' + esc(hookFor(s)) + "</div></div></button>";
   }
@@ -94,6 +98,7 @@
     let list = SPOTS.filter(s => inCat(s, cat) && matches(s));
     // v6: in Restaurants, spots with a verified Book a Reservation link come first (stable within each group)
     if (cat === "restaurants") list = list.filter(s => RESERVATIONS[s.id]).concat(list.filter(s => !RESERVATIONS[s.id]));
+    if (cat === "winter") list = list.filter(s => (s.tags || []).includes("winter")).concat(list.filter(s => !(s.tags || []).includes("winter")));
     const label = cat === "all" ? "Search results" : ((CHIP_CATS.find(c => c.id === cat) || CATS.find(c => c.id === cat) || {}).label || cat);
     let h = '<div class="calm-results-head"><h2>' + esc(label.replace(/^⛳\s*/, "")) + "</h2><span>" + list.length + (list.length === 1 ? " place" : " places") +
       (query.trim() ? " matching “" + esc(query.trim()) + "”" : "") + '</span></div>';
@@ -300,15 +305,15 @@
     { id: "kids", label: "Surprise Kid-Friendly Spot", short: "Kid-Friendly", roll: "Kid-Friendly", desc: "Beaches, playgrounds, nature, arcades & sweet treats", tone: "teal",
       icon: '<circle cx="12" cy="12" r="8.5"/><path d="M8.8 13.5a3.6 3.6 0 0 0 6.4 0"/><circle cx="9.3" cy="10" r=".9"/><circle cx="14.7" cy="10" r=".9"/><path d="M12 3.5c.3-1 1.2-1.6 2.2-1.4"/>',
       pool: () => SPOTS.filter(s => (KID_IDS.includes(s.id) || KID_EXTRA_IDS.includes(s.id)) && hasTag(s, "family") && !isAdultBar(s)) },
-    { id: "dinner", label: "Surprise Dinner & Eats", short: "Dinner & Eats", roll: "Dinner", desc: "Restaurants from Atlantic Ave to the waterfront", tone: "teal",
+    { id: "dinner", label: "Surprise Dinner & Eats", short: "Dinner & Eats", roll: "Dinner", desc: "Girard diners, Italian comfort food & Lake Erie waterfront", tone: "teal",
       icon: '<path d="M7 3v7a2 2 0 0 0 4 0V3M9 10v11"/><path d="M16.5 3c-1.4 1.2-2 3-2 5.5 0 1.7.7 2.7 2 3V21"/>',
       pool: () => SPOTS.filter(s => hasCat(s, "food")) },
-    { id: "beach", label: "Surprise Beach & Outdoors", short: "Beach & Outdoors", roll: "Beach & Outdoors", desc: "Beaches, parks, wetlands, gardens & public golf", tone: "teal",
+    { id: "beach", label: "Surprise Lake, Creeks & Trails", short: "Outdoors", roll: "Outdoors", desc: "Presque Isle, Lake Erie bluffs, Elk Creek & winter trails", tone: "teal",
       icon: '<circle cx="12" cy="8" r="3.2"/><path d="M12 2.2v1.3M12 12.5v1.3M6.2 8H4.9M19.1 8h-1.3M7.9 3.9l.9.9M16.1 3.9l-.9.9"/><path d="M3 17.5c2-1.4 4-1.4 6 0s4 1.4 6 0 4-1.4 6 0M3 21c2-1.4 4-1.4 6 0s4 1.4 6 0 4-1.4 6 0"/>',
-      pool: () => SPOTS.filter(s => hasCat(s, "parks") || hasCat(s, "golf")) },
+      pool: () => SPOTS.filter(s => hasCat(s, "parks") || hasCat(s, "fishing") || hasTag(s, "winter")) },
     { id: "treats", label: "Surprise Coffee & Treats", short: "Coffee & Treats", roll: "Coffee & Treats", desc: "Cafés, bakeries, ice cream & Italian ice", tone: "coral",
       icon: '<path d="M4.5 9h12v5.5a4.5 4.5 0 0 1-4.5 4.5H9a4.5 4.5 0 0 1-4.5-4.5z"/><path d="M16.5 10.5H18a2.25 2.25 0 0 1 0 4.5h-1.5"/><path d="M8 3.5v2.5M11 3v3M14 3.5v2.5"/>',
-      pool: () => SPOTS.filter(s => hasCat(s, "coffee")) }
+      pool: () => SPOTS.filter(s => hasCat(s, "icecream") || ["mamabears", "timhortons", "cakery"].includes(s.id)) }
   ];
   const vibeById = id => VIBES.find(v => v.id === id);
 
@@ -625,22 +630,7 @@
     const anchor = showMap || mount.querySelector(".actions");
     if (anchor) anchor.insertAdjacentElement("afterend", a); else mount.appendChild(a);
   }
-  /* golf courses: hide Yelp links/buttons and price tiers on cards and detail sheets */
-  function golfCleanCards() {
-    document.querySelectorAll("[data-jump-spot], [data-calm-spot], [data-id], [data-spot]").forEach(el => {
-      const id = el.dataset.jumpSpot || el.dataset.calmSpot || el.dataset.id || el.dataset.spot;
-      if (GOLF_IDS.includes(id)) el.classList.add("calm-golf");
-    });
-  }
-  function golfCleanSheet() {
-    if (!sheetScroll) return;
-    const title = (sheetScroll.querySelector("#sheetTitle") || {}).textContent || "";
-    const s = SPOTS.find(x => x.name === title);
-    sheetScroll.classList.toggle("calm-golf-sheet", !!(s && GOLF_IDS.includes(s.id)));
-  }
-  if (sheetScroll) new MutationObserver(() => { addTeeTime(); addHomeManual(); golfCleanSheet(); }).observe(sheetScroll, { childList: true });
-  new MutationObserver(() => golfCleanCards()).observe(document.body, { childList: true, subtree: true });
-  golfCleanCards();
+  if (sheetScroll) new MutationObserver(() => { addHomeManual(); }).observe(sheetScroll, { childList: true });
   // Home Base card is a div[role=button]; support keyboard activation
   document.addEventListener("keydown", e => {
     const c = e.target.closest && e.target.closest('.calm-home-card[role="button"]');
@@ -648,38 +638,6 @@
   });
 
 
-  /* ---------- v4: golf cards get Book a Tee Time / Call + Details action row ---------- */
-  function telFor(p) { return "tel:+1" + String(p || "").replace(/\D/g, ""); }
-  function golfCardActions() {
-    document.querySelectorAll("main.guide .gcard[data-jump-spot], #calmResults .calm-card[data-calm-spot]").forEach(cardEl => {
-      const id = cardEl.dataset.jumpSpot || cardEl.dataset.calmSpot;
-      if (!GOLF_IDS.includes(id) || cardEl.querySelector(".gc-actions")) return;
-      const s = byId[id]; if (!s) return;
-      const body = cardEl.querySelector(".gbody, .cc-body"); if (!body) return;
-      const name = body.querySelector(".gnm, .cc-name"); if (!name) return;
-      cardEl.classList.add("gc-golf-card");
-      const tee = TEE_TIMES[id];
-      const row = document.createElement("div");
-      row.className = "gc-actions";
-      let h = "";
-      if (tee) {
-        h += '<a class="gc-btn tee" href="' + tee.url + '" target="_blank" rel="noopener noreferrer" data-gc-stop><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/><path d="m8.5 15 2.2 2.2 4.3-4.4"/></svg>Book a Tee Time</a>';
-      } else if (s.phone) {
-        h += '<a class="gc-btn call" href="' + telFor(s.phone) + '" data-gc-stop aria-label="Call ' + esc(s.name) + ' at ' + esc(s.phone) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Call</a>';
-      }
-      h += '<button type="button" class="gc-btn details" data-gc-details="' + id + '">Details <i aria-hidden="true">→</i></button>';
-      row.innerHTML = h;
-      name.insertAdjacentElement("afterend", row);
-    });
-  }
-  // capture phase: booking / call links act directly and never open the detail sheet
-  document.addEventListener("click", e => {
-    const stop = e.target.closest("[data-gc-stop]");
-    if (stop) { e.stopPropagation(); return; }
-    const d = e.target.closest("[data-gc-details]");
-    if (d) { e.preventDefault(); e.stopPropagation(); FC.openSheet(d.dataset.gcDetails); }
-  }, true);
-/* ---------- v5: restaurant cards get Book a Reservation (OpenTable / Resy) + Details action row ---------- */
   function restaurantCardActions() {
     document.querySelectorAll("main.guide .gcard[data-jump-spot], #calmResults .calm-card[data-calm-spot], #savedGrid .gcard[data-jump-spot]").forEach(cardEl => {
       const id = cardEl.dataset.jumpSpot || cardEl.dataset.calmSpot;
@@ -694,8 +652,7 @@
       body.appendChild(row);
     });
   }
-  new MutationObserver(() => { golfCardActions(); restaurantCardActions(); }).observe(document.body, { childList: true, subtree: true });
-  golfCardActions();
+  new MutationObserver(() => { restaurantCardActions(); }).observe(document.body, { childList: true, subtree: true });
   restaurantCardActions();
 
 

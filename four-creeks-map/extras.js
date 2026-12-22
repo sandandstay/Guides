@@ -11,23 +11,30 @@
 
   S.push({
     id: "saras", name: "Sara’s Restaurant", short: "Sara’s",
-    cats: ["icecream", "food"], primary: "icecream", bonus: true,
+    cats: ["icecream", "food", "restaurants"], primary: "icecream", bonus: true,
     address: "25 Peninsula Dr, Erie, PA 16505", phone: "814-833-1957",
     lat: 42.1125273, lng: -80.1551684, time: "25-minute drive", mode: "drive",
+    photo: "img/saras.jpg",
+    season: "Seasonal · Closes for Winter (Apr–Sept)",
+    when: "Seasonal: April 1 through late September · Closed for the winter (reopens April 1)",
+    hours: "In season: hours vary — check Sara’s before going",
     desc: "An Erie classic since 1980, right at the gateway to Presque Isle State Park — famous for its orange sherbet and vanilla twist soft serve, milkshakes made with real fruit, homemade onion rings, burgers, and hot dogs. A fun bonus stop before or after a beach day.",
-    note: "Bonus Stop · Seasonal — Sara’s closes for the winter (its website currently reads “Closed for the 2026 season”). Check before you go.",
+    note: "Bonus Stop · Seasonal — Sara’s closes for the winter (typically open April 1 – late September). Check before you go.",
     website: "https://sarasandsallys.com/", highlight: "Bonus Stop · Seasonal"
   });
 
-  S.push({
-    id: "ahnwest", name: "AHN Express Care at Saint Vincent – West", short: "AHN Express Care West",
-    cats: ["health"], primary: "health",
-    address: "4247 W Ridge Rd, Erie, PA 16506", phone: "814-835-2580",
-    lat: 42.0764289, lng: -80.1708503, time: "17-minute drive", mode: "drive",
-    desc: "Walk-in express care from Allegheny Health Network (Saint Vincent) on West Ridge Road in Millcreek — for non-emergency illnesses and minor injuries during your stay.",
-    note: "Listed hours: Mon–Fri 7 AM–7 PM · Sat–Sun 8 AM–4 PM. Hours can change, so call ahead. For emergencies, call 911.",
-    website: "https://erie.ahn.org/locations/express-care-at-saint-vincent-west"
-  });
+  if (!S.some(function (x) { return x.id === "ahnurgent" || x.id === "ahnwest"; })) {
+    S.push({
+      id: "ahnwest", name: "AHN Express Care at Saint Vincent – West", short: "AHN Express Care West",
+      cats: ["health", "emergency"], primary: "emergency", photo: "img/ahnwest.jpg",
+      season: "Open Year-Round", when: "Open year-round", hours: "Mon–Fri 7 AM–7 PM · Sat–Sun 8 AM–4 PM",
+      address: "4247 W Ridge Rd, Erie, PA 16506", phone: "814-835-2580",
+      lat: 42.0764289, lng: -80.1708503, time: "17-minute drive", mode: "drive",
+      desc: "Walk-in express care from Allegheny Health Network (Saint Vincent) on West Ridge Road in Millcreek — for non-emergency illnesses and minor injuries during your stay.",
+      note: "Listed hours: Mon–Fri 7 AM–7 PM · Sat–Sun 8 AM–4 PM. Hours can change, so call ahead. For emergencies, call 911.",
+      website: "https://erie.ahn.org/locations/express-care-at-saint-vincent-west"
+    });
+  }
 
   /* Verified websites */
   var WEB = {

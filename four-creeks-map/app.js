@@ -249,7 +249,7 @@
     map.fitBounds(b, { paddingTopLeft: [36, topPad()], paddingBottomRight: [36, bottom], maxZoom: opts.maxZoom || 17, animate: opts.animate !== false });
   }
   function initialView(animate) {
-    // Boynton Beach home + walkable spots
+    // Girard home + nearby spots
     fitSpots(SPOTS.filter(s => s.mins <= 15 && s.scope !== "emergency"), { animate: !!animate, maxZoom: 14, bottom: 100 });
   }
 
@@ -258,7 +258,7 @@
   function renderChips() {
     chipsEl.innerHTML = CATS.map(c => {
       const n = SPOTS.filter(s => inCat(s, c.id)).length;
-      const color = c.id === "all" ? "#B59150" : c.id === "golf" ? "#2D6A4F" : (META[c.id] || { color: '#1B3B52', label: c.label, icon: 'pin' }).color;
+      const color = c.id === "all" ? "#B59150" : (META[c.id] || { color: '#1B3B52', label: c.label, icon: 'pin' }).color;
       return '<button class="chip' + (c.id === activeCat ? ' active' : '') + (c.id === "golf" ? ' golf-chip' : '') + '" data-cat="' + c.id + '" role="tab" aria-selected="' + (c.id === activeCat) + '" style="--c:' + color + '"><span class="dot"></span>' + esc(c.label) + '<span class="cnt">' + n + '</span></button>';
     }).join("");
   }
@@ -331,9 +331,9 @@
     let h = '<span class="pill cat" style="--c:' + m.color + '">' + esc(m.label) + '</span>';
     h += '<span class="pill time">' + svg(s.mode === "walk" ? "walk" : "car") + esc(s.time) + '</span>';
     if (s.walkable && s.mode !== "walk") h += '<span class="pill walk">' + svg("walk") + 'Walking distance</span>';
-    if (s.crawl) h += '<span class="pill crawl">Nature Passport stop #' + s.crawl + '</span>';
-    if (s.bonus) h += '<span class="pill crawl bonus">Nature Passport · Bonus Stop</span>';
-    if (s.season) h += '<span class="pill season' + (/Seasonal/i.test(s.season) && !/Year-round/i.test(s.season) ? ' seasonal' : '') + '">' + esc(s.season) + '</span>';
+    if (s.crawl) h += '<span class="pill crawl">Ice Cream Crawl stop #' + s.crawl + '</span>';
+    if (s.bonus) h += '<span class="pill crawl bonus">Ice Cream Crawl · Bonus Stop</span>';
+    if (s.season) h += (window.FC_SEASON_PILL ? window.FC_SEASON_PILL(s) : '<span class="pill season">' + esc(s.season) + '</span>');
     if (s.price) h += '<span class="pill price">' + esc(s.price) + '</span>';
     if (s.yelp) h += '<a class="pill yelp" href="' + esc(s.yelp) + '" target="_blank" rel="noopener" aria-label="View ' + esc(s.name) + ' on Yelp">Yelp ↗</a>';
     if (s.walkable && s.mode !== "walk") h += '';
@@ -364,7 +364,7 @@
     } else if (activeCat === "icecream") {
       html += list.slice().sort((a, b) => (a.crawl || 99) - (b.crawl || 99)).map(cardHtml).join("");
     } else if (activeCat === "all") {
-      ["golf", "food", "coffee", "waterfront", "parks", "drinks", "explore", "essentials", "emergency"].forEach(c => {
+      ["restaurants", "food", "parks", "fishing", "icecream", "wine", "winter", "essentials", "emergency"].forEach(c => {
         const grp = list.filter(s => s.primary === c);
         if (!grp.length) return;
         html += '<div class="list-group"><h3>' + esc(META[c].label) + '</h3>' + grp.map(cardHtml).join("") + '</div>';
@@ -379,8 +379,8 @@
     listInner.innerHTML = html;
   }
   function winterHeadHtml() {
-    return '<div class="list-head"><h2>⛳ Public Golf Courses</h2><span>' + filtered().length + ' verified public courses near Four Creeks Retreat</span></div>' +
-      '<p class="sub-note">All six courses are open to the public with no private club membership required. Published greens fees vary by season — tap any course for verified rates, phone, Yelp reviews, and directions.</p>';
+    return '<div class="list-head"><h2>❄️ Winter Adventures &amp; Essentials</h2><span>' + filtered().length + ' winter ideas near Four Creeks Retreat</span></div>' +
+      '<p class="sub-note">Winter activities depend on snow, ice, and weather. Seasonal ice cream stands and summer attractions close for the winter — use this view to see winter outings and year-round favorites.</p>';
   }
   function emergNoticeHtml() {
     return '<div class="emg-notice" role="note"><div class="emg-911"><a href="tel:911">IN AN EMERGENCY, CALL 911.</a></div>' +
@@ -452,9 +452,9 @@
     const m = isHome ? META.home : META[s.primary];
     let h = "";
     if (s.photo) {
-      h += '<div class="hero"><img src="' + s.photo + '" alt="' + esc(s.name) + '"><div class="hero-cap"></div>' + (s.crawl ? '<div class="crawlnum">Nature Passport · Stop ' + s.crawl + ' of 5</div>' : s.bonus ? '<div class="crawlnum">Nature Passport · Bonus Stop</div>' : '') + '</div>';
+      h += '<div class="hero"><img src="' + s.photo + '" alt="' + esc(s.name) + '"><div class="hero-cap"></div>' + (s.crawl ? '<div class="crawlnum">Ice Cream Crawl · Stop ' + s.crawl + ' of 5</div>' : s.bonus ? '<div class="crawlnum">Ice Cream Crawl · Bonus Stop</div>' : '') + '</div>';
     } else {
-      h += '<div class="hero banner' + (isHome ? ' homebg' : '') + '" style="--c:' + m.color + '"><div class="big">' + svg(m.icon) + '</div>' + (s.crawl ? '<div class="crawlnum">Nature Passport · Stop ' + s.crawl + ' of 5</div>' : s.bonus ? '<div class="crawlnum">Nature Passport · Bonus Stop</div>' : '') + '</div>';
+      h += '<div class="hero banner' + (isHome ? ' homebg' : '') + '" style="--c:' + m.color + '"><div class="big">' + svg(m.icon) + '</div>' + (s.crawl ? '<div class="crawlnum">Ice Cream Crawl · Stop ' + s.crawl + ' of 5</div>' : s.bonus ? '<div class="crawlnum">Ice Cream Crawl · Bonus Stop</div>' : '') + '</div>';
     }
     h += '<div class="sheet-body">';
     h += '<div class="badges">' + (isHome ? '<span class="pill hl">Your home base</span><span class="pill">Lake Erie · Four Creeks Retreat</span>' : badgesHtml(s)) + '</div>';
@@ -465,16 +465,20 @@
     if (s.note) h += '<div class="note">' + svg("info") + '<span>' + esc(s.note) + '</span></div>';
     const dir = directions(s);
     h += '<div class="addr">' + svg("pin") + '<span>' + esc(s.address) + (s.phone ? '<small>' + esc(s.phone) + '</small>' : '') + '</span></div>';
-    if (s.hours) h += '<div class="addr">' + svg("info") + '<span>' + esc(s.hours) + '</span></div>';
+    if (!isHome && (s.when || s.season || s.hours)) {
+      const sk = window.FC_SEASON_KIND ? window.FC_SEASON_KIND(s) : "";
+      h += '<div class="openbox' + (sk ? ' is-' + sk : '') + '">' +
+        ((s.when || s.season) ? '<div class="openbox-r"><span>Seasonality</span><b>' + esc(s.when || s.season) + '</b></div>' : '') +
+        (s.hours ? '<div class="openbox-r"><span>Hours</span><b>' + esc(s.hours) + '</b></div>' : '') +
+        '</div>';
+    }
     if (isHome) {
       h += '<div class="hosts">' +
         '<div class="row"><span class="lbl">Michael · Primary</span><a href="tel:+15612518164">561-251-8164</a></div>' +
         '<div class="row"><span class="lbl">Vittoria</span><a href="tel:+17024662544">702-466-2544</a></div>' +
         '<div class="row"><span class="lbl">Email</span><a href="mailto:hello@sandandstay.com">hello@sandandstay.com</a></div></div>';
     }
-    if (s.rateNote) {
-      h += '<div class="golf-rate-banner"><span class="grb-ico" aria-hidden="true">⛳</span><div><b>Verified Public Greens Fees:</b> ' + esc(s.rateNote) + '</div></div>';
-    }
+    
     const nActs = 2 + (s.yelp ? 1 : 0) + (s.website ? 1 : 0) + (s.phone ? 1 : 0);
     h += '<div class="actions n' + nActs + '">';
     h += '<a class="act apple" href="' + dir.apple + '" target="_blank" rel="noopener">' + svg("nav") + 'Apple Maps</a>';
@@ -492,7 +496,7 @@
     }
     if (s.crawl || s.bonus) {
       const checked = crawl.includes(s.id);
-      const lbl = s.bonus ? 'Bonus Stop' : 'Nature Passport stop #' + s.crawl;
+      const lbl = s.bonus ? 'Bonus Stop' : 'Ice Cream Crawl stop #' + s.crawl;
       h += '<button class="check-crawl' + (checked ? ' checked' : '') + '" data-crawl="' + s.id + '"><span class="box">' + svg("check") + '</span>' + (checked ? 'Stamped · ' + lbl : 'Stamp my passport · ' + lbl) + '</button>';
     }
     if (isHome) {
@@ -574,7 +578,7 @@
     const s = byId[b.dataset.crawl];
     const checked = crawl.includes(s.id);
     b.classList.toggle("checked", checked);
-    b.innerHTML = '<span class="box">' + svg("check") + '</span>' + (checked ? 'Stamped · ' : 'Stamp my passport · ') + (s.bonus ? 'Bonus Stop' : 'Nature Passport stop #' + s.crawl);
+    b.innerHTML = '<span class="box">' + svg("check") + '</span>' + (checked ? 'Stamped · ' : 'Stamp my passport · ') + (s.bonus ? 'Bonus Stop' : 'Ice Cream Crawl stop #' + s.crawl);
   });
   function refreshSheetButtons() {
     if (!selectedId || sheet.hidden) return;
@@ -585,7 +589,7 @@
     const vb = sheetScroll.querySelector("[data-vis]");
     if (vb) { vb.classList.toggle("on", v); vb.setAttribute("aria-pressed", String(v)); vb.querySelectorAll("span")[1].textContent = v ? "Visited" : "Mark visited"; }
     const cb = sheetScroll.querySelector("[data-crawl]");
-    if (cb) { const s = byId[id]; const checked = crawl.includes(id); cb.classList.toggle("checked", checked); cb.innerHTML = '<span class="box">' + svg("check") + '</span>' + (checked ? 'Stamped · ' : 'Stamp my passport · ') + (s.bonus ? 'Bonus Stop' : 'Nature Passport stop #' + s.crawl); }
+    if (cb) { const s = byId[id]; const checked = crawl.includes(id); cb.classList.toggle("checked", checked); cb.innerHTML = '<span class="box">' + svg("check") + '</span>' + (checked ? 'Stamped · ' : 'Stamp my passport · ') + (s.bonus ? 'Bonus Stop' : 'Ice Cream Crawl stop #' + s.crawl); }
   }
 
   /* ---------- controls ---------- */
@@ -654,7 +658,7 @@
       const thumb = s.photo ? '<img loading="lazy" src="' + s.photo + '" alt="' + esc(s.short) + '">' : '<span class="ph">' + svg("icecream") + '</span>';
       return '<li class="stop' + (checked ? ' checked' : '') + (s.bonus ? ' bonus' : '') + '" data-id="' + s.id + '">' +
         '<button class="stampbtn" data-toggle="' + s.id + '" aria-pressed="' + checked + '" aria-label="' + (checked ? 'Remove stamp for ' : 'Stamp ') + esc(s.short) + '">' + stampSvg(s.id, checked) + '<span class="stamp-hint">' + (checked ? 'Stamped' : 'Tap to stamp') + '</span></button>' +
-        '<div class="sbody" data-open="' + s.id + '"><div class="snum">' + (s.bonus ? '★ Nature Passport · Bonus Stop' : 'Stop 0' + s.crawl) + '</div><div class="snm">' + esc(s.passportName || s.name) + '</div><div class="smeta">' + esc(s.address) + ' · ' + esc(s.time) + '</div><div class="sthumb-mini">' + thumb + '</div></div>' +
+        '<div class="sbody" data-open="' + s.id + '"><div class="snum">' + (s.bonus ? '★ Ice Cream Crawl · Bonus Stop' : 'Stop 0' + s.crawl) + '</div><div class="snm">' + esc(s.passportName || s.name) + '</div><div class="smeta">' + esc(s.address) + ' · ' + esc(s.time) + '</div><div class="sthumb-mini">' + thumb + '</div></div>' +
         '</li>';
     };
     stopsEl.innerHTML = crawlStops.map(row).join("") +
@@ -725,7 +729,7 @@
         visited = visited.filter(x => !ids.includes(x)); saveArr(VIS_KEY, visited);
         resetConfirm.hidden = true; passport.classList.remove("won");
         renderPassport(); refreshMarkers(); renderList(); emitChange();
-        toast("Nature Passport reset — happy exploring!");
+        toast("Ice Cream Crawl reset — happy exploring!");
       } else if (e.target.closest("[data-reset-no]")) { resetConfirm.hidden = true; }
     });
   }

@@ -79,8 +79,8 @@
   }
   function gcard(id, why, badge) {
     if (id === "passport") {
-      return '<button class="gcard" type="button" data-jump-spot="passport"><div class="gimg"><img loading="lazy" src="images/four-creeks-home.jpg" alt="Nature Passport">' + '<span class="gtag">Activity</span></div>' +
-        '<div class="gbody"><div class="gnm">Nature Passport</div><div class="gwhy">' + esc(why) + '</div><div class="gmeta"><span>5 nature stops</span><span class="go">Open passport ' + xsvg("arrow") + '</span></div></div></button>';
+      return '<button class="gcard" type="button" data-jump-spot="passport"><div class="gimg"><img loading="lazy" src="images/castle-zims.jpg" alt="Ice Cream Crawl Passport">' + '<span class="gtag">Seasonal · May–Sept</span></div>' +
+        '<div class="gbody"><div class="gnm">Ice Cream Crawl Passport</div><div class="gseason"><span class="season-pill is-seasonal">⚠ Seasonal · Closes for Winter (May–Sept)</span></div><div class="gwhy">' + esc(why) + '</div><div class="gmeta"><span>5 stands + Sara’s</span><span class="go">Open passport ' + xsvg("arrow") + '</span></div></div></button>';
     }
     const s = byId[id]; if (!s) return "";
     const m = META[s.primary] || META.parks;
@@ -88,7 +88,7 @@
       ? '<div class="gimg"><img loading="lazy" src="' + s.photo + '" alt="' + esc(s.short || s.name) + '"><span class="gtag' + (badge ? ' pick' : '') + '">' + esc(badge || m.label) + '</span>' + (s.price ? '<span class="gimg-price">' + esc(s.price) + '</span>' : '') + marks(id) + '</div>'
       : '<div class="gimg ill" style="--c:' + m.color + '">' + svg(m.icon) + '<span class="gtag' + (badge ? ' pick' : '') + '">' + esc(badge || m.label) + '</span>' + marks(id) + '</div>';
     return '<button class="gcard" type="button" data-jump-spot="' + id + '">' + img +
-      '<div class="gbody"><div class="gnm">' + esc(s.short || s.name) + '</div><div class="gwhy">' + esc(why || s.desc) + '</div>' +
+      '<div class="gbody"><div class="gnm">' + esc(s.short || s.name) + '</div>' + (window.FC_SEASON_PILL && s.season ? '<div class="gseason">' + window.FC_SEASON_PILL(s, "in-gcard") + '</div>' : '') + '<div class="gwhy">' + esc(why || s.desc) + '</div>' +
       '<div class="gmeta"><span>' + esc(s.time) + ' from home</span><span class="go">View on map ' + xsvg("arrow") + '</span></div></div></button>';
   }
   function renderSections() {
@@ -126,7 +126,7 @@
   function renderHaps() {
     const el = $("sec-happenings");
     el.innerHTML = '<div class="gsec-head"><div class="gsec-kicker"><span class="k-ico">' + xsvg("star") + '</span>Through the seasons</div>' +
-      '<h2 id="hapTitle">Weekend Happenings</h2><p>Local events and happenings around downtown Lake Erie and Lake Erie.</p></div>' +
+      '<h2 id="hapTitle">Seasonal Guide &amp; Winter Closures</h2><p>Plan around Lake Erie’s four seasons — what closes for the winter, when the steelhead run in Elk Creek, summer-only favorites, and fall wine harvest.</p></div>' +
       '<div class="hap-note">' + xsvg("info") + '<span><b>Seasonal highlights — check local event calendars for exact current dates.</b> Dates shift from year to year, so confirm before planning around them.</span></div>' +
       '<div class="haps">' + (window.FC_HAPPENINGS || []).map(h =>
         '<article class="hap"><div class="h-ico">' + xsvg(h.icon) + '</div><div><h3>' + esc(h.title) + '</h3><span class="when">' + esc(h.when) + '</span><p>' + esc(h.text) + '</p>' +
