@@ -1365,8 +1365,36 @@
     "keywords": "brewery beer"
   },
   {
+    "id": "walmart",
+    "name": "Walmart Supercenter · Closest Grocery",
+    "cat": "essentials",
+    "cats": [
+      "essentials",
+      "emergency"
+    ],
+    "scope": "emergency",
+    "emgGroup": "grocery",
+    "lat": 26.4928996,
+    "lng": -80.0639058,
+    "mins": 3,
+    "time": "2–4 min drive",
+    "mode": "drive",
+    "price": "$",
+    "address": "3625 S Federal Hwy, Boynton Beach, FL 33435",
+    "phone": "(561) 600-3088",
+    "yelp": "https://www.yelp.com/biz/walmart-supercenter-boynton-beach-3",
+    "photo": "images/spots/walmart.jpg",
+    "desc": "The closest grocery store to Palm Drive — a quick hop west to South Federal Highway for easy, budget-friendly stock-ups on groceries, pool snacks, beach gear, and household essentials.",
+    "tags": [
+      "yearround"
+    ],
+    "primary": "essentials",
+    "hours": "Daily · 6:00 AM–11:00 PM",
+    "keywords": "walmart supercenter grocery"
+  },
+  {
     "id": "publix",
-    "name": "Publix · Closest Grocery",
+    "name": "Publix · Closest Publix",
     "cat": "essentials",
     "cats": [
       "essentials",

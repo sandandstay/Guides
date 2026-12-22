@@ -387,7 +387,7 @@
       '</div></li>';
   }
   function builderStopsHtml() {
-    if (!draft.stops.length) return '<div class="dpb-empty">No stops yet. Tap <b>Add a Stop</b> to pick from the 50 guide spots, or add your own.</div>';
+    if (!draft.stops.length) return '<div class="dpb-empty">No stops yet. Tap <b>Add a Stop</b> to pick from the 51 guide spots, or add your own.</div>';
     let n = 0, html = "";
     SLOT_IDS.forEach(sl => {
       const g = draft.stops.filter(st => st.slot === sl);
@@ -489,7 +489,7 @@
     openModal(
       '<button type="button" class="dpb-back" data-dpb-back>' + I.back + '<span>Back to plan</span></button>' +
       '<h2 class="dpb-title" id="dpbModalTitle">Add a Stop</h2>' +
-      '<p class="dpb-lead">Choose from the 50 verified Sand and Stay guide spots near Palm Drive.</p>' +
+      '<p class="dpb-lead">Choose from the 51 verified Sand and Stay guide spots near Palm Drive.</p>' +
       '<div class="dpb-search">' + I.search + '<input type="search" id="dpbPickSearch" placeholder="Search spots by name…" aria-label="Search guide spots" autocomplete="off"></div>' +
       '<div class="dpb-chips" role="tablist" aria-label="Filter spots by category">' + PICK_CATS.map(c => '<button type="button" class="dpb-chip' + (c.id === pickCat ? " on" : "") + '" data-dpb-pcat="' + c.id + '">' + esc(c.label) + '</button>').join("") + '</div>' +
       '<div class="dpb-pickslot"><span>Add to</span><div class="dpb-seg" role="group" aria-label="Time of day for new stops">' + SLOTS.map(sl => '<button type="button" class="dpb-seg-b' + (sl.id === pickSlot ? " on" : "") + '" data-dpb-pslot="' + sl.id + '">' + sl.label + '</button>').join("") + '</div></div>' +
