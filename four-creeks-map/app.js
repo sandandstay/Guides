@@ -474,9 +474,8 @@
     }
     if (isHome) {
       h += '<div class="hosts">' +
-        '<div class="row"><span class="lbl">Michael · Primary</span><a href="tel:+15612518164">561-251-8164</a></div>' +
-        '<div class="row"><span class="lbl">Vittoria</span><a href="tel:+17024662544">702-466-2544</a></div>' +
-        '<div class="row"><span class="lbl">Email</span><a href="mailto:hello@sandandstay.com">hello@sandandstay.com</a></div></div>';
+        '<div class="row"><span class="lbl">Fastest Support</span><span>Message Michael &amp; Vittoria directly through the booking platform you booked on (Airbnb, Vrbo, or Sand and Stay direct).</span></div>' +
+        '<div class="row"><span class="lbl">Concierge Email</span><a href="mailto:hello@sandandstay.com">hello@sandandstay.com</a></div></div>';
     }
     
     const nActs = 2 + (s.yelp ? 1 : 0) + (s.website ? 1 : 0) + (s.phone ? 1 : 0);

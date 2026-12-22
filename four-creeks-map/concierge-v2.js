@@ -292,39 +292,102 @@
   /* =========================================================================
      4. WHAT'S HAPPENING IN ERIE COUNTY & LIVE CALENDARS
      ========================================================================= */
-  const DATED_EVENTS = [];
-  const RECURRING_EVENTS = [
+  const DATED_EVENTS = [
     {
-      title: "Steelhead Alley Fishing Season (Elk & Walnut Creeks)",
-      when: "October – April · Peak Fall & Winter",
-      where: "Elk Creek (10-min walk) & Walnut Creek Access",
-      desc: "World-class Lake Erie tributary steelhead fishing right outside Four Creeks Retreat. Check PA Fish & Boat license rules and water conditions.",
-      url: "https://www.pa.gov/agencies/fishandboat/fishing/regulations.html",
-      tag: "Fall & Winter"
-    },
-    {
-      title: "Erie Otters OHL Home Games & Public Ice Skating",
-      when: "Fall & Winter · Sept–Mar (Skating Nov 20–Feb 28)",
-      where: "Erie Insurance Arena & Flo Fabrizio Ice Center",
-      desc: "Cheer on the Erie Otters downtown or lace up skates for weekend public skating sessions at the Erie Zoo ice rink.",
-      url: "https://erieotters.com/",
-      tag: "Winter"
-    },
-    {
-      title: "Presque Isle & Visit Erie Seasonal Events",
-      when: "Year-Round · Live Erie County Calendar",
-      where: "Erie, Girard & Lake Erie Wine Country",
-      desc: "Winter festivals, holiday markets, summer concerts, Dan Rice Days (late July/early Aug), and wine harvest events.",
+      title: "Christmas at the Warner",
+      when: "Tue, Dec 22, 2026 · 5:30 PM ET",
+      expires: "2026-12-22",
+      where: "Warner Theatre · 811 State St, Erie, PA",
+      distance: "~25 min from Four Creeks",
+      desc: "Free family Christmas celebration at historic Warner Theatre in downtown Erie featuring creative moments, music, and festive fun.",
       url: "https://www.visiterie.com/events/",
-      tag: "Live Calendar"
+      tag: "Family · Free",
+      verified: "Dec 21, 2026"
+    },
+    {
+      title: "Erie Otters vs. Brantford Bulldogs — New Year’s Rockin’ Eve",
+      when: "Thu, Dec 31, 2026 · 6:00 PM ET",
+      expires: "2026-12-31",
+      where: "Erie Insurance Arena · Downtown Erie",
+      distance: "~25 min from Four Creeks",
+      desc: "OHL home hockey game celebrating New Year’s Eve, followed by a post-game public skate on the ice with Otters players.",
+      url: "https://www.erieevents.com/events",
+      tag: "Hockey · NYE",
+      verified: "Dec 21, 2026"
+    },
+    {
+      title: "Erie Otters vs. Brampton Steelheads",
+      when: "Wed, Jan 6, 2027 · 7:00 PM ET",
+      expires: "2027-01-06",
+      where: "Erie Insurance Arena · Downtown Erie",
+      distance: "~25 min from Four Creeks",
+      desc: "Midweek OHL home matchup under the lights in downtown Erie — pair with dinner on State Street or Oliver’s Rooftop.",
+      url: "https://www.erieevents.com/events",
+      tag: "Hockey",
+      verified: "Dec 21, 2026"
+    },
+    {
+      title: "The Fab Four: A Hard Day’s Night",
+      when: "Sat, Jan 9, 2027",
+      expires: "2027-01-09",
+      where: "Warner Theatre · 811 State St, Erie, PA",
+      distance: "~25 min from Four Creeks",
+      desc: "Acclaimed Beatles tribute concert live on the gilded stage of Erie’s historic Warner Theatre.",
+      url: "https://www.erieevents.com/venues/detail/warner-theatre",
+      tag: "Live Music",
+      verified: "Dec 21, 2026"
+    },
+    {
+      title: "Erie Otters vs. Niagara IceDogs — Red Jersey Night",
+      when: "Sat, Jan 9, 2027 · 6:00 PM ET",
+      expires: "2027-01-09",
+      where: "Erie Insurance Arena · Downtown Erie",
+      distance: "~25 min from Four Creeks",
+      desc: "Saturday night OHL hockey featuring the throwback Red Jersey Night theme at Erie Insurance Arena.",
+      url: "https://www.erieevents.com/events",
+      tag: "Hockey",
+      verified: "Dec 21, 2026"
+    },
+    {
+      title: "Erie Otters vs. Oshawa Generals — Youth Sports Night",
+      when: "Sat, Jan 16, 2027 · 6:00 PM ET",
+      expires: "2027-01-16",
+      where: "Erie Insurance Arena · Downtown Erie",
+      distance: "~25 min from Four Creeks",
+      desc: "Family-friendly Saturday evening OHL game celebrating Youth Sports Night in downtown Erie.",
+      url: "https://www.erieevents.com/events",
+      tag: "Family · Hockey",
+      verified: "Dec 21, 2026"
+    },
+    {
+      title: "Erie Restaurant Week",
+      when: "Jan 22 – Jan 31, 2027",
+      expires: "2027-01-31",
+      where: "Participating Erie County Restaurants",
+      distance: "~20–25 min from Four Creeks",
+      desc: "Ten days of special prix-fixe menus and local culinary features across dozens of Erie County restaurants.",
+      url: "https://www.visiterie.com/events/",
+      tag: "Dining",
+      verified: "Dec 21, 2026"
+    },
+    {
+      title: "Erie Philharmonic: Symphonic Series — The Four Seasons",
+      when: "Sat, Jan 23, 2027",
+      expires: "2027-01-23",
+      where: "Warner Theatre · 811 State St, Erie, PA",
+      distance: "~25 min from Four Creeks",
+      desc: "An evening of Vivaldi’s The Four Seasons performed by the Erie Philharmonic in downtown Erie’s landmark concert hall.",
+      url: "https://www.erieevents.com/venues/detail/warner-theatre",
+      tag: "Symphony",
+      verified: "Dec 21, 2026"
     }
   ];
 
   const LIVE_CALENDARS = [
-    { label: "Visit Erie Live Events ↗", url: "https://www.visiterie.com/events/" },
+    { label: "VisitErie Events Calendar ↗", url: "https://www.visiterie.com/events/" },
+    { label: "Erie Events & Warner Theatre ↗", url: "https://www.erieevents.com/events" },
     { label: "Presque Isle State Park Calendar ↗", url: "https://events.dcnr.pa.gov/presque_isle_state_park" },
-    { label: "Erie Otters Hockey Schedule ↗", url: "https://erieotters.com/schedule" },
-    { label: "Borough of Girard ↗", url: "https://girardborough.com/" }
+    { label: "Borough of Girard Community ↗", url: "https://girardborough.com/" }
   ];
 
   function todayIsoLocal() {
@@ -336,16 +399,32 @@
     const grid = $("happeningGrid"), cals = $("happeningCals");
     if (!grid) return;
     const today = todayIsoLocal();
-    const items = DATED_EVENTS.filter(ev => ev.expires >= today).concat(RECURRING_EVENTS);
-    grid.innerHTML = items.map(ev =>
-      '<article class="ev-card">' +
-        '<div class="ev-top"><span class="ev-tag">' + esc(ev.tag) + '</span><span class="ev-when">' + esc(ev.when) + '</span></div>' +
-        '<h3>' + esc(ev.title) + '</h3>' +
-        '<div class="ev-where">' + esc(ev.where) + '</div>' +
-        '<p>' + esc(ev.desc) + '</p>' +
-        '<a class="ev-link" href="' + esc(ev.url) + '" target="_blank" rel="noopener">Official event info ↗</a>' +
-      '</article>'
-    ).join("");
+    const activeEvents = DATED_EVENTS.filter(ev => ev.expires >= today);
+    if (activeEvents.length) {
+      grid.innerHTML = activeEvents.map(ev =>
+        '<article class="ev-card">' +
+          '<div class="ev-top"><span class="ev-tag">' + esc(ev.tag) + '</span><span class="ev-when">' + esc(ev.when) + '</span></div>' +
+          '<h3>' + esc(ev.title) + '</h3>' +
+          '<div class="ev-where">' + esc(ev.where) + (ev.distance ? ' · <span>' + esc(ev.distance) + '</span>' : '') + '</div>' +
+          '<p>' + esc(ev.desc) + '</p>' +
+          '<div class="ev-foot">' +
+            '<a class="ev-link" href="' + esc(ev.url) + '" target="_blank" rel="noopener">Official event info ↗</a>' +
+            (ev.verified ? '<span class="ev-ver">Verified ' + esc(ev.verified) + '</span>' : '') +
+          '</div>' +
+        '</article>'
+      ).join("");
+    } else {
+      grid.innerHTML =
+        '<article class="ev-card ev-fallback">' +
+          '<div class="ev-top"><span class="ev-tag">Live Event Finder</span><span class="ev-when">Updated by Local Venues</span></div>' +
+          '<h3>Discover What’s On During Your Stay</h3>' +
+          '<div class="ev-where">Girard, Presque Isle &amp; Greater Erie County</div>' +
+          '<p>All previously scheduled events in this window have passed. Browse the verified official local calendars below for concerts, Erie Otters hockey, Warner Theatre shows, Presque Isle programs, and Girard community happenings.</p>' +
+          '<div class="ev-fallback-links">' +
+            LIVE_CALENDARS.map(c => '<a class="ev-cal-pill" href="' + esc(c.url) + '" target="_blank" rel="noopener">' + esc(c.label) + '</a>').join("") +
+          '</div>' +
+        '</article>';
+    }
     if (cals) {
       cals.innerHTML = LIVE_CALENDARS.map(c => '<a class="ev-cal-pill" href="' + esc(c.url) + '" target="_blank" rel="noopener">' + esc(c.label) + '</a>').join("");
     }
