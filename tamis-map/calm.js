@@ -353,6 +353,7 @@
     });
   }
   document.addEventListener("keydown", e => { if (e.key === "Escape") closePicker(); });
+  window.FC_OPEN_SURPRISE = openPicker; // v9: Surprise Me lives inside Day Plans
 
   /* pick + reveal */
   let surpriseSession = null; // { vibe, spotId } while the detail sheet was opened by Surprise Me

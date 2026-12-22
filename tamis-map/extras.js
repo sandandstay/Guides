@@ -44,18 +44,10 @@
     {
     "id": "picks",
     "kicker": "Curated by your hosts",
-    "title": "Local’s Picks",
+    "title": "Local Picks",
     "icon": "star",
-    "intro": "The places we send friends to first from Tamis Trail — close to the villa, full of Wellington character, and effortless to love.",
+    "intro": "The places we send friends to first from Tamis Trail — local bakeries, family favorites, tropical gardens, and downtown Lake Worth Beach finds that are effortless to love.",
     "items": [
-      {
-        "id": "dakota",
-        "why": "Our horse-country neighbor just down Tamis Trail."
-      },
-      {
-        "id": "polo",
-        "why": "Sunday polo is the classic Wellington outing in season."
-      },
       {
         "id": "delicias",
         "why": "Cuban sandwiches, croquetas, and café cubano — a true local favorite."
@@ -65,41 +57,13 @@
         "why": "Family-run Greek taverna with generous plates and warm service."
       },
       {
-        "id": "peaceful",
-        "why": "Boardwalks and birds along the equestrian trails."
-      },
-      {
         "id": "lion",
         "why": "Drive-through safari and walk-through adventure park — a family must."
-      }
-    ]
-  },
-    {
-    "id": "secrets",
-    "kicker": "Beyond the Obvious",
-    "title": "Local Secrets",
-    "icon": "compass",
-    "intro": "Quiet wetlands trails, an observation tower, tropical gardens, Cuban bakeries, and downtown Lake Worth Beach favorites that regulars love most.",
-    "items": [
-      {
-        "id": "preserve",
-        "badge": "Observation tower",
-        "why": "Scenic trails, wetlands, and wildlife — magical at sunrise."
-      },
-      {
-        "id": "peaceful",
-        "badge": "Free boardwalks",
-        "why": "Birds and peaceful walking paths beside the equestrian trails."
       },
       {
         "id": "mounts",
         "badge": "Botanical garden",
         "why": "Palm Beach County’s oldest botanical garden (closed Mondays)."
-      },
-      {
-        "id": "delicias",
-        "badge": "Cuban bakery",
-        "why": "Café cubano and pressed Cuban sandwiches."
       },
       {
         "id": "pbbakery",
