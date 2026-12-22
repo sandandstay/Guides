@@ -42,10 +42,10 @@
     { id: "restaurants", label: "Restaurants" },
     { id: "essentials", label: "Essentials" },
     { id: "parks", label: "Beaches & Parks" },
-    { id: "golf", label: "Golf" },
     { id: "coffee", label: "Coffee & Sweets" },
     { id: "kids", label: "Kid Fun" },
     { id: "drinks", label: "Bars & Breweries" },
+    { id: "golf", label: "Golf" },
     { id: "favorites", label: "Favorites" }
   ];
   // same pool as Surprise Me → Kid-Friendly
@@ -287,7 +287,7 @@
   // Scenic sunset spots (tagged "sunset" in data.js) that round out a romantic evening
   const SUNSET_IDS = ["delraybeach", "oceanfront", "spanishriver", "inlet", "greencay", "morikami"];
   // Extra kid-friendly spots beyond the curated Surprise Kid Fun list (all tagged "family")
-  const KID_EXTRA_IDS = ["highridge", "atlanticdunes", "oceanfront", "spanishriver", "inlet", "greencay", "morikami", "koco", "garyrack", "chris", "kekes"];
+  const KID_EXTRA_IDS = ["rapids", "lantanabeach", "highridge", "atlanticdunes", "oceanfront", "spanishriver", "inlet", "greencay", "morikami", "koco", "garyrack", "chris", "kekes"];
   const isAdultBar = s => hasCat(s, "drinks") && !hasTag(s, "family");
 
   const VIBES = [
@@ -574,6 +574,9 @@
     wineroom:   { platform: "OpenTable", url: "https://www.opentable.com/r/the-wine-room-kitchen-and-bar-delray-beach" },
     bourbon:    { platform: "OpenTable", url: "https://www.opentable.com/r/bourbon-steak-delray-beach" },
     primecatch: { platform: "OpenTable", url: "https://www.opentable.com/prime-catch-on-the-waterfront" },
+    nicholsonmuir: { platform: "OpenTable", url: "https://www.opentable.com/r/nicholson-muir-meats-boynton-beach" },
+    solemio:    { platform: "Sole Mio", url: "https://solemiokitchenbar.com/reservations/" },
+    secondrodeo: { platform: "SpotOn", url: "https://reserve.spoton.com/restaurant/76731" },
     bananaboat: { platform: "OpenTable", url: "https://www.opentable.com/r/banana-boat-on-the-intracoastal-waterway-boyton-beach" },
     garyrack:   { platform: "Resy", url: "https://resy.com/cities/delray-beach-fl/venues/gary-racks-farmhouse-delray" },
     lesorelle:  { platform: "Resy", url: "https://resy.com/cities/delray-beach-fl/venues/le-sorelle-delray" },
@@ -605,7 +608,8 @@
     linksboynton: { url: "https://player.eagleclubsystems.online/#/tee-slot?dbname=labb20241201", label: "Book a Tee Time" },
     redreefgolf:  { url: "https://www.myboca.us/2495/Reserve-a-Tee-Time", label: "Book a Tee Time" },
     bocagolf:     { url: "https://www.myboca.us/2492/Reserve-a-Tee-Time", label: "Book a Tee Time" },
-    ospreypoint:  { url: "https://foreupsoftware.com/index.php/booking/21262#/teetimes", label: "Book a Tee Time" }
+    ospreypoint:  { url: "https://foreupsoftware.com/index.php/booking/21262#/teetimes", label: "Book a Tee Time" },
+    pbnational:   { url: "https://palm-beach-national.book.teeitup.com/", label: "Book a Tee Time" }
     // lakeviewgolf: no official course website / tee-time page could be verified, so no button
   };
   const GOLF_IDS = SPOTS.filter(s => (s.cats || []).includes("golf")).map(s => s.id);

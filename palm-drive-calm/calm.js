@@ -42,10 +42,10 @@
     { id: "restaurants", label: "Restaurants" },
     { id: "essentials", label: "Essentials" },
     { id: "parks", label: "Beaches & Parks" },
-    { id: "golf", label: "Golf" },
     { id: "coffee", label: "Coffee & Sweets" },
     { id: "kids", label: "Kid Fun" },
     { id: "drinks", label: "Bars & Breweries" },
+    { id: "golf", label: "Golf" },
     { id: "favorites", label: "Favorites" }
   ];
   // same pool as Surprise Me → Kid-Friendly

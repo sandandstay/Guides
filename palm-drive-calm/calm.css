@@ -563,3 +563,31 @@ body.calm-guide .calm-top-brand img{height:48px}
 .calm-cats-chev.left{left:-18px}
 .calm-cats-fade.right{right:-20px;width:64px}
 .calm-cats-fade.left{left:-20px;width:64px}
+
+/* Dock full-screen map topbar cleanly above the map so search never covers the top */
+body.calm-map #app {
+  display: flex !important;
+  flex-direction: column !important;
+}
+body.calm-map #topbar {
+  order: -1 !important; /* #topbar comes after #map in the DOM, so pull it above the map */
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  right: auto !important;
+  width: 100% !important;
+  flex: 0 0 auto !important;
+  border-radius: 0 !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--calm-line) !important;
+  box-shadow: 0 4px 14px -10px rgba(13,60,66,.25) !important;
+  padding: calc(env(safe-area-inset-top, 0px) + 8px) 0 8px !important;
+  z-index: 500;
+}
+body.calm-map #map {
+  position: relative !important;
+  inset: auto !important;
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  width: 100% !important;
+}
