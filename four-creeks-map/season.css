@@ -1,0 +1,57 @@
+/* Four Creeks Retreat · "When are you visiting?" season filter (Sand and Stay)
+   Normal document flow only — never sticky or fixed. */
+.fc-visit{position:static;max-width:1180px;margin:18px auto 0;padding:0 16px;font-family:var(--calm-sans,"Plus Jakarta Sans","DM Sans",system-ui,sans-serif);color:var(--calm-ink,#1D2B30)}
+.fc-visit-card{position:relative;border:1px solid #E3D5C0;border-radius:24px;padding:20px 18px 16px;background:linear-gradient(140deg,#FFFDF9 0%,#F6F1E7 55%,#EEF5F3 100%);box-shadow:0 18px 40px -30px rgba(13,60,66,.55)}
+.fc-visit-kicker{font:700 10.5px/1 var(--calm-sans,sans-serif);letter-spacing:.18em;text-transform:uppercase;color:#A68952}
+.fc-visit-title{font-family:var(--calm-serif,"Fraunces",Georgia,serif);font-weight:500;font-size:28px;line-height:1.08;margin:7px 0 6px;color:var(--calm-ink,#1D2B30);letter-spacing:-.01em}
+.fc-visit-sub{margin:0;font-size:13.5px;line-height:1.5;color:#55616b;max-width:560px}
+.fc-visit-controls{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 16px;margin-top:16px}
+.fc-visit-pills{display:flex;flex-wrap:wrap;gap:8px;flex:1 1 320px}
+.fc-visit-pill{appearance:none;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:46px;padding:8px 16px;border-radius:999px;border:1px solid #DCCDB6;background:#fff;color:#2c4a4d;font:600 14px/1.1 var(--calm-sans,sans-serif);cursor:pointer;transition:background .15s,color .15s,border-color .15s,box-shadow .15s}
+.fc-visit-pill small{font:500 10.5px/1 var(--calm-sans,sans-serif);color:#7a838b;letter-spacing:.02em}
+.fc-visit-pill:hover{border-color:#0D5C63}
+.fc-visit-pill.active{background:#0D5C63;border-color:#0D5C63;color:#fff;box-shadow:0 10px 22px -14px rgba(13,92,99,.9)}
+.fc-visit-pill.active small{color:rgba(255,255,255,.82)}
+.fc-visit-pill:focus-visible,.fc-visit-month select:focus-visible,.fc-visit-toggle:focus-visible,.fc-pick:focus-visible{outline:2px solid #0D5C63;outline-offset:2px}
+.fc-visit-month{display:flex;flex-direction:column;gap:5px;flex:0 1 220px;min-width:170px}
+.fc-visit-month span{font:600 11.5px/1 var(--calm-sans,sans-serif);color:#5d6872;letter-spacing:.04em}
+.fc-visit-month select{appearance:none;-webkit-appearance:none;height:46px;border-radius:14px;border:1px solid #DCCDB6;background:#fff url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230D5C63' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='m6 9 6 6 6-6'/></svg>") no-repeat right 12px center/18px;padding:0 38px 0 14px;font:600 14.5px var(--calm-sans,sans-serif);color:var(--calm-ink,#1D2B30);cursor:pointer}
+.fc-visit-status{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:14px;padding-top:12px;border-top:1px dashed #E3D5C0;font-size:13px;line-height:1.45;color:#4b5963}
+.fc-visit-status b{color:var(--calm-ink,#1D2B30)}
+.fc-visit-toggle{appearance:none;border:0;background:none;padding:2px 0;color:#0D5C63;font:600 13px var(--calm-sans,sans-serif);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.fc-visit.is-filtered .fc-visit-status{color:#2c4a4d}
+
+/* Top picks strip */
+.fc-visit-picks{margin-top:14px}
+.fc-picks-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;padding:0 2px 10px}
+.fc-picks-head h3{margin:0;font-family:var(--calm-serif,"Fraunces",Georgia,serif);font-weight:500;font-size:21px;color:var(--calm-ink,#1D2B30)}
+.fc-picks-head span{font-size:12.5px;color:#6b7680}
+.fc-picks-row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 2px 10px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.fc-picks-row::-webkit-scrollbar{display:none}
+.fc-pick{appearance:none;flex:0 0 168px;scroll-snap-align:start;display:flex;flex-direction:column;text-align:left;padding:0;border:1px solid rgba(226,212,192,.95);border-radius:18px;overflow:hidden;background:#fff;color:inherit;cursor:pointer;box-shadow:0 14px 30px -24px rgba(13,60,66,.55)}
+.fc-pick-img{display:block;width:100%;aspect-ratio:4/3;background:#eee7db;overflow:hidden}
+.fc-pick-img img{width:100%;height:100%;object-fit:cover;display:block}
+.fc-pick-body{display:flex;flex-direction:column;gap:4px;padding:10px 11px 12px}
+.fc-pick-name{font:600 14px/1.25 var(--calm-sans,sans-serif);color:var(--calm-ink,#1D2B30)}
+.fc-pick-why{font-size:12px;line-height:1.35;color:#5d6872}
+@media (min-width:900px){
+  .fc-visit{padding:0 24px;margin-top:26px}
+  .fc-visit-card{padding:26px 28px 20px}
+  .fc-visit-title{font-size:34px}
+  .fc-picks-row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));overflow:visible}
+  .fc-pick{flex:none}
+}
+
+/* Season hiding */
+.fc-season-hidden{display:none !important}
+.fc-season-closed{position:relative;opacity:.72}
+.fc-season-closed > .fc-closed-badge{position:absolute;right:10px;top:10px;z-index:3;padding:6px 10px;border-radius:999px;background:rgba(120,52,40,.92);color:#fff;font:700 10.5px/1 var(--calm-sans,sans-serif);letter-spacing:.04em}
+.dstop.fc-season-closed{text-decoration:line-through}
+
+/* Ice Cream Crawl passport */
+#stops .stop.fc-season-closed-stop{opacity:.62}
+#stops .stop .fc-closed-tag{display:inline-block;margin-top:6px;padding:4px 9px;border-radius:999px;background:#F6E7E1;color:#8a3b34;font:700 11px/1.2 var(--calm-sans,sans-serif)}
+.pp-winter-alts.fc-alts-prominent{border:1.5px solid #9CC3CB;background:linear-gradient(140deg,#EEF6F7 0%,#F8FBFA 100%);box-shadow:0 14px 30px -22px rgba(13,92,99,.7);margin:14px 0 16px}
+.pp-winter-alts.fc-alts-prominent .pp-wa-head{color:#0D5C63;font-size:16px}
+.passport-strip.fc-crawl-offseason{background:linear-gradient(135deg,#ffffff 0%, #EEF6F7 100%);border-color:#BBD8DC}
+.passport-strip.fc-crawl-offseason .ps-kicker{color:#0D5C63}
