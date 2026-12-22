@@ -299,59 +299,141 @@
      ========================================================================= */
   const DATED_EVENTS = [
     {
-      title: "Delray’s 100-Foot Christmas Tree & Holiday Village",
-      when: "Dec 19–27, 2026 · 1 PM–9 PM (Dec 24–25: 5 PM–9 PM Tree & Carousel)",
-      where: "Old School Square · 51 N Swinton Ave, Wellington",
-      desc: "Walk inside Delray’s iconic 100-foot illuminated tree, ride the carousel, and explore the holiday village in the heart of downtown.",
-      url: "https://downtowndelraybeach.com/do/delrays-100-ft-christmas-tree-lighting",
-      source: "Downtown Wellington DDA",
+      title: "Flagler Museum: Holiday Evening Tours at Whitehall",
+      when: "Dec 18–23, 26 & 27, 2026 · Tours at 6:00, 6:20, 6:40 & 7:00 PM",
+      where: "Flagler Museum · 1 Whitehall Way, Palm Beach",
+      desc: "Docent-led evening tours of Henry Flagler’s Gilded Age mansion dressed for the holidays, with carolers and refreshments on the Front Portico. $65 adults, $35 children.",
+      url: "https://flaglermuseum.org/programs/holidays-at-whitehall",
+      source: "Flagler Museum Official",
       expires: "2026-12-27"
     },
     {
-      title: "Artist Market at Creative Arts School",
-      when: "Saturday, Dec 19, 2026 · 10:30 AM–1:30 PM",
-      where: "Old School Square · 51 N Swinton Ave, Wellington",
-      desc: "Browse original works by local Palm Beach artists and makers right beside the Old School Square lawn.",
-      url: "https://downtowndelraybeach.com/do/artist-market",
-      source: "Downtown Wellington DDA",
-      expires: "2026-12-19"
+      title: "Zoo Lights at Palm Beach Zoo",
+      when: "Evenings through Sun, Jan 3, 2027",
+      where: "Palm Beach Zoo · 1301 Summit Blvd, West Palm Beach",
+      desc: "After-hours holiday lights with a towering Christmas tree, a Polar Wonderland of immersive projections, visits with Santa, and a glowing bioluminescent pathway.",
+      url: "https://www.palmbeachzoo.org/zoo-lights",
+      source: "Palm Beach Zoo Official",
+      expires: "2027-01-03"
     },
     {
-      title: "Live Music: Gwen Hughes & The Retro Kats",
-      when: "Saturday, Dec 19, 2026 · 8:00 PM",
-      where: "Arts Garage · 94 NE 2nd Ave, Wellington",
-      desc: "Intimate cabaret-style live jazz, swing, and soul in Pineapple Grove’s signature listening room.",
-      url: "https://artsgarage.org/events/2026-12-19/",
-      source: "Arts Garage Official",
-      expires: "2026-12-19"
+      title: "Winter Wonderland Ice Skating at The Ben",
+      when: "Daily through Sun, Jan 3, 2027 · 10 AM–9 PM",
+      where: "The Ben West Palm · 251 N Narcissus Ave, West Palm Beach",
+      desc: "South Florida’s only outdoor real-ice skating rink, open daily from Dec 21 through Jan 3. Skating is for ages 4 and up.",
+      url: "https://www.thebenevents.com/event-details/winter-wonderland-at-the-ben-west-palm-2026",
+      source: "The Ben West Palm Official",
+      expires: "2027-01-03"
     },
     {
-      title: "Double Vision: The Music of Al Jarreau & David Sanborn",
-      when: "Sunday, Dec 20, 2026 · Evening Performance",
-      where: "Arts Garage · 94 NE 2nd Ave, Wellington",
-      desc: "Live tribute performance celebrating the jazz and R&B classics of Al Jarreau and David Sanborn.",
-      url: "https://artsgarage.org/",
-      source: "Arts Garage Official",
-      expires: "2026-12-20"
+      title: "ILUMINA: A Tropical Garden Lantern Festival",
+      when: "Evenings through Sun, Jan 17, 2027 · Entry from 5:30 PM",
+      where: "Mounts Botanical Garden · 531 N Military Trail, West Palm Beach",
+      desc: "More than 500 handcrafted silk lanterns light up the tropical garden paths after dark. Timed evening entry; children under 5 free.",
+      url: "https://feverup.com/m/776890",
+      source: "ILUMINA Official Tickets (Fever)",
+      expires: "2027-01-17"
+    },
+    {
+      title: "Sunday Polo Season Opener: NPC Opening Classic",
+      when: "Sunday, Dec 27, 2026 · 3:00 PM",
+      where: "National Polo Center · 3667 120th Ave S, Wellington",
+      desc: "The 2027 Sunday polo season opens on U.S. Polo Assn. Field One, with matches every Sunday from Dec 27, 2026 through May 2, 2027.",
+      url: "https://www.nationalpolocenter.com/",
+      source: "National Polo Center Official",
+      expires: "2026-12-27"
+    },
+    {
+      title: "Sunday Polo: Heritage Cup",
+      when: "Sunday, Jan 3, 2027 · 3:00 PM",
+      where: "National Polo Center · 3667 120th Ave S, Wellington",
+      desc: "The featured Sunday match of the 12–16 goal Heritage Cup, hosted and managed by Port Mayaca Polo Club.",
+      url: "https://www.nationalpolocenter.com/",
+      source: "National Polo Center Official",
+      expires: "2027-01-03"
+    },
+    {
+      title: "Winter Equestrian Festival: Premiere Week",
+      when: "Wed, Jan 6 – Sun, Jan 10, 2027",
+      where: "Wellington International · 3400 Equestrian Club Dr, Wellington",
+      desc: "The 13-week Winter Equestrian Festival opens with Premiere Week. Daytime general admission is free, Wednesday through Sunday.",
+      url: "https://www.wellingtoninternational.com/plan-your-visit/winter-equestrian-festival/event-schedule/",
+      source: "Wellington International Official",
+      expires: "2027-01-10"
+    },
+    {
+      title: "Thursday Nights in Wellington ft. Turnstiles",
+      when: "Thursday, Jan 7, 2027 · 5:00–9:00 PM",
+      where: "Wellington Amphitheater · 12100 Forest Hill Blvd, Wellington",
+      desc: "Wellington’s weekly Thursday evening (formerly Lakeside Market): food trucks, market vendors, and live music by Turnstiles from 6:30 PM.",
+      url: "https://www.wellingtonfl.gov/603/Amphitheater",
+      source: "Village of Wellington",
+      expires: "2027-01-07"
+    },
+    {
+      title: "Weekend Concert ft. Almighty Queen",
+      when: "Saturday, Jan 9, 2027 · 6:00–9:30 PM",
+      where: "Wellington Amphitheater · 12100 Forest Hill Blvd, Wellington",
+      desc: "A free weekend concert on the lawn at the Wellington Amphitheater — bring lawn chairs or a blanket.",
+      url: "https://www.wellingtonfl.gov/603/Amphitheater",
+      source: "Village of Wellington",
+      expires: "2027-01-09"
+    },
+    {
+      title: "Winter Equestrian Festival: Week 1",
+      when: "Wed, Jan 13 – Sun, Jan 17, 2027",
+      where: "Wellington International · 3400 Equestrian Club Dr, Wellington",
+      desc: "WEF Week 1 brings CSI5*, CSI2*, and USEF Premier “AA” show jumping. Daytime general admission is free, Wednesday through Sunday.",
+      url: "https://www.wellingtoninternational.com/plan-your-visit/winter-equestrian-festival/event-schedule/",
+      source: "Wellington International Official",
+      expires: "2027-01-17"
+    },
+    {
+      title: "Thursday Nights in Wellington ft. KISS ALIVE",
+      when: "Thursday, Jan 14, 2027 · 5:00–9:00 PM",
+      where: "Wellington Amphitheater · 12100 Forest Hill Blvd, Wellington",
+      desc: "Food trucks, market vendors, and live music by KISS ALIVE from 6:30 PM at the Wellington Amphitheater.",
+      url: "https://www.wellingtonfl.gov/603/Amphitheater",
+      source: "Village of Wellington",
+      expires: "2027-01-14"
+    },
+    {
+      title: "Weekend Concert ft. Screaming Orphans",
+      when: "Saturday, Jan 16, 2027 · 6:00–9:30 PM",
+      where: "Wellington Amphitheater · 12100 Forest Hill Blvd, Wellington",
+      desc: "A free weekend concert on the lawn at the Wellington Amphitheater — bring lawn chairs or a blanket.",
+      url: "https://www.wellingtonfl.gov/603/Amphitheater",
+      source: "Village of Wellington",
+      expires: "2027-01-16"
+    },
+    {
+      title: "Palm Beach Symphony Masterworks ft. Augustin Hadelich",
+      when: "Sunday, Jan 17, 2027 · 3:00 PM",
+      where: "Kravis Center, Dreyfoos Concert Hall · 701 Okeechobee Blvd, West Palm Beach",
+      desc: "Violinist Augustin Hadelich makes his Palm Beach Symphony debut in the 2026–27 Masterworks season.",
+      url: "https://www.kravis.org/palmbeachsymphony/",
+      source: "Kravis Center Official",
+      expires: "2027-01-17"
     }
   ];
 
   const RECURRING_EVENTS = [
     {
-      title: "Wellington Winter GreenMarket",
-      when: "Every Saturday · 9:00 AM–2:00 PM (Winter Season, Oct–May)",
-      where: "Old School Square Lawn · 51 N Swinton Ave",
-      desc: "Over 50 local vendors offering fresh Florida produce, baked breads, flowers, iced coffee, and live music.",
-      url: "https://delraycra.org/green-market/",
-      source: "Wellington CRA"
+      title: "Clematis by Night",
+      when: "Every Thursday · 6:00–9:00 PM (Season: Oct 22, 2026 – Apr 15, 2027)",
+      where: "Centennial Square & Great Lawn · 100 N Clematis St, West Palm Beach",
+      desc: "Free live music on the downtown West Palm Beach waterfront — bring a lawn chair or blanket.",
+      url: "https://clematisstreet.org/clematis-by-night/",
+      source: "Clematis Street Official",
+      expires: "2027-04-15"
     }
   ];
 
   const LIVE_CALENDARS = [
-    { label: "Downtown Wellington Events ↗", url: "https://downtowndelraybeach.com/events" },
-    { label: "Old School Square Calendar ↗", url: "https://delrayoldschoolsquare.com/events" },
-    { label: "Arts Garage Live Music ↗", url: "https://artsgarage.org/" },
-    { label: "Morikami Museum Events ↗", url: "https://morikami.org/events/" }
+    { label: "Village of Wellington Calendar ↗", url: "https://www.wellingtonfl.gov/calendar.aspx" },
+    { label: "Wellington Amphitheater Schedule ↗", url: "https://www.wellingtonfl.gov/603/Amphitheater" },
+    { label: "Wellington International (WEF) ↗", url: "https://www.wellingtoninternational.com/plan-your-visit/winter-equestrian-festival/event-schedule/" },
+    { label: "Discover The Palm Beaches Events ↗", url: "https://www.thepalmbeaches.com/events" }
   ];
 
   function todayIsoLocal() {
@@ -369,7 +451,7 @@
     if (!grid) return;
     const today = todayIsoLocal();
     const activeDated = DATED_EVENTS.filter(ev => ev.expires >= today);
-    const items = activeDated.concat(RECURRING_EVENTS);
+    const items = activeDated.concat(RECURRING_EVENTS.filter(ev => !ev.expires || ev.expires >= today));
     grid.innerHTML = items.map(ev =>
       '<article class="ev-card" data-expires="' + esc(ev.expires || "recurring") + '">' +
         '<div class="ev-when">' + esc(ev.when) + '</div>' +
