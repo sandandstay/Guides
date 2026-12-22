@@ -3,7 +3,20 @@
   "use strict";
   const HOME = window.FC_HOME;
   const SPOTS = window.FC_SPOTS;
-  const CATS = window.FC_CATEGORIES;
+  /* v15: Unified category strip shared 1-to-1 with Guide (#calmCats) */
+  const UNIFIED_CATS = [
+    { id: "all", label: "All" },
+    { id: "restaurants", label: "Restaurants" },
+    { id: "essentials", label: "Essentials" },
+    { id: "parks", label: "Parks & Lake" },
+    { id: "fishing", label: "Fishing & Creeks" },
+    { id: "icecream", label: "Ice Cream Crawl" },
+    { id: "wine", label: "Wineries & Brews" },
+    { id: "walkable", label: "Walkable" },
+    { id: "favorites", label: "Favorites" }
+  ];
+  window.FC_UNIFIED_CATS = UNIFIED_CATS;
+  const CATS = UNIFIED_CATS;
   const META = window.FC_CAT_META;
   const byId = Object.fromEntries(SPOTS.map(s => [s.id, s]));
   byId.home = HOME;
@@ -80,12 +93,14 @@
   let winterSub = "all";
   const inCat = (s, cat) => {
     const tags = s.tags || [];
-    if (cat === "all") return true; // winter-only / emergency-only spots stay off the default map
-    if (cat === "walkable") return !!s.walkable;
-    if (cat === "restaurants") return (s.cats || []).includes("food");
+    const cats = s.cats || [];
+    if (cat === "all") return true;
+    if (cat === "walkable") return s.mode === "walk" || !!s.walkable || tags.includes("walkable");
+    if (cat === "restaurants") return cats.includes("food");
+    if (cat === "essentials") return cats.includes("essentials") || cats.includes("emergency") || tags.includes("essentials");
     if (cat === "favorites") return isFav(s.id);
     if (cat === "winter") return tags.includes("winter") && (winterSub === "all" || tags.includes(winterSub));
-    return s.cats.includes(cat) || tags.includes(cat);
+    return cats.includes(cat) || tags.includes(cat);
   };
   let searchQuery = "";
   const normQ = t => String(t == null ? "" : t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
@@ -258,7 +273,7 @@
   function renderChips() {
     chipsEl.innerHTML = CATS.map(c => {
       const n = SPOTS.filter(s => inCat(s, c.id) && (window.FC_VISIT ? window.FC_VISIT.visible(s) : true)).length;
-      const color = c.id === "all" ? "#B59150" : (META[c.id] || { color: '#1B3B52', label: c.label, icon: 'pin' }).color;
+      const color = c.id === "all" ? "#0D5C63" : (META[c.id] || META[c.id === "restaurants" ? "food" : c.id] || { color: "#0D5C63", label: c.label, icon: "pin" }).color;
       return '<button class="chip' + (c.id === activeCat ? ' active' : '') + (c.id === "golf" ? ' golf-chip' : '') + '" data-cat="' + c.id + '" role="tab" aria-selected="' + (c.id === activeCat) + '" style="--c:' + color + '"><span class="dot"></span>' + esc(c.label) + '<span class="cnt">' + n + '</span></button>';
     }).join("");
   }

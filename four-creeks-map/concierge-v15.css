@@ -1,0 +1,861 @@
+/* ==========================================================================
+   Four Creeks Retreat · v15 Boutique Coastal-Luxury Concierge (Sand and Stay)
+   Unified Palette: Cream #FAF6EF · Sand #F6EFE4 · Teal #0D5C63 · Coral #C96F53
+   Typography: Fraunces (Display/Headings) + Plus Jakarta Sans (Body/UI)
+   ========================================================================== */
+
+:root {
+  --v15-cream: #FAF6EF;
+  --v15-sand: #F6EFE4;
+  --v15-card: #FFFFFF;
+  --v15-border: #E8DFD1;
+  --v15-teal: #0D5C63;
+  --v15-teal-hover: #14747C;
+  --v15-teal-soft: rgba(13, 92, 99, 0.08);
+  --v15-coral: #C96F53;
+  --v15-coral-hover: #B85F44;
+  --v15-coral-soft: rgba(201, 111, 83, 0.11);
+  --v15-ink: #1E2A2E;
+  --v15-muted: #5A6B70;
+  --v15-serif: "Fraunces", Georgia, serif;
+  --v15-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Override legacy competing tokens across earlier sheets */
+  --bg: var(--v15-cream);
+  --surface: var(--v15-card);
+  --paper: var(--v15-cream);
+  --sand: var(--v15-sand);
+  --ink: var(--v15-ink);
+  --muted: var(--v15-muted);
+  --line: var(--v15-border);
+  --navy: var(--v15-teal);
+  --accent: var(--v15-teal);
+  --teal: var(--v15-teal);
+  --coral: var(--v15-coral);
+  --serif: var(--v15-serif);
+  --sans: var(--v15-sans);
+  --display: var(--v15-serif);
+  --bbar-h: 64px;
+}
+
+/* ---------- 1. Global Typography & Palette Unification ---------- */
+html, body, body.calm-guide {
+  background: var(--v15-cream) !important;
+  color: var(--v15-ink) !important;
+  font-family: var(--v15-sans) !important;
+  overflow-x: clip;
+}
+
+body.calm-guide h1,
+body.calm-guide h2,
+body.calm-guide h3,
+body.calm-guide h4,
+body.calm-guide .calm-title,
+body.calm-guide .gsec-head h2,
+body.calm-guide .v13-dest-title,
+body.calm-guide .v13-exp-banner h3,
+body.calm-guide .fc-visit-title,
+body.calm-guide .fc-picks-head h3,
+body.calm-guide .book-direct-card h3,
+body.calm-guide .sp-title,
+body.calm-guide .csp-title,
+body.calm-guide .gnm,
+body.calm-guide .cc-name,
+body.calm-guide .v13-spot-title {
+  font-family: var(--v15-serif) !important;
+  color: var(--v15-ink);
+  letter-spacing: -0.015em;
+}
+
+body.calm-guide p,
+body.calm-guide button,
+body.calm-guide input,
+body.calm-guide select,
+body.calm-guide a,
+body.calm-guide span,
+body.calm-guide li {
+  font-family: var(--v15-sans);
+}
+
+/* Keep icons and brand badges clean */
+body.calm-guide .gsec-kicker,
+body.calm-guide .v13-dest-kicker,
+body.calm-guide .fc-visit-kicker,
+body.calm-guide .calm-eyebrow {
+  color: var(--v15-teal) !important;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+}
+
+/* ---------- 2. Compact Editorial Header & Integrated Home Base ---------- */
+body.calm-guide .calm-head {
+  background: linear-gradient(180deg, #F6EFE4 0%, #FAF6EF 100%) !important;
+  border-bottom: 1px solid var(--v15-border);
+  padding: 14px 16px 18px !important;
+}
+
+body.calm-guide .calm-top {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+body.calm-guide .calm-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+body.calm-guide .calm-top-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+body.calm-guide .calm-top-emg {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--v15-border);
+  background: var(--v15-card);
+  color: var(--v15-ink);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+body.calm-guide .calm-top-emg svg {
+  width: 13px;
+  height: 13px;
+  fill: var(--v15-coral);
+  flex-shrink: 0;
+}
+
+body.calm-guide .calm-top-emg:hover {
+  background: var(--v15-sand);
+  border-color: var(--v15-coral);
+  color: var(--v15-teal);
+}
+
+body.calm-guide .calm-top-manual {
+  background: var(--v15-teal) !important;
+  color: #FFFFFF !important;
+  border: 1px solid var(--v15-teal) !important;
+  border-radius: 999px !important;
+  padding: 8px 14px !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+body.calm-guide .calm-top-manual:hover {
+  background: var(--v15-teal-hover) !important;
+}
+
+body.calm-guide .calm-top-manual svg {
+  width: 14px;
+  height: 14px;
+  stroke: #FFFFFF !important;
+  fill: none;
+}
+
+body.calm-guide .calm-title {
+  font-size: clamp(26px, 5.2vw, 38px) !important;
+  line-height: 1.12 !important;
+  margin: 4px 0 6px !important;
+}
+
+body.calm-guide .calm-tagline {
+  font-size: 15px !important;
+  color: var(--v15-muted) !important;
+  margin: 0 0 6px !important;
+  line-height: 1.45;
+}
+
+body.calm-guide .calm-sub {
+  font-size: 13px !important;
+  color: var(--v15-muted) !important;
+  margin: 0 0 12px !important;
+}
+
+body.calm-guide .calm-sub b {
+  color: var(--v15-teal) !important;
+}
+
+.v15-home-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  padding: 10px 14px;
+  background: var(--v15-card);
+  border: 1px solid var(--v15-border);
+  border-radius: 14px;
+  font-size: 12.5px;
+  color: var(--v15-muted);
+}
+
+.v15-home-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  line-height: 1.4;
+}
+
+.v15-home-meta b {
+  color: var(--v15-ink);
+  font-weight: 600;
+}
+
+.v15-home-btn {
+  background: var(--v15-teal-soft);
+  color: var(--v15-teal);
+  border: 1px solid rgba(13, 92, 99, 0.22);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+
+.v15-home-btn:hover {
+  background: var(--v15-teal);
+  color: #FFFFFF;
+}
+
+/* ---------- 3. Season Picker + Collapsible Seasonal Guide Drawer ---------- */
+body.calm-guide #fcVisit {
+  max-width: 1120px;
+  margin: 14px auto 12px !important;
+  padding: 0 16px !important;
+}
+
+body.calm-guide .fc-visit-card {
+  background: var(--v15-card) !important;
+  border: 1px solid var(--v15-border) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 4px 18px rgba(30, 42, 46, 0.04) !important;
+}
+
+body.calm-guide .fc-visit-pill {
+  border-color: var(--v15-border) !important;
+  background: var(--v15-cream) !important;
+  color: var(--v15-ink) !important;
+}
+
+body.calm-guide .fc-visit-pill.active,
+body.calm-guide .fc-visit-pill[aria-checked="true"] {
+  background: var(--v15-teal) !important;
+  border-color: var(--v15-teal) !important;
+  color: #FFFFFF !important;
+}
+
+body.calm-guide .fc-visit-pill.active small,
+body.calm-guide .fc-visit-pill[aria-checked="true"] small {
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+
+.fc-seasonal-drawer {
+  margin-top: 12px;
+  border-top: 1px solid var(--v15-border);
+  padding-top: 10px;
+}
+
+.fc-seasonal-sum {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+  list-style: none;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: var(--v15-sand);
+  color: var(--v15-ink);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.fc-seasonal-sum::-webkit-details-marker {
+  display: none;
+}
+
+.fc-seasonal-sum::after {
+  content: "+";
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--v15-teal);
+  margin-left: 8px;
+}
+
+.fc-seasonal-drawer[open] .fc-seasonal-sum::after {
+  content: "−";
+}
+
+.fc-seasonal-sum small {
+  color: var(--v15-muted);
+  font-weight: 500;
+  font-size: 12px;
+  margin-left: auto;
+}
+
+.fc-seasonal-body {
+  padding-top: 12px;
+}
+
+.fc-seasonal-body .haps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 10px;
+}
+
+.fc-seasonal-body .hap {
+  background: var(--v15-cream);
+  border: 1px solid var(--v15-border);
+  border-radius: 14px;
+  padding: 12px;
+}
+
+.hap-acts {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+/* ---------- 4. Focal Locked Interactive Map Preview + Zero Mobile Overlap ---------- */
+body.calm-guide #app {
+  max-width: 1120px;
+  margin: 0 auto 18px !important;
+  border-radius: 20px !important;
+  border: 1px solid var(--v15-border) !important;
+  box-shadow: 0 10px 28px rgba(30, 42, 46, 0.08) !important;
+  overflow: hidden;
+}
+
+body.calm-guide .calm-openfull {
+  background: var(--v15-teal) !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+  box-shadow: 0 8px 22px rgba(13, 92, 99, 0.28) !important;
+}
+
+body.calm-guide .calm-openfull:hover {
+  background: var(--v15-teal-hover) !important;
+}
+
+/* Fix mobile overlap between #crawlBtn (Ice Cream Crawl pill) and #v13MapLegend in Full-Screen Map */
+body.calm-map #v13MapLegend {
+  position: fixed !important;
+  left: 12px !important;
+  right: 12px !important;
+  bottom: calc(var(--bbar-h) + 10px) !important;
+  z-index: 420 !important;
+  background: rgba(255, 255, 255, 0.94) !important;
+  border: 1px solid var(--v15-border) !important;
+  border-radius: 12px !important;
+  padding: 6px 10px !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 6px 10px !important;
+  font-size: 11px !important;
+  color: var(--v15-ink) !important;
+  box-shadow: 0 6px 18px rgba(30, 42, 46, 0.12) !important;
+  max-width: calc(100vw - 24px);
+}
+
+body.calm-map #crawlBtn.crawl-pill {
+  bottom: calc(var(--bbar-h) + 64px) !important;
+  left: 12px !important;
+  right: auto !important;
+  z-index: 430 !important;
+  max-width: calc(100vw - 90px);
+}
+
+body.calm-map #controls.controls {
+  bottom: calc(var(--bbar-h) + 64px) !important;
+  right: 12px !important;
+  z-index: 430 !important;
+}
+
+/* Keep legend neatly inside locked map preview without clashing with Open Full Map */
+body.calm-guide #v13MapLegend {
+  display: none !important;
+}
+
+/* Unify full-screen map chip colors */
+body.calm-map #chips .chip.active {
+  background: var(--v15-teal) !important;
+  border-color: var(--v15-teal) !important;
+  color: #FFFFFF !important;
+}
+
+/* ---------- 5. Four Calm Entry Points (Crisp 2x2 Mobile, 4-Across Desktop) ---------- */
+body.calm-guide #v13DestSec {
+  max-width: 1120px;
+  margin: 0 auto 16px !important;
+  padding: 0 16px !important;
+}
+
+body.calm-guide .v13-dest-head {
+  margin-bottom: 10px !important;
+}
+
+body.calm-guide .v13-dest-title {
+  font-size: clamp(20px, 3.6vw, 26px) !important;
+  margin: 2px 0 0 !important;
+}
+
+body.calm-guide .v13-dest-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+}
+
+@media (min-width: 820px) {
+  body.calm-guide .v13-dest-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+  }
+}
+
+body.calm-guide .v13-dest-card {
+  position: relative;
+  min-height: 152px !important;
+  border-radius: 16px !important;
+  overflow: hidden;
+  border: 1px solid var(--v15-border) !important;
+  padding: 0 !important;
+  text-align: left;
+  cursor: pointer;
+  background: var(--v15-teal);
+}
+
+@media (min-width: 820px) {
+  body.calm-guide .v13-dest-card {
+    min-height: 196px !important;
+  }
+}
+
+body.calm-guide .v13-dest-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+body.calm-guide .v13-dest-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(16, 36, 40, 0.14) 0%, rgba(16, 36, 40, 0.82) 100%) !important;
+}
+
+body.calm-guide .v13-dest-copy {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 100%;
+  padding: 12px !important;
+  gap: 3px !important;
+  color: #FFFFFF !important;
+}
+
+body.calm-guide .v13-dest-eyebrow {
+  font-size: 10px !important;
+  letter-spacing: 0.11em !important;
+  text-transform: uppercase;
+  color: rgba(250, 246, 239, 0.88) !important;
+  font-weight: 700;
+}
+
+body.calm-guide .v13-dest-name {
+  font-family: var(--v15-serif) !important;
+  font-size: clamp(15.5px, 3.6vw, 19px) !important;
+  line-height: 1.18 !important;
+  font-weight: 600 !important;
+  color: #FFFFFF !important;
+}
+
+body.calm-guide .v13-dest-sub {
+  font-size: 11.5px !important;
+  line-height: 1.32 !important;
+  color: rgba(255, 255, 255, 0.88) !important;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+body.calm-guide .v13-dest-go {
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  color: #F6EFE4 !important;
+  margin-top: 2px;
+}
+
+/* ---------- 6. Single Unified Category Strip with Clear Scroll Cue ---------- */
+body.calm-guide #calmFiltersWrap {
+  background: var(--v15-cream) !important;
+  border-bottom: 1px solid var(--v15-border);
+  padding: 10px 16px 12px !important;
+}
+
+body.calm-guide .calm-search {
+  background: var(--v15-card) !important;
+  border: 1px solid var(--v15-border) !important;
+  border-radius: 999px !important;
+}
+
+body.calm-guide #calmSearch {
+  font-size: 14px !important;
+  color: var(--v15-ink) !important;
+}
+
+.calm-cats-shell {
+  position: relative;
+  margin-top: 10px;
+}
+
+.calm-cats-shell::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 34px;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(250, 246, 239, 0) 0%, rgba(250, 246, 239, 0.96) 100%);
+}
+
+body.calm-guide .calm-cats {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-right: 36px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+body.calm-guide .calm-cats::-webkit-scrollbar {
+  display: none;
+}
+
+body.calm-guide .calm-cat {
+  background: var(--v15-card) !important;
+  border: 1px solid var(--v15-border) !important;
+  color: var(--v15-ink) !important;
+  border-radius: 999px !important;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+body.calm-guide .calm-cat.active {
+  background: var(--v15-teal) !important;
+  border-color: var(--v15-teal) !important;
+  color: #FFFFFF !important;
+}
+
+body.calm-guide .calm-cat.active .n {
+  background: rgba(255, 255, 255, 0.2) !important;
+  color: #FFFFFF !important;
+}
+
+/* ---------- 7. Clean "Show on Map" Action Button on Cards ---------- */
+.gcard-acts,
+.cc-foot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.cc-foot {
+  display: flex;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--v15-border);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--v15-teal);
+}
+
+.v15-map-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 10px !important;
+  border-radius: 999px !important;
+  border: 1px solid rgba(13, 92, 99, 0.28) !important;
+  background: var(--v15-teal-soft) !important;
+  color: var(--v15-teal) !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  line-height: 1.2;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.v15-map-btn:hover {
+  background: var(--v15-teal) !important;
+  border-color: var(--v15-teal) !important;
+  color: #FFFFFF !important;
+}
+
+.fc-pick-map {
+  margin-top: 6px;
+  align-self: flex-start;
+}
+
+article.gcard,
+article.calm-card,
+article.fc-pick {
+  cursor: pointer;
+  text-align: left;
+}
+
+/* ---------- 8. Brand-Aligned Buttons (Replace Off-Brand Pink/Red) ---------- */
+body.calm-guide .dn-mode-btn.surprise-mode,
+body.calm-guide .dn-spin-btn,
+body.calm-guide .dn-spin-btn.kid {
+  background: var(--v15-coral) !important;
+  border-color: var(--v15-coral) !important;
+  color: #FFFFFF !important;
+}
+
+body.calm-guide .dn-mode-btn.surprise-mode:hover,
+body.calm-guide .dn-spin-btn:hover {
+  background: var(--v15-coral-hover) !important;
+  border-color: var(--v15-coral-hover) !important;
+}
+
+body.calm-guide .dn-mode-btn.active,
+body.calm-guide .v13-exp-tab.active,
+body.calm-guide .v13-trip-tab.active,
+body.calm-guide .bp-tab.active,
+body.calm-guide .vibe.active {
+  background: var(--v15-teal) !important;
+  border-color: var(--v15-teal) !important;
+  color: #FFFFFF !important;
+}
+
+body.calm-guide .v15-surprise-tab {
+  background: var(--v15-coral-soft) !important;
+  border-color: rgba(201, 111, 83, 0.35) !important;
+  color: var(--v15-coral-hover) !important;
+  font-weight: 700 !important;
+}
+
+body.calm-guide .v15-surprise-tab:hover {
+  background: var(--v15-coral) !important;
+  color: #FFFFFF !important;
+}
+
+body.calm-guide .v13-btn.primary,
+body.calm-guide .bd-btn,
+body.calm-guide .ps-btn {
+  background: var(--v15-teal) !important;
+  border-color: var(--v15-teal) !important;
+  color: #FFFFFF !important;
+}
+
+body.calm-guide .v13-btn.primary:hover,
+body.calm-guide .bd-btn:hover,
+body.calm-guide .ps-btn:hover {
+  background: var(--v15-teal-hover) !important;
+}
+
+body.calm-guide .book-direct-card {
+  background: linear-gradient(135deg, #0D5C63 0%, #14747C 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  color: #FAF6EF !important;
+}
+
+body.calm-guide .book-direct-card h3,
+body.calm-guide .book-direct-card p,
+body.calm-guide .book-direct-card .bd-kicker {
+  color: #FAF6EF !important;
+}
+
+body.calm-guide .book-direct-card .bd-btn {
+  background: #FAF6EF !important;
+  color: var(--v15-teal) !important;
+  border-color: #FAF6EF !important;
+}
+
+/* ---------- 9. Collapsible Emergency & Essentials Accordions ---------- */
+.emg-quick-bar {
+  margin: 0 0 14px;
+}
+
+.v15-emg-drawer-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--v15-teal);
+  background: var(--v15-card);
+  color: var(--v15-teal);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+
+.v15-emg-drawer-btn svg {
+  width: 14px;
+  height: 14px;
+  fill: var(--v15-coral);
+}
+
+.v15-emg-drawer-btn:hover {
+  background: var(--v15-teal);
+  color: #FFFFFF;
+}
+
+.v15-emg-drawer-btn:hover svg {
+  fill: #FFFFFF;
+}
+
+.emg-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.emg-acc {
+  background: var(--v15-card);
+  border: 1px solid var(--v15-border);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.emg-acc-sum {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  cursor: pointer;
+  list-style: none;
+  background: var(--v15-card);
+  transition: background 0.15s ease;
+}
+
+.emg-acc-sum::-webkit-details-marker {
+  display: none;
+}
+
+.emg-acc-sum:hover {
+  background: var(--v15-sand);
+}
+
+.emg-acc-title {
+  font-family: var(--v15-serif) !important;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--v15-ink);
+}
+
+.emg-acc-meta {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--v15-teal);
+  background: var(--v15-teal-soft);
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-left: auto;
+}
+
+.emg-acc-sum::after {
+  content: "+";
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--v15-muted);
+  margin-left: 8px;
+}
+
+.emg-acc[open] .emg-acc-sum::after {
+  content: "−";
+  color: var(--v15-teal);
+}
+
+.emg-acc-body {
+  padding: 6px 14px 14px;
+  border-top: 1px solid var(--v15-border);
+  background: var(--v15-cream);
+}
+
+/* ---------- 10. Clean Floating Back-to-Top & Bottom Bar ---------- */
+body.calm-guide #calmBackTop.calm-top-btn {
+  position: fixed !important;
+  right: 14px !important;
+  bottom: calc(var(--bbar-h) + 16px) !important;
+  top: auto !important;
+  left: auto !important;
+  z-index: 440 !important;
+  background: rgba(13, 92, 99, 0.92) !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+  box-shadow: 0 6px 18px rgba(13, 92, 99, 0.22) !important;
+  padding: 8px 12px !important;
+  border-radius: 999px !important;
+  font-size: 12px !important;
+}
+
+body.calm-guide #calmBottom.calm-bottom,
+body.calm-map #calmBottom.calm-bottom {
+  background: rgba(250, 246, 239, 0.97) !important;
+  border-top: 1px solid var(--v15-border) !important;
+  backdrop-filter: blur(12px);
+  z-index: 460 !important;
+}
+
+body.calm-guide #calmBottom .cb-item.active,
+body.calm-map #calmBottom .cb-item.active {
+  color: var(--v15-teal) !important;
+}
+
+body.calm-guide #calmBottom .cb-item.active svg,
+body.calm-map #calmBottom .cb-item.active svg {
+  stroke: var(--v15-teal) !important;
+}
+
+/* Hide any legacy floating medical button just in case */
+#emgFloatBtn, .emg-float-btn {
+  display: none !important;
+}
+
+@media (max-width: 420px) {
+  body.calm-guide .calm-top-brand img {
+    max-height: 34px !important;
+    width: auto !important;
+  }
+  body.calm-guide .calm-top-right {
+    gap: 6px !important;
+  }
+  body.calm-guide .calm-top-emg,
+  body.calm-guide .calm-top-manual {
+    padding: 6px 10px !important;
+    font-size: 11.5px !important;
+    gap: 4px !important;
+  }
+}

@@ -17,12 +17,13 @@
 <link rel="stylesheet" href="vendor/leaflet.css">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="v2.css">
-<link rel="stylesheet" href="v3.css?v=14">
-<link rel="stylesheet" href="calm.css?v=14">
-<link rel="stylesheet" href="journal.css?v=14">
-<link rel="stylesheet" href="day-plan-builder.css?v=14">
-<link rel="stylesheet" href="season.css?v=14">
-<link rel="stylesheet" href="concierge-v13.css?v=14">
+<link rel="stylesheet" href="v3.css?v=15">
+<link rel="stylesheet" href="calm.css?v=15">
+<link rel="stylesheet" href="journal.css?v=15">
+<link rel="stylesheet" href="day-plan-builder.css?v=15">
+<link rel="stylesheet" href="season.css?v=15">
+<link rel="stylesheet" href="concierge-v13.css?v=15">
+<link rel="stylesheet" href="concierge-v15.css?v=15">
 </head>
 <body class="calm-guide">
 <!-- Calm Guide-first header · Four Creeks Retreat (Girard, PA · Lake Erie) -->
@@ -30,102 +31,31 @@
   <div class="calm-top">
     <div class="calm-top-row">
       <span class="calm-top-brand"><img src="images/emblem.png" alt="Sand and Stay logo" width="480" height="248"></span>
-      <span class="calm-top-right"><a class="calm-top-manual" href="https://sandandstay.github.io/Guides/four-creeks/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16"/><path d="M8 7.5h8M8 11h6"/></svg>House Manual</a></span>
+      <span class="calm-top-right">
+        <button type="button" class="calm-top-emg" id="calmHeadEmg" data-open-emg-modal aria-label="Open Emergency and Essentials"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 3.5h5v6h6v5h-6v6h-5v-6h-6v-5h6z"/></svg><span>Emergency</span></button>
+        <a class="calm-top-manual" href="https://sandandstay.github.io/Guides/four-creeks/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16"/><path d="M8 7.5h8M8 11h6"/></svg>House Manual</a>
+      </span>
     </div>
     <div class="calm-eyebrow">Girard, PA · Lake Erie &amp; Steelhead Alley</div>
     <h1 class="calm-title">Welcome to Four Creeks Retreat.</h1>
-    <p class="calm-tagline">Your Lake Erie getaway starts here.</p>
-    <p class="calm-welcome-body">Explore our favorite local restaurants, hidden gems, beaches, fishing spots, and experiences. We’ve personally curated this guide to help you experience the area like a local.</p>
-    <p class="calm-sub">Thoughtfully curated by <b>Michael &amp; Vittoria Bean</b> · <b>Sand and Stay</b></p>
-    <div class="v13-scope-bar"><span><b>Digital Concierge:</b> Lake Erie dining, creeks, sunsets &amp; outings</span><span class="v13-scope-sep" aria-hidden="true">·</span><span><b>About the Home:</b> <a href="https://sandandstay.github.io/Guides/four-creeks/" target="_blank" rel="noopener noreferrer">Open House Manual ↗</a> (Wi-Fi, check-in, rules)</span></div>
+    <p class="calm-tagline">Your private Lake Erie local concierge — dining, creeks, sunsets &amp; outings.</p>
+    <p class="calm-sub">Curated by <b>Michael &amp; Vittoria Bean</b> · <b>Sand and Stay</b></p>
+    <div class="v15-home-strip">
+      <div class="v15-home-meta">
+        <span><b>Home Base:</b> 159 Main St E, Girard, PA 16417</span>
+        <span class="v15-sep" aria-hidden="true">·</span>
+        <span>Check-in 4:00 PM · Check-out 10:00 AM</span>
+      </div>
+      <button type="button" class="v15-home-btn" data-calm-home>Home base details →</button>
+    </div>
     <div class="calm-toggle" role="tablist" aria-label="Guide or Map" hidden>
       <button type="button" class="calm-tog active" id="calmTogGuide" role="tab" aria-selected="true" data-calm-view="guide">Guide</button>
       <button type="button" class="calm-tog" id="calmTogMap" role="tab" aria-selected="false" data-calm-view="map">Map</button>
     </div>
   </div>
 </header>
-<section class="calm-results" id="calmResults" hidden aria-live="polite"></section>
-  <!-- v13: 4 Primary Guest Destinations -->
-  <section class="v13-dest-sec" id="v13DestSec" aria-label="Start exploring Lake Erie">
-    <div class="v13-dest-head">
-      <div>
-        <div class="v13-dest-kicker">✦ Start Your Lake Erie Getaway</div>
-        <h2 class="v13-dest-title">Where would you like to begin?</h2>
-      </div>
-    </div>
-    <div class="v13-dest-grid" id="v13DestGrid">
-      <button type="button" class="v13-dest-card" data-dest="explore">
-        <img src="img/presque.jpg" alt="Presque Isle and Lake Erie shoreline">
-        <span class="v13-dest-scrim" aria-hidden="true"></span>
-        <span class="v13-dest-copy">
-          <span class="v13-dest-eyebrow">Local Guide</span>
-          <span class="v13-dest-name">Explore Lake Erie</span>
-          <span class="v13-dest-sub">Dining, creeks, wineries, breweries, parks &amp; Surprise Me</span>
-          <span class="v13-dest-go">Browse spots →</span>
-        </span>
-      </button>
-      <button type="button" class="v13-dest-card" data-dest="family">
-        <img src="img/sunflowers.jpg" alt="Sunflowers on Walnut and family fun near Four Creeks">
-        <span class="v13-dest-scrim" aria-hidden="true"></span>
-        <span class="v13-dest-copy">
-          <span class="v13-dest-eyebrow">All Ages</span>
-          <span class="v13-dest-name">Family Fun</span>
-          <span class="v13-dest-sub">Ice Cream Crawl, Beach Planner, Waldameer, Splash Lagoon &amp; parks</span>
-          <span class="v13-dest-go">Plan family fun →</span>
-        </span>
-      </button>
-      <button type="button" class="v13-dest-card" data-dest="datenight">
-        <img src="images/olivers-rooftop.jpg" alt="Waterfront dining at Oliver's Rooftop in Erie">
-        <span class="v13-dest-scrim" aria-hidden="true"></span>
-        <span class="v13-dest-copy">
-          <span class="v13-dest-eyebrow">Evenings Out</span>
-          <span class="v13-dest-name">Date Night</span>
-          <span class="v13-dest-sub">Waterfront dining, Sunset Finder &amp; Winery &amp; Brewery Trail</span>
-          <span class="v13-dest-go">Plan date night →</span>
-        </span>
-      </button>
-      <button type="button" class="v13-dest-card" data-dest="events">
-        <img src="img/otters.jpg" alt="Erie Otters hockey and local events near Four Creeks Retreat">
-        <span class="v13-dest-scrim" aria-hidden="true"></span>
-        <span class="v13-dest-copy">
-          <span class="v13-dest-eyebrow">Local Calendar</span>
-          <span class="v13-dest-name">What’s Happening This Week</span>
-          <span class="v13-dest-sub">Live Erie hockey, theater, markets &amp; seasonal events</span>
-          <span class="v13-dest-go">See this week →</span>
-        </span>
-      </button>
-    </div>
-  </section>
 
-<!-- 1. Simplified, Boutique Coastal Luxury Hero -->
-<header class="welcome concierge-hero" id="welcome">
-  <div class="welcome-inner">
-    <div class="welcome-copy">
-      <div class="concierge-pill"><span class="cp-dot"></span>Sand and Stay · Private Digital Concierge</div>
-      <div class="welcome-eyebrow"><span class="eyebrow-rule"></span>Four Creeks Retreat · Girard, PA · Lake Erie<span class="eyebrow-rule"></span></div>
-      <h1 class="welcome-title">Welcome to Four Creeks Retreat.<br><em>Your Lake Erie getaway starts here.</em></h1>
-      <p class="welcome-sub">Explore our favorite local restaurants, hidden gems, beaches, fishing spots, and experiences. We’ve personally curated this guide to help you experience the area like a local — <b>Michael &amp; Vittoria Bean · Sand and Stay</b>.</p>
-    </div>
-
-    <div class="hero-actions-col"><div class="quick-actions concierge-qa hero-primary-qa" role="group" aria-label="Primary concierge actions">
-      <button class="qa qa-primary" id="qaExploreMap" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z"/><path d="M9 4v13.5M15 6.5V20"/></svg><span>Explore the Map</span></button>
-      <button class="qa qa-rest" id="qaRestaurants" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v7a2 2 0 0 0 4 0V3M9 10v11M16 3c-1.5 1.5-2 3.5-2 6 0 1.5.8 2.5 2 2.5V21M16 3v8.5"/></svg><span>Restaurants</span></button>
-      <button class="qa" id="qaWinter" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg><span>Winter Guide</span></button>
-      <button class="qa" id="qaBeachPlanner" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17c2.5-2 5-2 7.5 0s5 2 7.5 0 3.5-1.5 5-1"/><circle cx="12" cy="9" r="3.5"/></svg><span>Beach Day Planner</span></button>
-      <button class="qa qa-coral" id="qaDateNight" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 7.8 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.3 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg><span>Date Night</span></button>
-    </div>
-
-    <div class="hero-sub-links" role="navigation" aria-label="Quick concierge links">
-      <button class="hero-sub-link" id="qaHalfDay" type="button">Half-Day Adventures</button>
-      <button class="hero-sub-link" id="qaHappening" type="button">What’s Happening</button>
-      <button class="hero-sub-link" id="qaSaved" type="button">Saved <span id="qaFavCount" hidden>0</span></button>
-      <a class="hero-sub-link" href="https://sandandstay.github.io/Guides/four-creeks/" target="_blank" rel="noopener">House Guidebook ↗</a>
-      <a class="hero-sub-link" href="https://sandandstay.com/properties/four-creeks-retreat-girard-pa" target="_blank" rel="noopener">Book Direct ↗</a>
-    </div></div>
-  </div>
-  <svg class="welcome-wave" viewBox="0 0 400 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 7c25-6 50-6 75 0s50 6 75 0 50-6 75 0 50 6 75 0 50-6 75 0 25 3 25 3"/></svg>
-</header>
-
+<!-- v15: Locked Interactive Map Preview at the focal center (Season Picker mounts directly above) -->
 <div id="app" class="explore">
   <div id="map" aria-label="Interactive map of Girard, PA and Lake Erie near Four Creeks Retreat"></div>
 
@@ -149,7 +79,7 @@
     </div>
     <div class="map-search" role="search">
       <svg class="ms-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
-      <input id="mapSearch" type="search" inputmode="search" autocomplete="off" enterkeyhint="search" placeholder="Search pizza, coffee, creeks, winery, ice cream…" aria-label="Search places by name, cuisine, or keyword">
+      <input id="mapSearch" type="search" inputmode="search" autocomplete="off" enterkeyhint="search" placeholder="Search dining, creeks, wineries…" aria-label="Search places by name, cuisine, or keyword">
       <button type="button" class="ms-clear" id="mapSearchClear" aria-label="Clear search" hidden>×</button>
     </div>
     <div class="map-search-status" id="mapSearchStatus" aria-live="polite" hidden></div>
@@ -190,27 +120,72 @@
 
 </div>
 
+<!-- v15: 4 Calm Entry Points tailored to Four Creeks Retreat guests -->
+<section class="v13-dest-sec" id="v13DestSec" aria-label="Start exploring Lake Erie">
+  <div class="v13-dest-head">
+    <div>
+      <div class="v13-dest-kicker">✦ Private Local Concierge</div>
+      <h2 class="v13-dest-title">Where would you like to begin?</h2>
+    </div>
+  </div>
+  <div class="v13-dest-grid" id="v13DestGrid">
+    <button type="button" class="v13-dest-card" data-dest="map">
+      <img src="img/lecpark.jpg" alt="Lake Erie bluff views near Four Creeks Retreat">
+      <span class="v13-dest-scrim" aria-hidden="true"></span>
+      <span class="v13-dest-copy">
+        <span class="v13-dest-eyebrow">Interactive Map</span>
+        <span class="v13-dest-name">Explore the Map</span>
+        <span class="v13-dest-sub">Open full map &amp; nearby pins</span>
+        <span class="v13-dest-go">Open map →</span>
+      </span>
+    </button>
+    <button type="button" class="v13-dest-card" data-dest="steelhead">
+      <img src="img/lowerelk.jpg" alt="Elk Creek in Steelhead Alley near Girard, PA">
+      <span class="v13-dest-scrim" aria-hidden="true"></span>
+      <span class="v13-dest-copy">
+        <span class="v13-dest-eyebrow">Outdoors &amp; Creeks</span>
+        <span class="v13-dest-name">Steelhead &amp; Lake Erie</span>
+        <span class="v13-dest-sub">Fishing, sunsets, bluffs &amp; parks</span>
+        <span class="v13-dest-go">Explore outdoors →</span>
+      </span>
+    </button>
+    <button type="button" class="v13-dest-card" data-dest="dining">
+      <img src="images/olivers-rooftop.jpg" alt="Waterfront dining and drinks overlooking Erie Bayfront">
+      <span class="v13-dest-scrim" aria-hidden="true"></span>
+      <span class="v13-dest-copy">
+        <span class="v13-dest-eyebrow">Local Flavor</span>
+        <span class="v13-dest-name">Eat, Drink &amp; Date Night</span>
+        <span class="v13-dest-sub">Dining, wineries, brews &amp; evenings</span>
+        <span class="v13-dest-go">View dining →</span>
+      </span>
+    </button>
+    <button type="button" class="v13-dest-card" data-dest="thisweek">
+      <img src="img/presque.jpg" alt="Presque Isle shoreline and Lake Erie day trips">
+      <span class="v13-dest-scrim" aria-hidden="true"></span>
+      <span class="v13-dest-copy">
+        <span class="v13-dest-eyebrow">Plan Your Stay</span>
+        <span class="v13-dest-name">This Week &amp; Day Plans</span>
+        <span class="v13-dest-sub">Live events, loops &amp; itineraries</span>
+        <span class="v13-dest-go">See what’s on →</span>
+      </span>
+    </button>
+  </div>
+</section>
+
+<!-- v15: Instant Search + Single Unified Horizontally Scrollable Category Strip -->
 <div class="calm-filters-wrap" id="calmFiltersWrap">
   <div class="calm-head-inner" id="calmFilters">
-    <div class="calm-search" role="search">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
-      <input id="calmSearch" type="search" inputmode="search" autocomplete="off" enterkeyhint="search" placeholder="Search pizza, coffee, creeks, winery, ice cream…" aria-label="Search places by name, cuisine, or keyword">
+    <div class="calm-search">
+      <svg class="calm-search-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+      <input id="calmSearch" type="search" inputmode="search" autocomplete="off" enterkeyhint="search" placeholder="Search dining, creeks, wineries…" aria-label="Search local places">
       <button type="button" class="calm-search-clear" id="calmSearchClear" aria-label="Clear search" hidden>&times;</button>
     </div>
-    <div class="calm-cats" id="calmCats" role="tablist" aria-label="Categories"></div>
-    <nav class="fc-six-nav" id="fcSixNav" aria-label="Browse by category">
-      <div class="fc-six-tabs" id="fcSixTabs" role="tablist" aria-label="Main guide categories">
-        <button type="button" class="fc-six-tab active" role="tab" aria-selected="true" data-six-group="explore">Explore</button>
-        <button type="button" class="fc-six-tab" role="tab" aria-selected="false" data-six-group="outdoors">Outdoors</button>
-        <button type="button" class="fc-six-tab" role="tab" aria-selected="false" data-six-group="family">Family</button>
-        <button type="button" class="fc-six-tab" role="tab" aria-selected="false" data-six-group="experiences">Experiences</button>
-        <button type="button" class="fc-six-tab" role="tab" aria-selected="false" data-six-group="seasonal">Seasonal</button>
-        <button type="button" class="fc-six-tab" role="tab" aria-selected="false" data-six-group="essentials">Essentials</button>
-      </div>
-      <div class="fc-six-tray" id="fcSixTray" role="tabpanel" aria-label="Category links"></div>
-    </nav>
+    <div class="calm-cats-shell">
+      <div class="calm-cats" id="calmCats" role="tablist" aria-label="Categories"></div>
+    </div>
   </div>
 </div>
+<section class="calm-results" id="calmResults" hidden aria-live="polite"></section>
 
 <!-- Calm preview: overlays moved outside #app so the detail sheet & passport open on the Guide screen too -->
 <div class="calm-overlays">
@@ -305,38 +280,7 @@
   <div id="toast" class="toast" hidden></div>
 </div>
 
-<!-- Clean, Logical Sticky Category Navigation -->
-<nav class="guide-nav" id="guideNav" aria-label="Guide sections">
-  <div class="guide-nav-inner">
-    <a href="#app" data-jump="app">Map</a>
-    <a href="#app" id="navRestaurants">Restaurants</a>
-    
-    <a href="#sec-beach" data-jump="sec-beach">Beaches</a>
-    <a href="#sec-datenight" data-jump="sec-datenight">Date Night</a>
-    <a href="#sec-experiences" data-jump="sec-experiences">Experiences</a>
-    <a href="#sec-trip-planning" data-jump="sec-trip-planning">Trip Planning</a>
-    <a href="#sec-events" data-jump="sec-events">This Week</a>
-    <a href="#plan" data-jump="plan">Plan My Day</a>
-    <a href="#sec-emergency" data-jump="sec-emergency">Emergency</a>
-  </div>
-</nav>
-
 <main class="guide" id="guide">
-  <!-- Calm v2: boutique resort Home Base welcome card -->
-  <section class="calm-home" id="calmHome" aria-label="Your home base at Four Creeks Retreat">
-    <div class="calm-home-card" data-calm-home role="button" tabindex="0" aria-label="Four Creeks Retreat home base details and directions">
-      <div class="calm-home-img"><img src="images/four-creeks-home.jpg" alt="Four Creeks Retreat in Girard, PA"><span class="calm-home-badge">Your Home Base</span></div>
-      <div class="calm-home-body">
-        <div class="calm-home-kicker">Welcome to</div>
-        <div class="calm-home-name">Four Creeks Retreat</div>
-        <p class="calm-home-desc">Your historic retreat on Main Street in Girard, PA — walking distance to Elk Creek in Steelhead Alley, 7 minutes to Lake Erie bluffs, and 25 minutes to Presque Isle State Park.</p>
-        <div class="calm-home-meta"><span>159 Main St E, Girard, PA 16417</span></div>
-        <div class="calm-home-note">Check-in 4:00 PM · Check-out 10:00 AM · Hosted by Michael &amp; Vittoria Bean</div>
-        <span class="calm-home-cta">Home base details &amp; directions <i aria-hidden="true">→</i></span>
-      </div>
-    </div>
-    <div class="calm-home-actions"><a class="calm-home-manual" href="https://sandandstay.github.io/Guides/four-creeks/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16"/><path d="M8 7.5h8M8 11h6"/></svg>House Manual</a><button type="button" class="calm-home-details" data-calm-home>Home base details <i aria-hidden="true">→</i></button></div>
-  </section>
   <!-- Compact Ice Cream Crawl Strip (refined, non-dominant) -->
   <section class="passport-strip" id="sec-passport-strip" aria-label="Ice Cream Crawl Passport quick tracker">
     <div class="ps-left">
@@ -357,9 +301,6 @@
   <!-- Curated Sections (Local's Picks, Rainy Day, Hidden Gems, Family, Sunsets) -->
   <div id="guideSections"></div>
 
-
-  <!-- Through the Seasons: Winter Closures, Steelhead & Seasonal Windows -->
-  <section class="gsec" id="sec-happenings" aria-labelledby="hapTitle"></section>
 
   <!-- 5. Beach Day Planner -->
   <section class="gsec" id="sec-beach" aria-labelledby="beachTitle">
@@ -421,6 +362,7 @@
       <button type="button" class="v13-trip-tab active" role="tab" aria-selected="true" data-trip-tab="custom">Custom Day Builder</button>
       <button type="button" class="v13-trip-tab" role="tab" aria-selected="false" data-trip-tab="halfday">Half-Day Adventures</button>
       <button type="button" class="v13-trip-tab" role="tab" aria-selected="false" data-trip-tab="fullday">Full-Day Itineraries</button>
+      <button type="button" class="v13-trip-tab v15-surprise-tab" id="v15SurpriseBtn" data-open-surprise>✦ Surprise Me</button>
     </div>
     <div class="v13-trip-pane" data-trip-pane="custom">
       <div id="v13CustomBuilderSlot"></div>
@@ -488,6 +430,7 @@
       <h2 id="emgTitle">Emergency &amp; Essentials</h2>
       <p>Nearest groceries, pharmacy, walk-in urgent care, and 24-hour hospital ER — with drive times and one-tap directions from Four Creeks Retreat. In a life-threatening emergency, call <b>911</b>.</p>
     </div>
+    <div class="emg-quick-bar"><button type="button" class="v15-emg-drawer-btn" data-open-emg-modal><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 3.5h5v6h6v5h-6v6h-5v-6h-6v-5h6z"/></svg>Open Quick-Reference Emergency Drawer</button></div>
     <div id="emgGroups" class="emg-groups"></div>
 
     <!-- 9. Elevated Returning Guest Benefit -->
@@ -512,12 +455,6 @@
   <div class="foot-brand">Sand and Stay · <a href="https://sandandstay.com" target="_blank" rel="noopener">sandandstay.com</a></div>
   <p class="foot-note">Drive times, seasonal schedules, and winter hours are approximate and subject to weather — please confirm directly before heading out.</p>
 </footer>
-
-<!-- 3. Persistent Emergency & Essentials Shortcut (Accessible from Anywhere) -->
-<button type="button" class="emg-float-btn" id="emgFloatBtn" aria-label="Open Emergency and Essentials">
-  <span class="ef-cross" aria-hidden="true">✚</span>
-  <span class="ef-label">Medical</span>
-</button>
 
 <div id="emgModal" class="emg-modal" role="dialog" aria-modal="true" aria-labelledby="emgModalTitle" hidden>
   <div class="emg-modal-backdrop" id="emgModalBackdrop"></div>
@@ -581,22 +518,22 @@
 <!-- Calm preview: subtle app-style bottom bar -->
 <nav class="calm-bottom" id="calmBottom" aria-label="Concierge shortcuts">
   <button type="button" class="cb-item active" data-cb="guide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16"/><path d="M8 7.5h8M8 11h6"/></svg><span>Guide</span></button>
+  <button type="button" class="cb-item" data-cb="map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z"/><path d="M9 4v13.5M15 6.5V20"/></svg><span>Map</span></button>
   <button type="button" class="cb-item" data-cb="plans"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/><path d="m8.5 15 2.2 2.2 4.3-4.4"/></svg><span>Day Plans</span></button>
-  <button type="button" class="cb-item" data-cb="surprise"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="2.6"/></svg><span>Surprise Me</span></button>
   <button type="button" class="cb-item" data-cb="saved"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 7.8 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.3 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg><span>Saved</span><b class="cb-badge" id="calmSavedBadge" hidden>0</b></button>
   <a class="cb-item" data-cb="book" href="https://sandandstay.com/properties/four-creeks-retreat-girard-pa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Book Direct</span></a>
 </nav>
 
 <script src="vendor/leaflet.js"></script>
-<script src="data.js?v=14"></script>
-<script src="extras.js?v=14"></script>
-<script src="winter-essentials.js?v=14"></script>
-<script src="season.js?v=14"></script>
-<script src="app.js?v=14"></script>
-<script src="v2.js?v=14"></script>
-<script src="v3.js?v=14"></script>
-<script src="concierge.js?v=14"></script>
-<script src="concierge-v2.js?v=14"></script>
+<script src="data.js?v=15"></script>
+<script src="extras.js?v=15"></script>
+<script src="winter-essentials.js?v=15"></script>
+<script src="season.js?v=15"></script>
+<script src="app.js?v=15"></script>
+<script src="v2.js?v=15"></script>
+<script src="v3.js?v=15"></script>
+<script src="concierge.js?v=15"></script>
+<script src="concierge-v2.js?v=15"></script>
 <!-- Calm v3: Surprise Me vibe picker (bottom sheet) -->
 <div class="csp" id="calmSurprisePicker" hidden>
   <div class="csp-backdrop" data-csp-close></div>
@@ -615,11 +552,11 @@
   </div>
 </div>
 <!-- My Lake Erie Experience: personal vacation journal (Sand and Stay) -->
-<script src="journal.js?v=14"></script>
-<script src="calm.js?v=14"></script>
+<script src="journal.js?v=15"></script>
+<script src="calm.js?v=15"></script>
 <!-- Create Your Own Day Plan builder (Sand and Stay) -->
-<script src="day-plan-builder.js?v=14"></script>
+<script src="day-plan-builder.js?v=15"></script>
 <!-- v13 Boutique Concierge Layer -->
-<script src="concierge-v13.js?v=14"></script>
+<script src="concierge-v13.js?v=15"></script>
 </body>
 </html>

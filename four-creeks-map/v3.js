@@ -63,6 +63,7 @@
         (s.hours ? '<div class="emg-note emg-hrs">' + esc(s.hours) + '</div>' : '') +
         (s.note ? '<div class="emg-note">' + esc(s.note) + '</div>' : '') +
         '<div class="emg-links">' +
+          '<button type="button" class="v15-map-btn" data-show-on-map="' + s.id + '">Show on Map</button>' +
           '<a href="' + d.google + '" target="_blank" rel="noopener">Google Maps</a>' +
           '<a href="' + d.apple + '" target="_blank" rel="noopener">Apple Maps</a>' +
           (s.website ? '<a href="' + esc(s.website) + '" target="_blank" rel="noopener">Website</a>' : '') +
@@ -79,12 +80,12 @@
     mount.innerHTML = groups.map(g => {
       const items = emgSpots.filter(s => s.egroup === g.id || (s.egroups || []).includes(g.id));
       if (!items.length) return "";
-      return '<div class="emg-group"><h3>' + esc(g.label) + '</h3>' + items.map(emgRow).join("") + '</div>';
+      return '<details class="emg-acc"><summary class="emg-acc-sum"><span class="emg-acc-title">' + esc(g.label) + '</span><span class="emg-acc-meta">' + items.length + (items.length === 1 ? ' location' : ' locations') + '</span></summary><div class="emg-acc-body">' + items.map(emgRow).join("") + '</div></details>';
     }).join("") + (
       (window.FC_NONEMERG && window.FC_NONEMERG.length)
-        ? '<div class="emg-group"><h3>Non-Emergency Local Services</h3>' + window.FC_NONEMERG.map(n =>
+        ? '<details class="emg-acc"><summary class="emg-acc-sum"><span class="emg-acc-title">Non-Emergency Local Services</span><span class="emg-acc-meta">' + window.FC_NONEMERG.length + ' contacts</span></summary><div class="emg-acc-body">' + window.FC_NONEMERG.map(n =>
             '<a class="nonemerg-row" href="tel:+1' + n.phone.replace(/\D/g, "") + '"><span><b>' + esc(n.label) + '</b><small>' + esc(n.src) + '</small></span><strong>' + esc(n.phone) + '</strong></a>'
-          ).join("") + '</div>'
+          ).join("") + '</div></details>'
         : ""
     );
   }

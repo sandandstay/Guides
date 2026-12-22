@@ -491,6 +491,7 @@
     setTimeout(() => { emgModal.hidden = true; }, 220);
   }
   if (emgFloatBtn) emgFloatBtn.addEventListener("click", openEmgModal);
+  document.addEventListener("click", e => { if (e.target.closest("[data-open-emg-modal]")) { e.preventDefault(); openEmgModal(); } });
   if (emgModalClose) emgModalClose.addEventListener("click", closeEmgModal);
   if (emgModalBackdrop) emgModalBackdrop.addEventListener("click", closeEmgModal);
   document.addEventListener("keydown", e => { if (e.key === "Escape" && emgModal && !emgModal.hidden) closeEmgModal(); });

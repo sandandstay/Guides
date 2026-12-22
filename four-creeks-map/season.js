@@ -227,7 +227,7 @@
   var root = null;
 
   function buildUI() {
-    var anchor = document.getElementById("calmFiltersWrap");
+    var anchor = document.getElementById("app") || document.getElementById("calmFiltersWrap");
     if (!anchor || document.getElementById("fcVisit")) return;
     root = document.createElement("section");
     root.id = "fcVisit";
@@ -254,15 +254,18 @@
             '</select></label>' +
         '</div>' +
         '<div class="fc-visit-status" id="fcVisitStatus" aria-live="polite"></div>' +
+        '<details class="fc-seasonal-drawer" id="fcSeasonalDrawer"><summary class="fc-seasonal-sum"><span>Seasonal Guide &amp; Winter Closures</span><small>What’s open &amp; seasonal windows</small></summary><div id="fcSeasonalDrawerBody" class="fc-seasonal-body"></div></details>' +
       '</div>' +
       '<div class="fc-visit-picks" id="fcVisitPicks"></div>';
     anchor.parentNode.insertBefore(root, anchor);
+    if (window.FC2 && window.FC2.renderHaps) window.FC2.renderHaps();
 
     root.addEventListener("click", function (e) {
       var p = e.target.closest("button[data-visit-season]");
       if (p) { setSeason(p.dataset.visitSeason); return; }
       var t = e.target.closest("[data-visit-toggle]");
       if (t) { state.showClosed = !state.showClosed; save(); apply(true); return; }
+      if (e.target.closest("[data-show-on-map]")) return;
       var c = e.target.closest("[data-visit-pick]");
       if (c) { openPick(c.dataset.visitPick); }
     });
@@ -331,10 +334,11 @@
     host.innerHTML = '<div class="fc-picks-head"><h3>' + esc(title) + '</h3><span>' + esc(note) + '</span></div>' +
       '<div class="fc-picks-row">' + ids.map(function (id) {
         var s = id === "passport" ? { name: "Ice Cream Crawl Passport", short: "Ice Cream Crawl Passport", photo: "images/castle-zims.jpg", time: "5 stops" } : byId[id];
-        return '<button type="button" class="fc-pick" data-visit-pick="' + id + '">' +
+        return '<article class="fc-pick" role="button" tabindex="0" data-visit-pick="' + id + '">' +
           '<span class="fc-pick-img"><img loading="lazy" src="' + esc(s.photo) + '" alt="' + esc(s.name) + '"></span>' +
-          '<span class="fc-pick-body"><span class="fc-pick-name">' + esc(s.short || s.name) + '</span><span class="fc-pick-why">' + esc(pickWhy(id, key)) + '</span></span>' +
-          '</button>';
+          '<span class="fc-pick-body"><span class="fc-pick-name">' + esc(s.short || s.name) + '</span><span class="fc-pick-why">' + esc(pickWhy(id, key)) + '</span>' +
+          (id !== "passport" ? '<button type="button" class="v15-map-btn fc-pick-map" data-show-on-map="' + id + '">Show on Map</button>' : '') +
+          '</span></article>';
       }).join("") + '</div>';
   }
 
@@ -433,7 +437,7 @@
       if (sub) sub.textContent = crawlOff ? "The Ice Cream Crawl runs May through late September. For ice cream now, try our winter-friendly picks: Mama Bears Coffee & Gelato and Niagara Creamery." : strip.dataset.origSub;
       if (btn) btn.textContent = crawlOff ? "See Winter Ice Cream Picks" : strip.dataset.origBtn;
     }
-    document.querySelectorAll("#sec-happenings article.hap").forEach(function (a) {
+    document.querySelectorAll("#fcSeasonalDrawerBody article.hap, #sec-happenings article.hap").forEach(function (a) {
       var h = a.querySelector("h3"); var title = h ? h.textContent : "";
       var closed = false;
       HAP_CLOSED.forEach(function (pair) {
