@@ -1,0 +1,103 @@
+
+/* ==========================================================================
+   Four Creeks Retreat · v16 · Sand and Stay
+   1) iOS Safari scroll-lock hardening (Guide mode = one native document scroll)
+   2) Bigger Sand and Stay logo in the header
+   ========================================================================== */
+
+/* ---------- 1a. Guide mode: plain native document/window scrolling ---------- */
+html {
+  height: auto !important;
+  min-height: 0 !important;
+  overflow-x: clip !important;
+  overflow-y: visible !important;
+  overscroll-behavior-y: auto;
+}
+body.calm-guide {
+  height: auto !important;
+  min-height: 0 !important;
+  overflow-x: clip !important;
+  overflow-y: visible !important;
+  position: static !important;
+  overscroll-behavior-y: auto;
+
+}
+/* keep the inner wrappers from ever becoming scroll containers in Guide mode */
+body.calm-guide #guide,
+body.calm-guide main.guide,
+body.calm-guide #guideSections,
+body.calm-guide .calm-results {
+  overflow: visible;
+  height: auto;
+}
+/* full-screen map keeps its own lock (unchanged behaviour) */
+body.calm-map { overflow: hidden !important; }
+
+/* ---------- 1b. Locked map preview must never swallow vertical swipes ---------- */
+body.calm-guide #app,
+body.calm-guide #app #map,
+body.calm-guide #app .leaflet-container,
+body.calm-guide #app .leaflet-container *,
+body.calm-guide #calmLock {
+  touch-action: pan-y !important;
+}
+body.calm-guide #app #map,
+body.calm-guide #app #map *,
+body.calm-guide #app .leaflet-container,
+body.calm-guide #app .leaflet-container * {
+  pointer-events: none !important;
+}
+body.calm-guide #calmLock { pointer-events: auto !important; }
+body.calm-guide #calmLock .calm-openfull { pointer-events: auto !important; }
+/* full-screen interactive map: fully touchable again */
+body.calm-map #app #map,
+body.calm-map #app #map *,
+body.calm-map #app .leaflet-container {
+  pointer-events: auto !important;
+}
+
+/* ---------- 1c. Horizontal rails: never vertical scroll containers ---------- */
+body.calm-guide .fc-picks-row,
+body.calm-guide .calm-cats,
+body.calm-guide .dn-tabs,
+body.calm-guide .dn-mode-bar,
+body.calm-guide .bp-tabs,
+body.calm-guide .vibes,
+body.calm-guide .gsub,
+body.calm-guide .v13-exp-tabs,
+body.calm-guide .v13-trip-tabs,
+body.calm-guide .fc-visit-pills,
+body.calm-guide .jr-posts {
+  overflow-y: clip !important;
+  touch-action: pan-x pan-y !important;
+  overscroll-behavior-x: contain;
+}
+
+/* ---------- 2. Bigger Sand and Stay logo ---------- */
+body.calm-guide #calmHead .calm-top-brand img {
+  height: 60px !important;
+  max-height: none !important;
+  width: auto !important;
+}
+@media (max-width: 759px) {
+  /* reclaim the doubled side padding (header 16px + .calm-top 20px) */
+  body.calm-guide #calmHead .calm-top {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+  body.calm-guide #calmHead { padding-left: 16px !important; padding-right: 16px !important; }
+}
+@media (min-width: 760px) {
+  body.calm-guide #calmHead .calm-top-brand img {
+    height: 72px !important;
+  }
+}
+/* very narrow phones: stack the two header buttons so the logo stays big without crowding */
+@media (max-width: 359px) {
+  body.calm-guide #calmHead .calm-top-right {
+    flex-direction: column !important;
+    align-items: flex-end !important;
+    gap: 6px !important;
+  }
+  body.calm-guide #calmHead .calm-top-brand img { height: 56px !important; }
+}
