@@ -17,12 +17,12 @@
 <link rel="stylesheet" href="vendor/leaflet.css">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="v2.css">
-<link rel="stylesheet" href="v3.css?v=13">
-<link rel="stylesheet" href="calm.css?v=13">
-<link rel="stylesheet" href="journal.css?v=13">
-<link rel="stylesheet" href="day-plan-builder.css?v=13">
-<link rel="stylesheet" href="season.css?v=13">
-<link rel="stylesheet" href="concierge-v13.css?v=13">
+<link rel="stylesheet" href="v3.css?v=14">
+<link rel="stylesheet" href="calm.css?v=14">
+<link rel="stylesheet" href="journal.css?v=14">
+<link rel="stylesheet" href="day-plan-builder.css?v=14">
+<link rel="stylesheet" href="season.css?v=14">
+<link rel="stylesheet" href="concierge-v13.css?v=14">
 </head>
 <body class="calm-guide">
 <!-- Calm Guide-first header · Four Creeks Retreat (Girard, PA · Lake Erie) -->
@@ -84,14 +84,14 @@
           <span class="v13-dest-go">Plan date night →</span>
         </span>
       </button>
-      <button type="button" class="v13-dest-card" data-dest="upgrades">
-        <img src="images/four-creeks-home.jpg" alt="Four Creeks Retreat concierge upgrades">
+      <button type="button" class="v13-dest-card" data-dest="events">
+        <img src="img/otters.jpg" alt="Erie Otters hockey and local events near Four Creeks Retreat">
         <span class="v13-dest-scrim" aria-hidden="true"></span>
         <span class="v13-dest-copy">
-          <span class="v13-dest-eyebrow">Concierge</span>
-          <span class="v13-dest-name">Make Your Stay Special</span>
-          <span class="v13-dest-sub">Private chef, grocery stocking, massage, celebrations &amp; late checkout</span>
-          <span class="v13-dest-go">View upgrades →</span>
+          <span class="v13-dest-eyebrow">Local Calendar</span>
+          <span class="v13-dest-name">What’s Happening This Week</span>
+          <span class="v13-dest-sub">Live Erie hockey, theater, markets &amp; seasonal events</span>
+          <span class="v13-dest-go">See this week →</span>
         </span>
       </button>
     </div>
@@ -118,7 +118,6 @@
     <div class="hero-sub-links" role="navigation" aria-label="Quick concierge links">
       <button class="hero-sub-link" id="qaHalfDay" type="button">Half-Day Adventures</button>
       <button class="hero-sub-link" id="qaHappening" type="button">What’s Happening</button>
-      <button class="hero-sub-link" id="qaUpgrades" type="button">Vacation Upgrades</button>
       <button class="hero-sub-link" id="qaSaved" type="button">Saved <span id="qaFavCount" hidden>0</span></button>
       <a class="hero-sub-link" href="https://sandandstay.github.io/Guides/four-creeks/" target="_blank" rel="noopener">House Guidebook ↗</a>
       <a class="hero-sub-link" href="https://sandandstay.com/properties/four-creeks-retreat-girard-pa" target="_blank" rel="noopener">Book Direct ↗</a>
@@ -316,8 +315,7 @@
     <a href="#sec-datenight" data-jump="sec-datenight">Date Night</a>
     <a href="#sec-experiences" data-jump="sec-experiences">Experiences</a>
     <a href="#sec-trip-planning" data-jump="sec-trip-planning">Trip Planning</a>
-    <a href="#sec-happening" data-jump="sec-happening">This Week</a>
-    <a href="#sec-upgrades" data-jump="sec-upgrades">Upgrades</a>
+    <a href="#sec-events" data-jump="sec-events">This Week</a>
     <a href="#plan" data-jump="plan">Plan My Day</a>
     <a href="#sec-emergency" data-jump="sec-emergency">Emergency</a>
   </div>
@@ -458,7 +456,7 @@
   </section>
 
   <!-- 8. What's Happening This Week (Auto-expiring verified local events) -->
-  <section class="gsec" id="sec-happening" aria-labelledby="happeningTitle">
+  <section class="gsec" id="sec-events" aria-labelledby="happeningTitle">
     <div class="gsec-head">
       <div class="gsec-kicker"><span class="k-ico">✦</span>Live Local Calendar</div>
       <h2 id="happeningTitle">What’s Happening This Week</h2>
@@ -468,81 +466,6 @@
     <div class="ev-cals">
       <span class="ev-cals-lbl">Official Calendars:</span>
       <div id="happeningCals" style="display:contents"></div>
-    </div>
-  </section>
-
-  <!-- 6. Premium Vacation Upgrades Concierge ("Make Your Stay Special") -->
-  <section class="gsec" id="sec-upgrades" aria-labelledby="upgradesTitle">
-    <div class="gsec-head">
-      <div class="gsec-kicker"><span class="k-ico">✦</span>Bespoke Stay Enhancements</div>
-      <h2 id="upgradesTitle">Make Your Stay Special</h2>
-      <p>Elevate your getaway at Four Creeks Retreat with curated local concierge services. All requests are coordinated directly with Michael &amp; Vittoria Bean upon availability.</p>
-    </div>
-    <div class="v13-upg-grid">
-      <article class="v13-upg-card">
-        <div class="v13-upg-photo">
-          <img loading="lazy" src="images/westside-market.jpg" alt="Pre-Arrival Grocery Stocking">
-          <span class="v13-upg-tag">Arrive Unpacked</span>
-        </div>
-        <div class="v13-upg-body">
-          <h3>Pre-Arrival Grocery Stocking</h3>
-          <p>Walk into a stocked kitchen with your favorite breakfast staples, coffee, snacks, and chilled beverages already put away before you arrive.</p>
-          <div class="v13-upg-how"><b>How it works:</b> Submit your request at least 72 hours ahead; we’ll confirm availability, collect your shopping list, and share pricing before confirming.</div>
-          <button type="button" class="v13-upg-btn" data-request-upgrade="Pre-Arrival Grocery Stocking">Request This Upgrade</button>
-        </div>
-      </article>
-      <article class="v13-upg-card">
-        <div class="v13-upg-photo">
-          <img loading="lazy" src="images/cork-1794.jpg" alt="Private Chef Dinner at Four Creeks Retreat">
-          <span class="v13-upg-tag">In-Home Dining</span>
-        </div>
-        <div class="v13-upg-body">
-          <h3>Private Chef</h3>
-          <p>Enjoy a custom multi-course dinner prepared right in Four Creeks Retreat’s kitchen — effortless for milestone birthdays, anniversaries, or cozy family nights in.</p>
-          <div class="v13-upg-how"><b>How it works:</b> Tell us your preferred evening, group size, and dietary notes; we’ll connect you with vetted local chef availability and menu pricing.</div>
-          <button type="button" class="v13-upg-btn" data-request-upgrade="Private Chef">Request This Upgrade</button>
-        </div>
-      </article>
-      <article class="v13-upg-card">
-        <div class="v13-upg-photo">
-          <img loading="lazy" src="images/cover-creek.jpg" alt="In-Home Massage and Wellness">
-          <span class="v13-upg-tag">Relaxation</span>
-        </div>
-        <div class="v13-upg-body">
-          <h3>In-Home Massage</h3>
-          <p>Skip the drive and unwind right at Four Creeks Retreat after a day on Elk Creek or Presque Isle with a licensed local massage therapist.</p>
-          <div class="v13-upg-how"><b>How it works:</b> Share your preferred day and number of guests; we’ll check licensed therapist availability and confirm rates with you first.</div>
-          <button type="button" class="v13-upg-btn" data-request-upgrade="In-Home Massage">Request This Upgrade</button>
-        </div>
-      </article>
-      <article class="v13-upg-card">
-        <div class="v13-upg-photo">
-          <img loading="lazy" src="images/main-street-cakery.jpg" alt="Celebration Packages at Four Creeks Retreat">
-          <span class="v13-upg-tag">Occasions</span>
-        </div>
-        <div class="v13-upg-body">
-          <h3>Celebration Packages</h3>
-          <p>Celebrating an anniversary, birthday, or romantic Lake Erie weekend? Request fresh florals, local bakery desserts, or tasteful welcome touches waiting at check-in.</p>
-          <div class="v13-upg-how"><b>How it works:</b> Let us know what you’re celebrating and your budget; we’ll propose custom local options for your approval.</div>
-          <button type="button" class="v13-upg-btn" data-request-upgrade="Celebration Packages">Request This Upgrade</button>
-        </div>
-      </article>
-      <article class="v13-upg-card">
-        <div class="v13-upg-photo">
-          <img loading="lazy" src="images/four-creeks-home.jpg" alt="Early Check-In and Late Checkout at Four Creeks Retreat">
-          <span class="v13-upg-tag">Flexible Timing</span>
-        </div>
-        <div class="v13-upg-body">
-          <h3>Early Check-In &amp; Late Checkout</h3>
-          <p>Ease into your getaway sooner or linger over one last cup of coffee on Main Street before heading home, subject to our housekeeping turnover schedule.</p>
-          <div class="v13-upg-how"><b>How it works:</b> Request your preferred arrival or departure window here (or via the Guesty guest app); we’ll confirm once turnover timing is set.</div>
-          <button type="button" class="v13-upg-btn" data-request-upgrade="Early Check-In & Late Checkout">Request This Upgrade</button>
-        </div>
-      </article>
-    </div>
-    <div class="upg-cta">
-      <p><b>Note:</b> All upgrades are <b>requests only</b> and are not confirmed until <b>Michael &amp; Vittoria Bean</b> confirm availability and pricing. For the fastest coordination, you can also message us directly on Airbnb, Vrbo, or Sand and Stay direct.</p>
-      <button type="button" class="v13-btn primary" data-request-upgrade="Pre-Arrival Grocery Stocking">Open Concierge Request Form</button>
     </div>
   </section>
 
@@ -665,73 +588,15 @@
 </nav>
 
 <script src="vendor/leaflet.js"></script>
-<!-- v13: Vacation Upgrades Concierge Inquiry Modal -->
-<div class="v13-modal" id="v13UpgModal" role="dialog" aria-modal="true" aria-labelledby="v13UpgModalTitle" hidden>
-  <div class="v13-modal-backdrop" data-v13-modal-close></div>
-  <div class="v13-modal-card">
-    <button type="button" class="v13-modal-close" data-v13-modal-close aria-label="Close upgrade request">&times;</button>
-    <div class="v13-modal-kicker">Sand and Stay · Private Concierge</div>
-    <h3 class="v13-modal-title" id="v13UpgModalTitle">Request a Vacation Upgrade</h3>
-    <p class="v13-modal-disclaimer"><b>Please note:</b> This is a request only — services are not confirmed until Michael &amp; Vittoria confirm availability and pricing.</p>
-    <form id="v13UpgForm">
-      <div class="v13-field">
-        <label for="v13UpgName">Your Name</label>
-        <input id="v13UpgName" type="text" required placeholder="e.g. Jordan Taylor" autocomplete="name">
-      </div>
-      <div class="v13-field">
-        <label for="v13UpgProp">Property</label>
-        <input id="v13UpgProp" type="text" value="Four Creeks Retreat" readonly>
-      </div>
-      <div class="v13-field-row">
-        <div class="v13-field">
-          <label for="v13UpgCheckin">Check-In Date</label>
-          <input id="v13UpgCheckin" type="date" required>
-        </div>
-        <div class="v13-field">
-          <label for="v13UpgCheckout">Check-Out Date</label>
-          <input id="v13UpgCheckout" type="date" required>
-        </div>
-      </div>
-      <div class="v13-field">
-        <label for="v13UpgService">Requested Service</label>
-        <select id="v13UpgService">
-          <option value="Pre-Arrival Grocery Stocking">Pre-Arrival Grocery Stocking</option>
-          <option value="Private Chef">Private Chef</option>
-          <option value="In-Home Massage">In-Home Massage</option>
-          <option value="Celebration Packages">Celebration Packages</option>
-          <option value="Early Check-In & Late Checkout">Early Check-In &amp; Late Checkout</option>
-        </select>
-      </div>
-      <div class="v13-field">
-        <label for="v13UpgNotes">Additional Details &amp; Preferences</label>
-        <textarea id="v13UpgNotes" rows="3" placeholder="Group size, occasion, dietary preferences, preferred timing..."></textarea>
-      </div>
-      <div class="v13-modal-actions">
-        <button type="submit" class="v13-submit-btn">Prepare Request &amp; Open Email</button>
-      </div>
-    </form>
-    <div id="v13UpgConfirm" class="v13-confirm-box" hidden aria-live="polite">
-      <h4>Your Concierge Request Is Ready</h4>
-      <p style="margin:0;font-size:13px;color:#2f474a">Send the pre-filled email below, or copy your request to paste straight into your Airbnb, Vrbo, or direct booking chat with Michael &amp; Vittoria.</p>
-      <pre class="v13-confirm-pre" id="v13UpgConfirmText"></pre>
-      <div class="v13-modal-actions">
-        <a id="v13UpgMailto" class="v13-btn primary" href="mailto:hello@sandandstay.com">Open Email Draft ↗</a>
-        <button type="button" id="v13UpgCopy" class="v13-btn">Copy Request Details</button>
-        <button type="button" id="v13UpgReset" class="v13-btn">Edit Request</button>
-      </div>
-    </div>
-  </div>
-</div>
-
-<script src="data.js?v=13"></script>
-<script src="extras.js?v=13"></script>
-<script src="winter-essentials.js?v=13"></script>
-<script src="season.js?v=13"></script>
-<script src="app.js?v=13"></script>
-<script src="v2.js?v=13"></script>
-<script src="v3.js?v=13"></script>
-<script src="concierge.js?v=13"></script>
-<script src="concierge-v2.js?v=13"></script>
+<script src="data.js?v=14"></script>
+<script src="extras.js?v=14"></script>
+<script src="winter-essentials.js?v=14"></script>
+<script src="season.js?v=14"></script>
+<script src="app.js?v=14"></script>
+<script src="v2.js?v=14"></script>
+<script src="v3.js?v=14"></script>
+<script src="concierge.js?v=14"></script>
+<script src="concierge-v2.js?v=14"></script>
 <!-- Calm v3: Surprise Me vibe picker (bottom sheet) -->
 <div class="csp" id="calmSurprisePicker" hidden>
   <div class="csp-backdrop" data-csp-close></div>
@@ -750,11 +615,11 @@
   </div>
 </div>
 <!-- My Lake Erie Experience: personal vacation journal (Sand and Stay) -->
-<script src="journal.js?v=13"></script>
-<script src="calm.js?v=13"></script>
+<script src="journal.js?v=14"></script>
+<script src="calm.js?v=14"></script>
 <!-- Create Your Own Day Plan builder (Sand and Stay) -->
-<script src="day-plan-builder.js?v=13"></script>
+<script src="day-plan-builder.js?v=14"></script>
 <!-- v13 Boutique Concierge Layer -->
-<script src="concierge-v13.js?v=13"></script>
+<script src="concierge-v13.js?v=14"></script>
 </body>
 </html>
