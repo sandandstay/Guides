@@ -134,10 +134,6 @@
     const el = $("sec-dateplans");
     if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
   });
-  if ($("qaEquestrian")) $("qaEquestrian").addEventListener("click", () => {
-    const el = $("sec-equestrian");
-    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-  });
   if ($("qaGolf")) $("qaGolf").addEventListener("click", () => {
     const el = $("sec-golf");
     if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });

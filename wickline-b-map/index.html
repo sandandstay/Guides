@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=5">
+<meta name="theme-color" content="#0D5C63">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="Private Digital Concierge & Guest Map for Lantana Coastal Home (323 Wickline Blvd, Unit B, Lantana, FL 33462) — public golf courses, beach day planner, date night itineraries, half-day adventures, local events, and essentials.">
+<title>Lantana Coastal Home · Lantana Digital Concierge · Sand and Stay</title>
+<link rel="icon" href="images/emblem.png">
+<link rel="apple-touch-icon" href="images/emblem.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://a.basemaps.cartocdn.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="v2.css">
+<link rel="stylesheet" href="v3.css">
+<link rel="stylesheet" href="calm.css?v=1">
+<link rel="stylesheet" href="journal.css?v=1">
+<link rel="stylesheet" href="day-plan-builder.css?v=1">
+</head>
+<body class="calm-guide">
+<!-- Lantana Coastal Home · Calm Guide-first interactive guest concierge (Sand and Stay) -->
+<header class="calm-head" id="calmHead">
+  <div class="calm-top">
+    <div class="calm-top-row">
+      <span class="calm-top-brand"><img src="images/emblem.png" alt="Sand and Stay logo" width="480" height="248"></span>
+      <span class="calm-top-right"><a class="calm-top-manual" href="https://sandandstay.github.io/Guides/wickline-b/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16"/><path d="M8 7.5h8M8 11h6"/></svg>House Manual</a></span>
+    </div>
+    <div class="calm-eyebrow">Lantana · Sand and Stay Concierge</div>
+    <h1 class="calm-title">Lantana Coastal Home <span>· Lantana</span></h1>
+    <p class="calm-sub">Thoughtfully curated by <b>Sand and Stay</b></p>
+    <div class="calm-toggle" role="tablist" aria-label="Guide or Map" hidden>
+      <button type="button" class="calm-tog active" id="calmTogGuide" role="tab" aria-selected="true" data-calm-view="guide">Guide</button>
+      <button type="button" class="calm-tog" id="calmTogMap" role="tab" aria-selected="false" data-calm-view="map">Map</button>
+    </div>
+  </div>
+</header>
+<section class="calm-results" id="calmResults" hidden aria-live="polite"></section>
+<!-- 1. Simplified, Boutique Coastal Luxury Hero -->
+<header class="welcome concierge-hero" id="welcome">
+  <div class="welcome-inner">
+    <div class="welcome-copy">
+      <div class="concierge-pill"><span class="cp-dot"></span>Sand and Stay · Private Digital Concierge</div>
+      <div class="welcome-eyebrow"><span class="eyebrow-rule"></span>Lantana Coastal Home · Boynton Beach, Florida<span class="eyebrow-rule"></span></div>
+      <h1 class="welcome-title">Welcome to Boynton Beach.<br><em>Your local concierge awaits.</em></h1>
+      <p class="welcome-sub">Curated personally by <b>Michael &amp; Vittoria Bean</b> for your stay at Lantana Coastal Home — verified public golf courses, beach day planning, Atlantic Avenue favorites, half-day adventures, and local secrets.</p>
+    </div>
+
+    <div class="hero-actions-col"><div class="quick-actions concierge-qa hero-primary-qa" role="group" aria-label="Primary concierge actions">
+      <button class="qa qa-primary" id="qaExploreMap" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z"/><path d="M9 4v13.5M15 6.5V20"/></svg><span>Explore the Map</span></button>
+      <button class="qa qa-rest" id="qaRestaurants" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v7a2 2 0 0 0 4 0V3M9 10v11M16 3c-1.5 1.5-2 3.5-2 6 0 1.5.8 2.5 2 2.5V21M16 3v8.5"/></svg><span>Restaurants</span></button>
+      <button class="qa qa-golf" id="qaGolf" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v18M5 4h11l-2.5 4L16 12H5"/></svg><span>Public Golf</span></button>
+      <button class="qa" id="qaBeachPlanner" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17c2.5-2 5-2 7.5 0s5 2 7.5 0 3.5-1.5 5-1"/><circle cx="12" cy="9" r="3.5"/></svg><span>Beach Day Planner</span></button>
+      <button class="qa qa-coral" id="qaDateNight" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 7.8 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.3 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg><span>Date Night</span></button>
+    </div>
+
+    <div class="hero-sub-links" role="navigation" aria-label="Quick concierge links">
+      <button class="hero-sub-link" id="qaHalfDay" type="button">Half-Day Adventures</button>
+      <button class="hero-sub-link" id="qaHappening" type="button">What’s Happening</button>
+      <button class="hero-sub-link" id="qaUpgrades" type="button">Vacation Upgrades</button>
+      <button class="hero-sub-link" id="qaSaved" type="button">Saved <span id="qaFavCount" hidden>0</span></button>
+      <a class="hero-sub-link" href="https://sandandstay.github.io/Guides/wickline-b/" target="_blank" rel="noopener">House Guidebook ↗</a>
+      <a class="hero-sub-link" href="https://sandandstay.com/properties/lantana-coastal-home" target="_blank" rel="noopener">Book Direct ↗</a>
+    </div></div>
+  </div>
+  <svg class="welcome-wave" viewBox="0 0 400 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 7c25-6 50-6 75 0s50 6 75 0 50-6 75 0 50 6 75 0 50-6 75 0 25 3 25 3"/></svg>
+</header>
+
+<div id="app" class="explore">
+  <div id="map" aria-label="Interactive map of Delray Beach and coastal Palm Beach near Lantana Coastal Home"></div>
+
+  <!-- Floating top bar -->
+  <header id="topbar">
+    <div class="top-row">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-kicker">Sand and Stay<span class="kicker-ext"> · Digital Concierge</span></div>
+          <h1>Lantana Coastal Home</h1>
+          <div class="brand-sub">Delray Beach · Coastal Palm Beach</div>
+        </div>
+      </div>
+      <div class="seg" role="tablist" aria-label="View">
+        <button class="seg-btn active" id="viewMap" role="tab" aria-selected="true">Map</button>
+        <button class="seg-btn" id="viewList" role="tab" aria-selected="false">List</button>
+      </div>
+    </div>
+    <div class="map-search" role="search">
+      <svg class="ms-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <input id="mapSearch" type="search" inputmode="search" autocomplete="off" enterkeyhint="search" placeholder="Search pizza, coffee, golf, beach, Publix…" aria-label="Search places by name, cuisine, or keyword">
+      <button type="button" class="ms-clear" id="mapSearchClear" aria-label="Clear search" hidden>×</button>
+    </div>
+    <div class="map-search-status" id="mapSearchStatus" aria-live="polite" hidden></div>
+    <div class="chips" id="chips" role="tablist" aria-label="Categories"></div>
+  </header>
+
+  <div id="subBar" class="subbar" hidden></div>
+
+  <!-- Compact Nature Passport floating pill on map -->
+  <button id="crawlBtn" class="crawl-pill" aria-label="Open Nature Passport">
+    <span class="crawl-ico"><svg viewBox="0 0 24 24"><path d="M12 3 6.5 11h3L5 17h14l-4.5-6h3z"/><path d="M12 17v4"/></svg></span>
+    <span class="crawl-txt"><b>Nature Passport</b><small id="crawlMini">Passport · 0 of 5</small></span>
+  </button>
+
+  <!-- Map controls -->
+  <div id="controls" class="controls">
+    <button class="ctl" id="ctlHome" aria-label="Re-center on Lantana Coastal Home" title="Lantana Coastal Home">
+      <svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+    </button>
+    <button class="ctl" id="ctlLoc" aria-label="Show my location" title="My location">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="7.5"/><path d="M12 1.8v3M12 19.2v3M1.8 12h3M19.2 12h3"/></svg>
+    </button>
+    <button class="ctl" id="ctlFit" aria-label="Fit all filtered spots" title="Fit all spots">
+      <svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+    </button>
+  </div>
+
+  <!-- Calm v3: transparent lock layer over the focal-point map preview (vertical page scroll passes through) -->
+  <div class="calm-lock" id="calmLock" role="button" tabindex="0" aria-label="Map preview of Delray Beach. Tap to open the full interactive map.">
+    <span class="calm-lock-hint"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Preview · stays still while you scroll</span>
+    <span class="calm-openfull" id="calmOpenFull"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg>Open Full Map</span>
+  </div>
+
+  <!-- List view -->
+  <section id="listView" class="list-view" hidden aria-label="List of places">
+    <div class="list-inner" id="listInner"></div>
+  </section>
+
+</div>
+
+<div class="calm-filters-wrap" id="calmFiltersWrap">
+  <div class="calm-head-inner" id="calmFilters">
+    <div class="calm-search" role="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <input id="calmSearch" type="search" inputmode="search" autocomplete="off" enterkeyhint="search" placeholder="Search pizza, coffee, golf, beach, Publix…" aria-label="Search places by name, cuisine, or keyword">
+      <button type="button" class="calm-search-clear" id="calmSearchClear" aria-label="Clear search" hidden>&times;</button>
+    </div>
+    <div class="calm-cats" id="calmCats" role="tablist" aria-label="Categories"></div>
+  </div>
+</div>
+
+<!-- Calm preview: overlays moved outside #app so the detail sheet & passport open on the Guide screen too -->
+<div class="calm-overlays">
+  <!-- Bottom sheet -->
+  <div id="scrim" class="scrim" hidden></div>
+  <aside id="sheet" class="sheet" role="dialog" aria-modal="false" aria-labelledby="sheetTitle" hidden>
+    <div class="sheet-handle" id="sheetHandle"><span></span></div>
+    <button class="sheet-close" id="sheetClose" aria-label="Close">
+      <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <div class="sheet-scroll" id="sheetScroll"></div>
+  </aside>
+
+  <!-- 2. Refined 5-Stop Nature Passport modal (Celebration strictly at 5/5 only) -->
+  <div id="passport" class="passport" role="dialog" aria-modal="true" aria-labelledby="passportTitle" hidden>
+    <div class="passport-card booklet">
+      <div class="passport-head">
+        <div>
+          <div class="brand-kicker gold">Lantana Coastal Home · Boynton &amp; Delray Beach</div>
+          <h2 id="passportTitle">Nature Passport</h2>
+        </div>
+        <button class="sheet-close static" id="passportClose" aria-label="Close passport">
+          <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="passport-id">
+        <svg class="pp-compass" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="26"/><circle cx="30" cy="30" r="20"/><path d="m30 12 5 18-5 18-5-18z"/><path d="m12 30 18-5 18 5-18 5z" class="lt"/></svg>
+        <div>
+          <div class="pp-holder">Passport holder: <b>Guest of Lantana Coastal Home</b></div>
+          <p class="passport-intro">Five coastal nature destinations near Lantana Coastal Home: Oceanfront Park Beach, Wakodahatchee Wetlands, Morikami Museum &amp; Japanese Gardens, Gumbo Limbo Nature Center, and Green Cay Nature Center &amp; Wetlands.</p>
+        </div>
+      </div>
+      <div class="progress">
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="progress-label" id="progressLabel">0 of 5</div>
+      </div>
+      <div class="progress-sub"><span>nature stops stamped</span></div>
+      <div class="pp-dots" id="ppDots" aria-label="Five Nature Passport progress indicators"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="celebrate" id="celebrate" hidden>
+        <div class="cel-badge">
+          <svg class="cel-seal" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27"/><circle cx="30" cy="30" r="22"/><path d="M30 16l3.4 7 7.7 1.1-5.6 5.4 1.3 7.7L30 33.6l-6.8 3.6 1.3-7.7-5.6-5.4 7.7-1.1z"/></svg>
+          <span class="cel-kicker">Nature Explorer Unlocked!</span>
+        </div>
+        <div class="cel-body">
+          <b>Nature Passport Complete!</b>
+          <p>You collected all five Nature Passport stamps — thank you for exploring Delray &amp; Palm Beach like a local during your stay at Lantana Coastal Home.</p>
+          <div class="cel-sign">— Michael &amp; Vittoria Bean · Sand and Stay</div>
+          <button type="button" class="cel-replay" id="celReplay">Celebrate again ✨</button>
+        </div>
+      </div>
+      <ol class="stops" id="stops"></ol>
+      <div class="season-callout">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M4 6l16 12M20 6 4 18"/></svg>
+        <span><b>Good to know:</b> Hours vary by day and season, so please check before you go. Drive times are approximate.</span>
+      </div>
+      <div class="passport-foot">
+        <span>Stamps are just for fun — no purchase required.</span>
+        <button class="linkbtn" id="crawlReset">Reset passport</button>
+      </div>
+      <div class="reset-confirm" id="resetConfirm" hidden role="alertdialog" aria-label="Reset passport?">
+        <span>Clear all your stamps and start the Nature Passport over?</span>
+        <div><button class="rc-no" data-reset-no>Keep stamps</button><button class="rc-yes" data-reset-yes>Reset</button></div>
+      </div>
+    </div>
+    <div class="confetti" id="confetti" aria-hidden="true"></div>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+</div>
+
+<!-- Clean, Logical Sticky Category Navigation -->
+<nav class="guide-nav" id="guideNav" aria-label="Guide sections">
+  <div class="guide-nav-inner">
+    <a href="#app" data-jump="app">Map</a>
+    <a href="#app" id="navRestaurants">Restaurants</a>
+    
+    <a href="#sec-beach" data-jump="sec-beach">Beaches</a>
+    <a href="#sec-datenight" data-jump="sec-datenight">Date Night</a>
+    <a href="#sec-adventures" data-jump="sec-adventures">Half-Day</a>
+    <a href="#sec-happening" data-jump="sec-happening">This Week</a>
+    <a href="#sec-upgrades" data-jump="sec-upgrades">Upgrades</a>
+    <a href="#plan" data-jump="plan">Plan My Day</a>
+    <a href="#sec-emergency" data-jump="sec-emergency">Emergency</a>
+  </div>
+<a href="#sec-golf" data-jump="sec-golf">⛳ Golf</a></nav>
+
+<main class="guide" id="guide">
+  <!-- Calm v2: boutique resort Home Base welcome card -->
+  <section class="calm-home" id="calmHome" aria-label="Your home base at Lantana Coastal Home">
+    <div class="calm-home-card" data-calm-home role="button" tabindex="0" aria-label="Lantana Coastal Home home base details and directions">
+      <div class="calm-home-img"><img src="images/wickline-b-home.jpg" alt="Lantana Coastal Home home and screened heated pool"><span class="calm-home-badge">Your Home Base</span></div>
+      <div class="calm-home-body">
+        <div class="calm-home-kicker">Welcome to</div>
+        <div class="calm-home-name">Lantana Coastal Home</div>
+        <p class="calm-home-desc">Your coastal home base in East Delray Beach — minutes from Atlantic Avenue, Delray Municipal Beach, Gulfstream Park, and Palm Beach County’s best public golf courses.</p>
+        <div class="calm-home-meta"><span>323 Wickline Blvd, Unit B, Lantana, FL 33462</span></div>
+        <div class="calm-home-note">Check-in 4:00 PM · Check-out 10:00 AM · Hosted by Michael &amp; Vittoria Bean</div>
+        <span class="calm-home-cta">Home base details &amp; directions <i aria-hidden="true">→</i></span>
+      </div>
+    </div>
+    <div class="calm-home-actions"><a class="calm-home-manual" href="https://sandandstay.github.io/Guides/wickline-b/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16"/><path d="M8 7.5h8M8 11h6"/></svg>House Manual</a><button type="button" class="calm-home-details" data-calm-home>Home base details <i aria-hidden="true">→</i></button></div>
+  </section>
+  <!-- Compact Nature Passport Strip (refined, non-dominant) -->
+  <section class="passport-strip" id="sec-passport-strip" aria-label="Nature Passport quick tracker">
+    <div class="ps-left">
+      <div class="ps-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 6.5 11h3L5 17h14l-4.5-6h3z"/><path d="M12 17v4"/></svg></div>
+      <div>
+        <div class="ps-kicker">Coastal Keepsake Challenge</div>
+        <div class="ps-title">Delray &amp; Palm Beach Nature Passport</div>
+        <div class="ps-sub">Collect 5 stamps across Oceanfront Park, Wakodahatchee, Morikami, Gumbo Limbo &amp; Green Cay.</div>
+      </div>
+    </div>
+    <div class="ps-right">
+      <div class="ps-dots" id="compactPassportDots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <span class="ps-count" id="compactPassportCount">0 of 5 stamped</span>
+      <button type="button" class="ps-btn" id="openPassportInline">Open Passport</button>
+    </div>
+  </section>
+
+  <!-- Curated Sections (Public Golf, Local's Picks, Local Secrets, Kid Fun, Beaches & Sunsets) -->
+  <div id="guideSections"></div>
+
+  <!-- 5. Beach Day Planner -->
+  <section class="gsec" id="sec-beach" aria-labelledby="beachTitle">
+    <div class="gsec-head">
+      <div class="gsec-kicker"><span class="k-ico">☀</span>Tailored to Lantana Coastal Home</div>
+      <h2 id="beachTitle">Beach Day Planner</h2>
+      <p>Choose your vibe for the sand — verified beach access, parking details, restrooms &amp; showers, chair rentals, nearby coffee or lunch, and sunset picks.</p>
+    </div>
+    <div class="bp-tabs" id="beachTabs" role="tablist" aria-label="Select a beach"></div>
+    <div id="beachPanel" aria-live="polite"></div>
+  </section>
+
+  <!-- 4. Unified Date Night Experience (Browse Romantic Spots | Build Your Evening | Roll a Surprise) -->
+  <section class="gsec dateplans-sec" id="sec-datenight" aria-labelledby="dateNightTitle">
+    <div class="gsec-head">
+      <div class="gsec-kicker"><span class="k-ico">♥</span>Romantic Delray &amp; Coast</div>
+      <h2 id="dateNightTitle">Date Night Concierge</h2>
+      <p>Browse our favorite romantic dining and cocktail spots, follow a ready-made evening itinerary, or spin for a spontaneous date-night pick.</p>
+      <div class="dn-mode-bar" id="dnModeTabs" role="tablist" aria-label="Date night options">
+        <button type="button" class="dn-mode-btn active" role="tab" aria-selected="true" data-dn-mode="browse">Browse Romantic Spots</button>
+        <button type="button" class="dn-mode-btn" role="tab" aria-selected="false" data-dn-mode="plans">Build Your Evening (3 Itineraries)</button>
+        <button type="button" class="dn-mode-btn surprise-mode" data-dn-mode="surprise">✨ Surprise Date Night</button>
+      </div>
+    </div>
+
+    <div id="dnPaneBrowse">
+      <div class="ggrid" id="dnBrowseGrid"></div>
+    </div>
+
+    <div id="dnPanePlans" hidden>
+      <div class="dn-tabs" id="dnTabs" role="tablist" aria-label="Date night itineraries"></div>
+      <div class="dn-steps" id="dnSteps"></div>
+    </div>
+
+    <div style="text-align:center;margin-top:18px">
+      <button type="button" class="dn-spin-btn kid" id="btnSpinKidSec">🎈 Planning with kids? Spin Surprise Kid Fun</button>
+    </div>
+  </section>
+
+  <!-- 7. Half-Day Adventures -->
+  <section class="gsec" id="sec-adventures" aria-labelledby="advTitle">
+    <div class="gsec-head">
+      <div class="gsec-kicker"><span class="k-ico">✦</span>3–4 Hour Curated Routes</div>
+      <h2 id="advTitle">Half-Day Adventures</h2>
+      <p>Four effortless half-day loops from Lantana Coastal Home — destinations in exact visit order, realistic road drive times between stops, and suggested durations.</p>
+    </div>
+    <div class="bp-tabs" id="advTabs" role="tablist" aria-label="Half-day adventure routes"></div>
+    <div id="advPanel" aria-live="polite"></div>
+  </section>
+
+  <!-- 8. What's Happening This Week (Auto-expiring verified local events) -->
+  <section class="gsec" id="sec-happening" aria-labelledby="happeningTitle">
+    <div class="gsec-head">
+      <div class="gsec-kicker"><span class="k-ico">✦</span>Live Local Calendar</div>
+      <h2 id="happeningTitle">What’s Happening This Week</h2>
+      <p>Verified Delray Beach events and weekly staples near Lantana Coastal Home — dated events automatically expire once they pass, with direct links to official local calendars.</p>
+    </div>
+    <div class="ev-grid" id="happeningGrid"></div>
+    <div class="ev-cals">
+      <span class="ev-cals-lbl">Official Calendars:</span>
+      <div id="happeningCals" style="display:contents"></div>
+    </div>
+  </section>
+
+  <!-- 6. Vacation Upgrades Concierge -->
+  <section class="gsec" id="sec-upgrades" aria-labelledby="upgradesTitle">
+    <div class="gsec-head">
+      <div class="gsec-kicker"><span class="k-ico">✦</span>Bespoke Stay Enhancements</div>
+      <h2 id="upgradesTitle">Vacation Upgrades</h2>
+      <p>Make your week at Lantana Coastal Home feel effortless. Services below are arranged upon inquiry with trusted local partners — reach out early so we can coordinate availability for your dates.</p>
+    </div>
+    <div class="upg-grid">
+      <article class="upg-card">
+        <div>
+          <span class="upg-tag">Available Upon Inquiry</span>
+          <h3>Private Chef Dinner</h3>
+          <p>Enjoy a custom multi-course coastal dinner prepared right in Lantana Coastal Home’s kitchen or poolside — ideal for milestone birthdays, family nights, or a relaxed evening in.</p>
+        </div>
+      </article>
+      <article class="upg-card">
+        <div>
+          <span class="upg-tag">Available Upon Inquiry</span>
+          <h3>Pre-Arrival Grocery Stocking</h3>
+          <p>Send us your list ahead of arrival and we’ll coordinate local stocking so your favorite breakfast staples, snacks, and cold drinks are waiting when you unlock the door.</p>
+        </div>
+      </article>
+      <article class="upg-card">
+        <div>
+          <span class="upg-tag">Available Upon Inquiry</span>
+          <h3>In-Home Massage &amp; Wellness</h3>
+          <p>Unwind with a licensed mobile massage therapist right at the villa — solo sessions, couples massages, or afternoon recovery after golf and beach days.</p>
+        </div>
+      </article>
+      <article class="upg-card">
+        <div>
+          <span class="upg-tag">Available Upon Inquiry</span>
+          <h3>Celebration Packages</h3>
+          <p>Celebrating an anniversary, birthday, or girls’ getaway? Inquire about fresh coastal florals, custom desserts, or tasteful welcome setups arranged before check-in.</p>
+        </div>
+      </article>
+      <article class="upg-card">
+        <div>
+          <span class="upg-tag">Guesty App · Subject to Turnover</span>
+          <h3>Early Check-In &amp; Late Check-Out</h3>
+          <p>Want a few extra hours by the heated pool? Request optional stay upgrades like late check-out directly through the Guesty guest app, or message us to check turnover availability.</p>
+        </div>
+      </article>
+    </div>
+    <div class="upg-cta">
+      <p><b>How to inquire:</b> Message <b>Michael &amp; Vittoria Bean</b> directly through the platform you booked on (Airbnb, Vrbo, or direct) for the fastest coordination, or email us with your stay dates and request.</p>
+      <a href="mailto:hello@sandandstay.com?subject=Golden%20Mango%20Oasis%20Concierge%20Upgrade%20Inquiry">Inquire via Email ↗</a>
+    </div>
+  </section>
+
+  <!-- Full-Day Plan My Day (Preserved) -->
+  <section class="gsec plan-sec" id="plan" aria-labelledby="planTitle">
+    <div class="gsec-head">
+      <div class="gsec-kicker"><span class="k-ico" data-ico="compass"></span>Full-day itineraries</div>
+      <h2 id="planTitle">Plan My Day</h2>
+      <p>Pick a full-day mood — from a morning public golf round to an Atlantic Avenue stroll or Nature Passport adventure.</p>
+    </div>
+    <div class="vibes" id="vibes" role="tablist" aria-label="Choose a vibe"></div>
+    <div class="plan-out" id="planOut" aria-live="polite"></div>
+  </section>
+
+  <section class="gsec" id="sec-drives" aria-labelledby="drivesTitle"></section>
+
+  <section class="gsec" id="sec-happenings" aria-labelledby="hapTitle"></section>
+
+  <!-- Saved Favorites & Visited (Preserved) -->
+  <section class="gsec saved-sec" id="saved" aria-labelledby="savedTitle">
+    <div class="gsec-head">
+      <div class="gsec-kicker"><span class="k-ico">♥</span>Your trip shortlist</div>
+      <h2 id="savedTitle">Saved Favorites &amp; Visited</h2>
+      <p><b id="savedFavN">0</b> saved · <b id="savedVisN">0</b> visited — tap the heart or checkmark on any spot to keep track on this device.</p>
+    </div>
+    <div class="ggrid" id="savedGrid"></div>
+  </section>
+
+  <!-- Emergency & Essentials + 9. Exclusive Sand and Stay Returning Guest Benefit -->
+  <section class="gsec emg-sec" id="sec-emergency" aria-labelledby="emgTitle">
+    <div class="gsec-head">
+      <div class="gsec-kicker"><span class="k-ico">✚</span>Practical &amp; peace of mind</div>
+      <h2 id="emgTitle">Emergency &amp; Essentials</h2>
+      <p>Nearest groceries, pharmacy, walk-in urgent care, and 24-hour hospital ER — with drive times and one-tap directions from Lantana Coastal Home. In a life-threatening emergency, call <b>911</b>.</p>
+    </div>
+    <div id="emgGroups" class="emg-groups"></div>
+
+    <!-- 9. Elevated Returning Guest Benefit -->
+    <div class="book-direct-card">
+      <div class="bd-kicker">✦ Exclusive Sand and Stay Returning Guest Benefit ✦</div>
+      <h3>Come Back to Lantana Coastal Home — Direct</h3>
+      <p>As a past guest of Lantana Coastal Home, enjoy our exclusive returning-guest savings whenever you book your next Boynton Beach escape back at this villa directly with us.</p>
+      <div class="bd-perks">
+        <span>✦ Returning-Guest Discount</span>
+        <span>✦ Zero Third-Party Platform Fees</span>
+        <span>✦ Direct Host Concierge with Michael &amp; Vittoria</span>
+      </div>
+      <a class="bd-btn" href="https://sandandstay.com/properties/lantana-coastal-home" target="_blank" rel="noopener">Book Your Return Stay at sandandstay.com ↗</a>
+    </div>
+  </section>
+</main>
+
+<footer class="guide-foot">
+  <svg class="foot-orn" viewBox="0 0 120 16" aria-hidden="true"><path d="M0 8h44M76 8h44"/><path d="M60 2c3 3 3 9 0 12-3-3-3-9 0-12z"/><path d="M52 8c2-3 5-3 6 0-1 3-4 3-6 0zM68 8c-2-3-5-3-6 0 1 3 4 3 6 0z"/></svg>
+  <div>323 Wickline Blvd, Unit B, Lantana, FL 33462 · <a class="foot-manual" href="https://sandandstay.github.io/Guides/wickline-b/" target="_blank" rel="noopener noreferrer">House Manual ↗</a> · <a href="https://sandandstay.com/properties/lantana-coastal-home" target="_blank" rel="noopener">Book Direct ↗</a></div>
+  <div>Hosted by <b>Michael &amp; Vittoria Bean</b></div>
+  <div class="foot-brand">Sand and Stay · <a href="https://sandandstay.com/properties/lantana-coastal-home" target="_blank" rel="noopener">sandandstay.com</a></div>
+  <p class="foot-note">Drive times, hours, and seasonal golf greens fees are approximate and subject to change — please confirm tee times and hours directly before heading out.</p>
+</footer>
+
+<!-- 3. Persistent Emergency & Essentials Shortcut (Accessible from Anywhere) -->
+<button type="button" class="emg-float-btn" id="emgFloatBtn" aria-label="Open Emergency and Essentials">
+  <span class="ef-cross" aria-hidden="true">✚</span>
+  <span class="ef-label">Medical</span>
+</button>
+
+<div id="emgModal" class="emg-modal" role="dialog" aria-modal="true" aria-labelledby="emgModalTitle" hidden>
+  <div class="emg-modal-backdrop" id="emgModalBackdrop"></div>
+  <div class="emg-drawer">
+    <div class="emd-head">
+      <div>
+        <div class="emd-kicker">Lantana Coastal Home · Boynton Beach</div>
+        <h3 id="emgModalTitle">Emergency &amp; Essentials</h3>
+      </div>
+      <button type="button" class="emd-close" id="emgModalClose" aria-label="Close Emergency & Essentials">
+        <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+
+    <div class="emd-911">
+      <b>Life-threatening emergency? Call 911.</b>
+      <div class="emd-911-acts">
+        <a href="tel:911">Call 911</a>
+        <a href="tel:18002221222">Poison Control</a>
+        <a href="tel:5612437800">Delray Police (Non-Emg)</a>
+      </div>
+    </div>
+
+    <div class="emd-hosts">
+      <div class="emd-hosts-title">Reach Your Hosts · Michael &amp; Vittoria Bean</div>
+      <p class="emd-platform-note">For questions, house issues, or the fastest response, please message us directly through the booking platform you booked on (Airbnb, Vrbo, or direct).</p>
+      <div class="emd-host-btns">
+        <a class="emd-host-btn" href="tel:5612518164"><small>Michael (Primary)</small><b>561-251-8164</b></a>
+        <a class="emd-host-btn" href="tel:7024662544"><small>Vittoria</small><b>702-466-2544</b></a>
+        <a class="emd-host-btn wide" href="mailto:hello@sandandstay.com"><small>Email</small><b>hello@sandandstay.com</b></a>
+      </div>
+    </div>
+
+    <div class="emd-sec-lbl">Nearest Hospital, Urgent Care, Pharmacy &amp; Groceries</div>
+    <div id="emgDrawerSpots"></div>
+  </div>
+</div>
+
+<div class="surprise" id="surprise" hidden aria-live="polite">
+  <div class="surprise-card">
+    <div class="surprise-kicker">✦ Surprise pick ✦</div>
+    <div class="surprise-name" id="surpriseName"></div>
+  </div>
+</div>
+
+<div id="surpriseModal" class="sp-modal" role="dialog" aria-modal="true" aria-labelledby="spTitle" hidden>
+  <div class="sp-backdrop" id="spBackdrop"></div>
+  <div class="sp-card">
+    <button type="button" class="sp-close" id="spClose" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="sp-kicker" id="spKicker">Sand and Stay Concierge</div>
+    <h3 class="sp-title" id="spTitle">Surprise Pick</h3>
+    <div class="sp-stage" id="spStage"></div>
+    <div class="sp-actions">
+      <button type="button" class="sp-btn spin" id="spSpinAgain">Spin Again ✨</button>
+      <button type="button" class="sp-btn open" id="spOpenSpot">View Spot &amp; Directions</button>
+    </div>
+  </div>
+</div>
+
+<!-- Calm v3: Back to Top (appears after scrolling) -->
+<button type="button" class="calm-top-btn" id="calmBackTop" aria-label="Back to top" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg><span>Top</span></button>
+
+<!-- Calm preview: subtle app-style bottom bar -->
+<nav class="calm-bottom" id="calmBottom" aria-label="Concierge shortcuts">
+  <button type="button" class="cb-item active" data-cb="guide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16"/><path d="M8 7.5h8M8 11h6"/></svg><span>Guide</span></button>
+  <button type="button" class="cb-item" data-cb="plans"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/><path d="m8.5 15 2.2 2.2 4.3-4.4"/></svg><span>Day Plans</span></button>
+  <button type="button" class="cb-item" data-cb="surprise"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="2.6"/></svg><span>Surprise Me</span></button>
+  <button type="button" class="cb-item" data-cb="saved"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 7.8 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.3 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg><span>Saved</span><b class="cb-badge" id="calmSavedBadge" hidden>0</b></button>
+  <a class="cb-item" data-cb="book" href="https://sandandstay.com/properties/lantana-coastal-home" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Book Direct</span></a>
+</nav>
+
+<script src="vendor/leaflet.js"></script>
+<script src="data.js"></script>
+<script src="extras.js"></script>
+<script src="winter-essentials.js"></script>
+<script src="app.js"></script>
+<script src="v2.js"></script>
+<script src="v3.js"></script>
+<script src="concierge.js"></script>
+<script src="concierge-v2.js"></script>
+<!-- Calm v3: Surprise Me vibe picker (bottom sheet) -->
+<div class="csp" id="calmSurprisePicker" hidden>
+  <div class="csp-backdrop" data-csp-close></div>
+  <div class="csp-sheet" role="dialog" aria-modal="true" aria-labelledby="cspTitle">
+    <div class="csp-handle" aria-hidden="true"></div>
+    <button type="button" class="csp-close" data-csp-close aria-label="Close surprise picker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="csp-head">
+      <div class="csp-kicker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="2.6"/></svg>Sand and Stay Concierge</div>
+      <h2 class="csp-title" id="cspTitle">What kind of surprise?</h2>
+      <p class="csp-lead">Pick a vibe and we’ll reveal a local favorite near Lantana Coastal Home.</p>
+    </div>
+    <div class="csp-grid" id="cspGrid"></div>
+    <div class="csp-foot">Every pick comes with directions, Yelp, and a one-tap <b>Show on Map</b>.</div>
+
+  </div>
+</div>
+<!-- My Lantana Experience: personal vacation journal (Sand and Stay) -->
+<script src="journal.js?v=1"></script>
+<script src="calm.js?v=1"></script>
+<!-- Create Your Own Day Plan builder (Sand and Stay) -->
+<script src="day-plan-builder.js?v=1"></script>
+</body>
+</html>

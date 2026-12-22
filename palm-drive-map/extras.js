@@ -2,46 +2,7 @@
 (function () {
   "use strict";
   window.FC_SECTIONS = [
-  {
-    "id": "golf",
-    "kicker": "Tee Times Open to Everyone",
-    "title": "Public Golf Courses",
-    "icon": "flag",
-    "intro": "Six verified public golf courses within easy reach of Palm Drive — from historic Donald Ross championship fairways to an ocean-to-Intracoastal 9-hole executive loop. No private club membership required.",
-    "items": [
-      {
-        "id": "delraygolf",
-        "badge": "18-Hole · Donald Ross",
-        "why": "Historic 1923 municipal championship course in Delray Beach. Typical non-resident seasonal baseline $120–$175 / 18 holes."
-      },
-      {
-        "id": "lakeviewgolf",
-        "badge": "18-Hole Executive",
-        "why": "Walkable 365 days a year, par-60 executive public course in Delray. Typical greens fees ~$38–$60."
-      },
-      {
-        "id": "linksboynton",
-        "badge": "18-Hole + 9-Hole",
-        "why": "Championship 18-hole layout plus a relaxed 9-hole family course and driving range. Typical $39–$69 (18) / ~$20–$39 (9)."
-      },
-      {
-        "id": "redreefgolf",
-        "badge": "Oceanfront 9-Hole",
-        "why": "Tucked between the Atlantic Ocean and the Intracoastal in Boca Raton. Typical 9-hole greens fees ~$14–$26."
-      },
-      {
-        "id": "bocagolf",
-        "badge": "18-Hole Public",
-        "why": "City of Boca Raton’s premier 18-hole public course. Summer non-resident rates around $75; winter & twilight seasonal."
-      },
-      {
-        "id": "ospreypoint",
-        "badge": "27-Hole County",
-        "why": "Audubon-certified 27-hole Palm Beach County public course. Published standard rates $107 (18 holes) / $54 (9 holes) + tax."
-      }
-    ]
-  },
-  {
+    {
     "id": "picks",
     "kicker": "Curated by your hosts",
     "title": "Local’s Picks",
@@ -74,7 +35,7 @@
       }
     ]
   },
-  {
+    {
     "id": "datenight",
     "kicker": "Romantic Delray & Coast",
     "title": "Date Night",
@@ -113,7 +74,7 @@
       }
     ]
   },
-  {
+    {
     "id": "secrets",
     "kicker": "Beyond the Tourist Strip",
     "title": "Local Secrets",
@@ -152,7 +113,7 @@
       }
     ]
   },
-  {
+    {
     "id": "family",
     "kicker": "Easy Wins for All Ages",
     "title": "Kid Fun & Family",
@@ -191,7 +152,7 @@
       }
     ]
   },
-  {
+    {
     "id": "sunset",
     "kicker": "Golden Hour & Breezes",
     "title": "Beaches & Sunsets",
@@ -219,8 +180,47 @@
         "why": "Watch sportfishing boats pass through the Boynton Inlet at golden hour."
       }
     ]
+  },
+    {
+    "id": "golf",
+    "kicker": "Tee Times Open to Everyone",
+    "title": "Public Golf Courses",
+    "icon": "flag",
+    "intro": "Six verified public golf courses within easy reach of Palm Drive — from historic Donald Ross championship fairways to an ocean-to-Intracoastal 9-hole executive loop. No private club membership required.",
+    "items": [
+      {
+        "id": "delraygolf",
+        "badge": "18-Hole · Donald Ross",
+        "why": "Historic 1923 municipal championship course in Delray Beach. Typical non-resident seasonal baseline $120–$175 / 18 holes."
+      },
+      {
+        "id": "lakeviewgolf",
+        "badge": "18-Hole Executive",
+        "why": "Walkable 365 days a year, par-60 executive public course in Delray. Typical greens fees ~$38–$60."
+      },
+      {
+        "id": "linksboynton",
+        "badge": "18-Hole + 9-Hole",
+        "why": "Championship 18-hole layout plus a relaxed 9-hole family course and driving range. Typical $39–$69 (18) / ~$20–$39 (9)."
+      },
+      {
+        "id": "redreefgolf",
+        "badge": "Oceanfront 9-Hole",
+        "why": "Tucked between the Atlantic Ocean and the Intracoastal in Boca Raton. Typical 9-hole greens fees ~$14–$26."
+      },
+      {
+        "id": "bocagolf",
+        "badge": "18-Hole Public",
+        "why": "City of Boca Raton’s premier 18-hole public course. Summer non-resident rates around $75; winter & twilight seasonal."
+      },
+      {
+        "id": "ospreypoint",
+        "badge": "27-Hole County",
+        "why": "Audubon-certified 27-hole Palm Beach County public course. Published standard rates $107 (18 holes) / $54 (9 holes) + tax."
+      }
+    ]
   }
-];
+  ];
   window.FC_DATE_PLANS = [
   {
     "id": "atlantic-romance",

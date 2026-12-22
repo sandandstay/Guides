@@ -40,10 +40,9 @@
 
   /* ---------- state ---------- */
   let activeCat = "all";
-  let searchQ = "";
   let view = "map";
   let selectedId = null;
-  const CRAWL_KEY = "tamisPassport.v1";
+  const CRAWL_KEY = "sandandstay_tamis_passport_v1";
   let crawl = loadCrawl();
   function loadCrawl() { try { const v = JSON.parse(localStorage.getItem(CRAWL_KEY) || "[]"); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
   const NATURE_IDS = SPOTS.filter(s => s.crawl).map(s => s.id);
@@ -54,7 +53,7 @@
   function saveCrawl() { try { localStorage.setItem(CRAWL_KEY, JSON.stringify(crawl)); } catch (e) {} }
 
   /* v2: favorites + visited (persisted) */
-  const FAV_KEY = "tamisFav.v1", VIS_KEY = "tamisVisited.v1";
+  const FAV_KEY = "sandandstay_tamis_fav_v1", VIS_KEY = "sandandstay_tamis_visited_v1";
   function loadArr(k) { try { const v = JSON.parse(localStorage.getItem(k) || "[]"); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
   let favs = loadArr(FAV_KEY), visited = loadArr(VIS_KEY);
   // Crawl stamps from v1 count as visited.
@@ -81,23 +80,28 @@
   let winterSub = "all";
   const inCat = (s, cat) => {
     const tags = s.tags || [];
-    if (cat === "all") return true; // All counts every spot, including emergency & essentials
+    if (cat === "all") return true; // winter-only / emergency-only spots stay off the default map
     if (cat === "walkable") return !!s.walkable;
+    if (cat === "restaurants") return (s.cats || []).includes("food");
     if (cat === "favorites") return isFav(s.id);
     if (cat === "winter") return tags.includes("winter") && (winterSub === "all" || tags.includes(winterSub));
-    if (cat === "restaurants") return s.primary === "food" || s.cats.includes("food");
     return s.cats.includes(cat) || tags.includes(cat);
   };
-  const norm = x => String(x || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’']/g, "");
-  const searchHay = {};
-  SPOTS.forEach(s => { searchHay[s.id] = norm([s.name, s.short, s.desc, s.cat, (s.cats || []).join(" "), (s.tags || []).join(" "), s.address, s.price, s.keywords].join(" ")); });
-  const matchesSearch = s => {
-    if (!searchQ) return true;
-    const hay = searchHay[s.id] || "";
-    return norm(searchQ).split(/\s+/).filter(Boolean).every(tok => hay.includes(tok));
-  };
-  const visible = s => inCat(s, activeCat) && matchesSearch(s);
-  const filtered = () => SPOTS.filter(visible);
+  let searchQuery = "";
+  const normQ = t => String(t == null ? "" : t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  function searchBlob(s) {
+    if (s._blob) return s._blob;
+    s._blob = normQ([s.name, s.short, s.desc, s.cat, (s.cats || []).join(" "), (s.tags || []).join(" "), s.address, s.price, s.hours, s.keywords, s.rateNote, (META[s.primary] || {}).label].join(" "));
+    return s._blob;
+  }
+  function matchesSearch(s) {
+    const q = normQ(searchQuery).trim();
+    if (!q) return true;
+    const blob = searchBlob(s);
+    return q.split(/\s+/).every(tok => blob.includes(tok));
+  }
+  const inView = s => inCat(s, activeCat) && matchesSearch(s);
+  const filtered = () => SPOTS.filter(inView);
 
   /* ---------- map ---------- */
   const map = L.map("map", { zoomControl: false, attributionControl: true, minZoom: 6, maxZoom: 19, tap: true });
@@ -216,7 +220,7 @@
   function refreshMarkers() {
     SPOTS.forEach(s => {
       const mk = markers[s.id];
-      const show = visible(s);
+      const show = inView(s);
       if (show && !map.hasLayer(mk)) mk.addTo(map);
       if (!show && map.hasLayer(mk)) map.removeLayer(mk);
       mk.setLatLng([s.lat, s.lng]);
@@ -270,7 +274,7 @@
     renderList();
     renderSubBar();
     document.dispatchEvent(new CustomEvent("fc:cat", { detail: cat }));
-    if (selectedId && selectedId !== "home" && !visible(byId[selectedId])) closeSheet();
+    if (selectedId && selectedId !== "home" && !inView(byId[selectedId])) closeSheet();
     if (cat === "all") initialView(true);
     else fitSpots(filtered(), { bottom: view === "list" ? 90 : 100 });
   }
@@ -292,7 +296,6 @@
       subBar.innerHTML = "";
     }
     document.body.classList.toggle("has-subbar", activeCat === "winter" || activeCat === "emergency");
-    renderSearchUi();
   }
   if (subBar) subBar?.addEventListener("click", e => {
     const w = e.target.closest("[data-wsub]");
@@ -346,9 +349,9 @@
   function renderList() {
     const list = filtered();
     const catLabel = CATS.find(c => c.id === activeCat).label;
-    let html = '<div class="list-head"><h2>' + esc(activeCat === "all" ? "All places" : catLabel) + '</h2><span>' + list.length + ' places near The Tamis Hideaway' + (searchQ ? ' matching “' + esc(searchQ) + '”' : '') + '</span></div>';
+    let html = '<div class="list-head"><h2>' + esc(activeCat === "all" ? "All places" : catLabel) + '</h2><span>' + list.length + ' places near The Tamis Hideaway</span></div>';
     // home card
-    html += '<article class="card" data-id="home"><div class="thumb"><img loading="lazy" src="' + HOME.photo + '" alt="The Tamis Hideaway pool at sunset"></div><div class="body"><div class="nm">The Tamis Hideaway · Wellington Equestrian Villa</div><div class="meta"><span class="pill hl">Your home base</span></div><div class="ds">' + esc(HOME.desc) + '</div><div class="ad">' + esc(HOME.address) + '</div></div></article>';
+    html += '<article class="card" data-id="home"><div class="thumb"><img loading="lazy" src="' + HOME.photo + '" alt="The Tamis Hideaway home base in Wellington"></div><div class="body"><div class="nm">The Tamis Hideaway · Beachside Escape &amp; Private Yard Oasis</div><div class="meta"><span class="pill hl">Your home base</span></div><div class="ds">' + esc(HOME.desc) + '</div><div class="ad">' + esc(HOME.address) + '</div></div></article>';
     if (activeCat === "favorites" && !list.length) {
       html += '<div class="empty-fav">' + svg("heart") + '<b>No favorites yet</b><span>Tap the heart on any place card to save it here. Your favorites stay on this device.</span></div>';
     }
@@ -361,7 +364,7 @@
     } else if (activeCat === "icecream") {
       html += list.slice().sort((a, b) => (a.crawl || 99) - (b.crawl || 99)).map(cardHtml).join("");
     } else if (activeCat === "all") {
-      ["equestrian", "golf", "food", "coffee", "waterfront", "parks", "drinks", "explore", "essentials", "emergency"].forEach(c => {
+      ["golf", "food", "coffee", "waterfront", "parks", "drinks", "explore", "essentials", "emergency"].forEach(c => {
         const grp = list.filter(s => s.primary === c);
         if (!grp.length) return;
         html += '<div class="list-group"><h3>' + esc(META[c].label) + '</h3>' + grp.map(cardHtml).join("") + '</div>';
@@ -369,54 +372,15 @@
     } else {
       html += list.map(cardHtml).join("");
     }
-    if (searchQ && !list.length) html += searchEmptyHtml();
-    html += '<div class="sheet-foot">The Tamis Hideaway · 10820 Tamis Trail · Hosted by <b>Michael &amp; Vittoria Bean</b> · Sand and Stay</div>';
+    if (searchQuery.trim() && !list.length) {
+      html += '<div class="empty-fav search-empty"><b>No places match “' + esc(searchQuery.trim()) + '”</b><span>Try another name, cuisine, or keyword — or clear the search.</span><button type="button" class="search-reset" data-search-reset>Clear search</button></div>';
+    }
+    html += '<div class="sheet-foot">The Tamis Hideaway · Hosted by <b>Michael &amp; Vittoria Bean</b> · Sand and Stay</div>';
     listInner.innerHTML = html;
   }
-  function searchEmptyHtml() {
-    return '<div class="empty-fav search-empty"><b>No spots match “' + esc(searchQ) + '”</b><span>Try a different word, like pizza, coffee, polo, golf, or beach.</span><button type="button" class="search-reset" data-search-reset>Clear search &amp; show all</button></div>';
-  }
-  /* ---------- v3 instant search (map pins + list cards) ---------- */
-  const searchInput = document.getElementById("mapSearch");
-  const searchClear = document.getElementById("mapSearchClear");
-  const searchCount = document.getElementById("mapSearchCount");
-  const searchEmptyMap = document.getElementById("mapSearchEmpty");
-  function renderSearchUi() {
-    const n = filtered().length;
-    if (searchClear) searchClear.hidden = !searchQ;
-    if (searchCount) { searchCount.hidden = !searchQ; searchCount.textContent = n + (n === 1 ? " match" : " matches"); }
-    if (searchEmptyMap) { searchEmptyMap.hidden = !(searchQ && n === 0 && view === "map"); if (!searchEmptyMap.hidden) searchEmptyMap.innerHTML = searchEmptyHtml(); }
-    document.body.classList.toggle("is-searching", !!searchQ);
-  }
-  function setSearch(q, opts) {
-    searchQ = (q || "").trim();
-    if (searchInput && searchInput.value !== (q || "")) searchInput.value = q || "";
-    refreshMarkers();
-    renderList();
-    renderSearchUi();
-    if (selectedId && selectedId !== "home" && !visible(byId[selectedId])) closeSheet();
-    if (!(opts && opts.noFit)) {
-      if (!searchQ && activeCat === "all") initialView(true);
-      else if (filtered().length) fitSpots(filtered(), { bottom: view === "list" ? 90 : 100 });
-    }
-  }
-  function resetSearchAll() {
-    searchQ = "";
-    if (searchInput) searchInput.value = "";
-    if (activeCat !== "all") setCat("all");
-    else { refreshMarkers(); renderList(); initialView(true); }
-    renderSearchUi();
-  }
-  if (searchInput) {
-    searchInput.addEventListener("input", () => setSearch(searchInput.value));
-    searchInput.addEventListener("keydown", e => { if (e.key === "Escape") { setSearch(""); searchInput.blur(); } if (e.key === "Enter") { e.preventDefault(); searchInput.blur(); } });
-  }
-  if (searchClear) searchClear.addEventListener("click", () => { setSearch(""); if (searchInput) searchInput.focus(); });
-  document.addEventListener("click", e => { if (e.target.closest("[data-search-reset]")) resetSearchAll(); });
-
   function winterHeadHtml() {
     return '<div class="list-head"><h2>⛳ Public Golf Courses</h2><span>' + filtered().length + ' verified public courses near The Tamis Hideaway</span></div>' +
-      '<p class="sub-note">All five courses are open to the public with no private club membership required. Published greens fees vary by season — tap any course for verified rates, phone, Yelp reviews, and directions.</p>';
+      '<p class="sub-note">All six courses are open to the public with no private club membership required. Published greens fees vary by season — tap any course for verified rates, phone, Yelp reviews, and directions.</p>';
   }
   function emergNoticeHtml() {
     return '<div class="emg-notice" role="note"><div class="emg-911"><a href="tel:911">IN AN EMERGENCY, CALL 911.</a></div>' +
@@ -432,7 +396,7 @@
       if (!grp.length) return;
       html += '<div class="list-group emg-group" id="emg-' + g.id + '"><h3>' + esc(g.label) + '</h3>' + grp.map(cardHtml).join("") + '</div>';
     });
-    html += '<div class="sheet-foot">The Tamis Hideaway · 10820 Tamis Trail · Hosted by <b>Michael &amp; Vittoria Bean</b> · Sand and Stay</div>';
+    html += '<div class="sheet-foot">The Tamis Hideaway · Hosted by <b>Michael &amp; Vittoria Bean</b> · Sand and Stay</div>';
     return html;
   }
   listInner.addEventListener("click", e => {
@@ -463,7 +427,6 @@
     document.body.classList.toggle("is-list", isList);
     if (typeof placeListPad === "function") placeListPad();
     if (!isList) setTimeout(() => map.invalidateSize(), 50);
-    if (typeof renderSearchUi === "function") renderSearchUi();
   }
   viewMapBtn?.addEventListener("click", () => setView("map"));
   viewListBtn?.addEventListener("click", () => { closeSheet(); setView("list"); });
@@ -494,7 +457,7 @@
       h += '<div class="hero banner' + (isHome ? ' homebg' : '') + '" style="--c:' + m.color + '"><div class="big">' + svg(m.icon) + '</div>' + (s.crawl ? '<div class="crawlnum">Nature Passport · Stop ' + s.crawl + ' of 5</div>' : s.bonus ? '<div class="crawlnum">Nature Passport · Bonus Stop</div>' : '') + '</div>';
     }
     h += '<div class="sheet-body">';
-    h += '<div class="badges">' + (isHome ? '<span class="pill hl">Your home base</span><span class="pill">Wellington · Equestrian Villa</span>' : badgesHtml(s)) + '</div>';
+    h += '<div class="badges">' + (isHome ? '<span class="pill hl">Your home base</span><span class="pill">Wellington · The Tamis Hideaway</span>' : badgesHtml(s)) + '</div>';
     h += '<h2 id="sheetTitle">' + esc(s.name) + '</h2>';
     if (!isHome) h += '<div class="why-lbl">' + svg("compass") + 'Why it’s worth visiting</div>';
     h += '<p class="desc">' + esc(s.desc) + '</p>';
@@ -502,6 +465,7 @@
     if (s.note) h += '<div class="note">' + svg("info") + '<span>' + esc(s.note) + '</span></div>';
     const dir = directions(s);
     h += '<div class="addr">' + svg("pin") + '<span>' + esc(s.address) + (s.phone ? '<small>' + esc(s.phone) + '</small>' : '') + '</span></div>';
+    if (s.hours) h += '<div class="addr">' + svg("info") + '<span>' + esc(s.hours) + '</span></div>';
     if (isHome) {
       h += '<div class="hosts">' +
         '<div class="row"><span class="lbl">Michael · Primary</span><a href="tel:+15612518164">561-251-8164</a></div>' +
@@ -532,10 +496,10 @@
       h += '<button class="check-crawl' + (checked ? ' checked' : '') + '" data-crawl="' + s.id + '"><span class="box">' + svg("check") + '</span>' + (checked ? 'Stamped · ' + lbl : 'Stamp my passport · ' + lbl) + '</button>';
     }
     if (isHome) {
-      h += '<div style="margin-top:10px"><a class="act outline full" style="display:flex" href="https://sandandstay.com" target="_blank" rel="noopener">Planning a return trip? Book direct at sandandstay.com</a></div>';
+      h += '<div style="margin-top:10px"><a class="act outline full" style="display:flex" href="https://sandandstay.com/properties/wellington-equestrian-villa" target="_blank" rel="noopener">Planning a return trip? Book direct at sandandstay.com</a></div>';
     }
     if (!isHome) h += '<div class="gr-mount" id="grMount" data-spot="' + s.id + '"></div>';
-    h += '<div class="sheet-foot">The Tamis Hideaway · 10820 Tamis Trail · Hosted by <b>Michael &amp; Vittoria Bean</b> · Sand and Stay</div>';
+    h += '<div class="sheet-foot">The Tamis Hideaway · Hosted by <b>Michael &amp; Vittoria Bean</b> · Sand and Stay</div>';
     h += '</div>';
     return h;
   }
@@ -706,7 +670,6 @@
     document.getElementById("crawlMini").textContent = n === 5 ? "Complete · 5 of 5" : "Passport · " + n + " of 5";
     const mini2 = document.getElementById("qaCrawlCount"); if (mini2) mini2.textContent = n + "/5";
     document.getElementById("celebrate").hidden = n !== 5;
-    passport.classList.toggle("won", n === 5);
     const celBonus = document.getElementById("celBonus"); if (celBonus) celBonus.hidden = !(n === 5 && b);
     return n;
   }
@@ -804,8 +767,52 @@
   if (q.get("spot") && byId[q.get("spot")]) setTimeout(() => openSheet(q.get("spot")), 500);
   if (q.get("crawl") === "1") setTimeout(openPassport, 400);
 
+  /* ---------- v3 instant search ---------- */
+  const searchInput = document.getElementById("mapSearch");
+  const searchClear = document.getElementById("mapSearchClear");
+  const searchStatus = document.getElementById("mapSearchStatus");
+  function applySearch() {
+    searchQuery = searchInput ? searchInput.value : "";
+    const q = searchQuery.trim();
+    if (searchClear) searchClear.hidden = !q;
+    refreshMarkers();
+    renderList();
+    const n = filtered().length;
+    if (searchStatus) {
+      searchStatus.hidden = !q;
+      searchStatus.innerHTML = n
+        ? '<span><b>' + n + '</b> ' + (n === 1 ? "place matches" : "places match") + ' “' + esc(q) + '”</span>'
+        : '<span>No places match “' + esc(q) + '”</span><button type="button" data-search-reset>Reset</button>';
+    }
+    if (selectedId && selectedId !== "home" && byId[selectedId] && !inView(byId[selectedId])) closeSheet();
+    if (view === "map") { if (q) fitSpots(filtered(), { bottom: 100 }); else if (activeCat === "all") initialView(true); else fitSpots(filtered(), { bottom: 100 }); }
+  }
+  function clearSearch() {
+    if (searchInput) searchInput.value = "";
+    applySearch();
+  }
+  if (searchInput) {
+    searchInput.addEventListener("input", applySearch);
+    searchInput.addEventListener("keydown", e => { if (e.key === "Escape") { clearSearch(); searchInput.blur(); } if (e.key === "Enter") searchInput.blur(); });
+  }
+  if (searchClear) searchClear.addEventListener("click", () => { clearSearch(); if (searchInput) searchInput.focus(); });
+  document.addEventListener("click", e => { if (e.target.closest("[data-search-reset]")) clearSearch(); });
+
+  /* ---------- v3 Restaurants shortcuts (hero + sticky nav) ---------- */
+  function openRestaurants() {
+    clearSearch();
+    setCat("restaurants");
+    const appEl = document.getElementById("app");
+    if (appEl) window.scrollTo({ top: Math.max(0, appEl.getBoundingClientRect().top + window.scrollY - 4), behavior: "smooth" });
+    setTimeout(() => map.invalidateSize(), 350);
+  }
+  ["qaRestaurants", "navRestaurants"].forEach(id => {
+    const b = document.getElementById(id);
+    if (b) b.addEventListener("click", e => { e.preventDefault(); openRestaurants(); });
+  });
+
   window.FC_CONFETTI = confetti;
   window.FC = { map, markers, openSheet, closeSheet, setCat, setView, openPassport, closePassport, refreshMarkers, renderList, renderPassport,
     toggleFav, toggleVisited, isFav, isVisited, getFavs: () => favs.slice(), getVisited: () => visited.slice(), getCrawl: () => crawl.slice(),
-    getCat: () => activeCat, setSearch, getSearch: () => searchQ, resetSearchAll, byId, svg, esc, toast, directions, SPOTS, HOME, setWinterSub: (id) => window.FC_setWinterSub(id), getWinterSub: () => winterSub };
+    getCat: () => activeCat, byId, svg, esc, toast, directions, SPOTS, HOME, setWinterSub: (id) => window.FC_setWinterSub(id), getWinterSub: () => winterSub };
 })();

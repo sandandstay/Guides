@@ -2,7 +2,7 @@
 (function () {
   "use strict";
   window.FC_SECTIONS = [
-  {
+    {
     "id": "equestrian",
     "kicker": "Wellington’s Signature",
     "title": "Equestrian & Polo",
@@ -41,41 +41,7 @@
       }
     ]
   },
-  {
-    "id": "golf",
-    "kicker": "Tee Times Open to Everyone",
-    "title": "Public Golf Courses",
-    "icon": "flag",
-    "intro": "Five verified public golf courses within easy reach of Tamis Trail — Palm Beach County courses, a daily-fee club, and public-access courses. No private club membership required. Greens fees below reflect published or online rates checked December 2026 and vary by season and tee time.",
-    "items": [
-      {
-        "id": "parkridge",
-        "badge": "$40–$80 / 18 holes",
-        "why": "Closest public course, about 7–11 minutes away. County standard Dec 1–Apr 30: $80.00 before 2:30 PM, $40.00 after (plus tax)."
-      },
-      {
-        "id": "pbnational",
-        "badge": "~$34–$129 / 18 holes",
-        "why": "Public-access Joe Lee design with an Inrange driving range. Winter online rates with cart roughly $34 twilight to $129 peak morning."
-      },
-      {
-        "id": "winston",
-        "badge": "$45.95–$109.95",
-        "why": "Daily-fee public club with practice facilities. Published December rates $109.95 (7 AM) down to $45.95 (4 PM)."
-      },
-      {
-        "id": "okeegolf",
-        "badge": "$37.56–$78.87 / 18 holes",
-        "why": "Palm Beach County’s 27-hole public facility. County standard Dec 1–Apr 30: $78.87 before 2:30 PM, $37.56 after (plus tax)."
-      },
-      {
-        "id": "madison",
-        "badge": "~$49–$99 / 18 holes",
-        "why": "Open to the public, with a natural setting, wildlife, and the MarBar Grille. Dynamic online pricing, about $49–$99 for 18 holes."
-      }
-    ]
-  },
-  {
+    {
     "id": "picks",
     "kicker": "Curated by your hosts",
     "title": "Local’s Picks",
@@ -108,7 +74,7 @@
       }
     ]
   },
-  {
+    {
     "id": "secrets",
     "kicker": "Beyond the Obvious",
     "title": "Local Secrets",
@@ -147,7 +113,7 @@
       }
     ]
   },
-  {
+    {
     "id": "family",
     "kicker": "Easy Wins for All Ages",
     "title": "Kid Fun & Family",
@@ -185,8 +151,42 @@
         "why": "Fresh donuts and coffee — great for families."
       }
     ]
+  },
+    {
+    "id": "golf",
+    "kicker": "Tee Times Open to Everyone",
+    "title": "Public Golf Courses",
+    "icon": "flag",
+    "intro": "Five verified public golf courses within easy reach of Tamis Trail — Palm Beach County courses, a daily-fee club, and public-access courses. No private club membership required. Greens fees below reflect published or online rates checked December 2026 and vary by season and tee time.",
+    "items": [
+      {
+        "id": "parkridge",
+        "badge": "$40–$80 / 18 holes",
+        "why": "Closest public course, about 7–11 minutes away. County standard Dec 1–Apr 30: $80.00 before 2:30 PM, $40.00 after (plus tax)."
+      },
+      {
+        "id": "pbnational",
+        "badge": "~$34–$129 / 18 holes",
+        "why": "Public-access Joe Lee design with an Inrange driving range. Winter online rates with cart roughly $34 twilight to $129 peak morning."
+      },
+      {
+        "id": "winston",
+        "badge": "$45.95–$109.95",
+        "why": "Daily-fee public club with practice facilities. Published December rates $109.95 (7 AM) down to $45.95 (4 PM)."
+      },
+      {
+        "id": "okeegolf",
+        "badge": "$37.56–$78.87 / 18 holes",
+        "why": "Palm Beach County’s 27-hole public facility. County standard Dec 1–Apr 30: $78.87 before 2:30 PM, $37.56 after (plus tax)."
+      },
+      {
+        "id": "madison",
+        "badge": "~$49–$99 / 18 holes",
+        "why": "Open to the public, with a natural setting, wildlife, and the MarBar Grille. Dynamic online pricing, about $49–$99 for 18 holes."
+      }
+    ]
   }
-];
+  ];
   window.FC_DATENIGHT_SPOTS = [
   {
     "id": "alacruz",
