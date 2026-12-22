@@ -219,7 +219,7 @@
     });
     if (!list.length) { lines.push(""); lines.push("(No stops yet)"); }
     lines.push("");
-    lines.push("— Planned with Sand and Stay · The Tamis Hideaway, 10820 Tamis Trail, Wellington");
+    lines.push("— Planned with Sand and Stay · The Tamis Hideaway, 10820 Tamis Trail, West Lake Worth, FL");
     return lines.join("\n");
   }
   function routeUrl(plan) {

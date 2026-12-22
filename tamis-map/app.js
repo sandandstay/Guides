@@ -351,7 +351,7 @@
     const catLabel = CATS.find(c => c.id === activeCat).label;
     let html = '<div class="list-head"><h2>' + esc(activeCat === "all" ? "All places" : catLabel) + '</h2><span>' + list.length + ' places near The Tamis Hideaway</span></div>';
     // home card
-    html += '<article class="card" data-id="home"><div class="thumb"><img loading="lazy" src="' + HOME.photo + '" alt="The Tamis Hideaway home base in Wellington"></div><div class="body"><div class="nm">The Tamis Hideaway · Beachside Escape &amp; Private Yard Oasis</div><div class="meta"><span class="pill hl">Your home base</span></div><div class="ds">' + esc(HOME.desc) + '</div><div class="ad">' + esc(HOME.address) + '</div></div></article>';
+    html += '<article class="card" data-id="home"><div class="thumb"><img loading="lazy" src="' + HOME.photo + '" alt="The Tamis Hideaway home base in West Lake Worth"></div><div class="body"><div class="nm">The Tamis Hideaway · West Lake Worth, FL</div><div class="meta"><span class="pill hl">Your home base</span></div><div class="ds">' + esc(HOME.desc) + '</div><div class="ad">' + esc(HOME.address) + '</div></div></article>';
     if (activeCat === "favorites" && !list.length) {
       html += '<div class="empty-fav">' + svg("heart") + '<b>No favorites yet</b><span>Tap the heart on any place card to save it here. Your favorites stay on this device.</span></div>';
     }
@@ -457,7 +457,7 @@
       h += '<div class="hero banner' + (isHome ? ' homebg' : '') + '" style="--c:' + m.color + '"><div class="big">' + svg(m.icon) + '</div>' + (s.crawl ? '<div class="crawlnum">Nature Passport · Stop ' + s.crawl + ' of 5</div>' : s.bonus ? '<div class="crawlnum">Nature Passport · Bonus Stop</div>' : '') + '</div>';
     }
     h += '<div class="sheet-body">';
-    h += '<div class="badges">' + (isHome ? '<span class="pill hl">Your home base</span><span class="pill">Wellington · The Tamis Hideaway</span>' : badgesHtml(s)) + '</div>';
+    h += '<div class="badges">' + (isHome ? '<span class="pill hl">Your home base</span><span class="pill">West Lake Worth · The Tamis Hideaway</span>' : badgesHtml(s)) + '</div>';
     h += '<h2 id="sheetTitle">' + esc(s.name) + '</h2>';
     if (!isHome) h += '<div class="why-lbl">' + svg("compass") + 'Why it’s worth visiting</div>';
     h += '<p class="desc">' + esc(s.desc) + '</p>';
