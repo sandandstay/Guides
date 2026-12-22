@@ -53,6 +53,12 @@
   ];
   const bottomKey = k => (k === "contact" ? "contact" : (k === "emergency" || k === "local-guide" || k === "book") ? "emergency" : "house");
   function updateActive() {
+    // At the very top (hero / welcome), no section is in view yet: keep "At a Glance" subtly active.
+    if (window.scrollY <= 8) {
+      document.querySelectorAll(".bottomnav a[data-jump]").forEach(a => a.classList.toggle("active", a.getAttribute("data-jump") === "house"));
+      document.querySelectorAll(".jump a[data-jump]").forEach(a => a.classList.toggle("active", a.getAttribute("data-jump") === "glance"));
+      return;
+    }
     const y = window.scrollY + topOffset() + 40;
     let active = null, best = -1;
     sections.forEach(s => {
@@ -66,6 +72,8 @@
     document.querySelectorAll(".jump a[data-jump]").forEach(a => a.classList.toggle("active", a.getAttribute("data-jump") === jumpKey));
   }
   window.addEventListener("scroll", updateActive, { passive: true });
+  window.addEventListener("load", () => { measure(); updateActive(); });
+  window.addEventListener("pageshow", () => { measure(); updateActive(); });
 
   // Measure topbar for sticky offsets
   function measure() {
