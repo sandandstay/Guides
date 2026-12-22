@@ -29,3 +29,8 @@ main.guide .gcard.v9-collapsed, main.guide .hscroll > [hidden]{display:none !imp
   .v9-plan-surprise{flex-direction:column;align-items:stretch;text-align:left;gap:12px}
   .v9-surprise-btn{justify-content:center;width:100%}
 }
+
+/* v10: Beach Day Planner hero image fills the card on desktop (max-height + aspect-ratio was shrinking its width) */
+#sec-beach .bp-hero{width:100%;max-height:none;aspect-ratio:16/7}
+#sec-beach .bp-tag-inline{position:static;display:inline-block;margin-bottom:8px}
+@media (min-width:900px){#sec-beach .bp-hero{aspect-ratio:21/7}}

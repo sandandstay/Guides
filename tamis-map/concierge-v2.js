@@ -78,92 +78,55 @@
   /* =========================================================================
      2. BEACH DAY PLANNER
      ========================================================================= */
-  const BEACHES = [
-    {
-      id: "delraybeach",
-      tag: "Signature · Steps to Atlantic Ave",
-      access: "Direct walk-on access at S Ocean Blvd & E Atlantic Ave with lifeguards (9 AM–5 PM) and wide golden sand.",
-      parking: "Metered street & public beach lots along A1A and side streets (pay by app/kiosk; arrive before 10 AM on weekends).",
-      facilities: "Public restrooms, outdoor freshwater rinse showers, and bike racks along the pavilion entrances.",
-      rentals: "Oceanside Beach Service sets up chairs, umbrellas, and cabanas right on the sand (or bring the complimentary beach towels & gear from The Tamis Hideaway).",
-      dining: ["deck84", "garyrack", "sloans"],
-      sunset: "Walk west across the bridge to Deck 84 for golden-hour drinks on the Intracoastal, or linger on the sand for pastel evening skies."
-    },
-    {
-      id: "atlanticdunes",
-      tag: "Quieter · Shaded Boardwalk",
-      access: "1605 S Ocean Blvd — walk through a shaded coastal hammock nature boardwalk straight to a calmer, locals-loved stretch of Delray sand.",
-      parking: "121-space metered public lot open 8:00 AM to dusk — typically much easier to park than central Atlantic Ave.",
-      facilities: "Restrooms, outdoor showers, drinking fountains, shaded picnic pavilion, and nature trail.",
-      rentals: "No on-sand chair vendor — pack the villa’s beach towels and chairs for an uncrowded, laid-back setup.",
-      dining: ["grelma", "deck84", "amar"],
-      sunset: "Stroll the quiet dune boardwalk as the breeze cools, then head 5 minutes north to Atlantic Avenue for dinner at Amar or Dada."
-    },
-    {
-      id: "oceanfront",
-      tag: "Nature Passport Stop #1",
-      access: "6415 N Ocean Blvd (Ocean Ridge) — raised wooden dune boardwalk leading to lifeguarded turquoise water. Open sunrise to 9:00 PM.",
-      parking: "Paid public lot via ParkMobile app right at the park entrance — easy 10–14 minute coastal drive north of The Tamis Hideaway.",
-      facilities: "Clean restrooms, rinse showers, shaded picnic pavilions, and snack/concession stand (seasonal hours).",
-      rentals: "Chair and umbrella rentals available seasonally near the main boardwalk; plenty of open space for your own setup.",
-      dining: ["bananaboat", "twogeorges", "primecatch"],
-      sunset: "Drive 4 minutes north to Boynton Beach Inlet to watch boats return at dusk, or grab a waterfront table at Prime Catch."
-    },
-    {
-      id: "spanishriver",
-      tag: "Blue Flag Beach · Tunnels & Lagoons",
-      access: "3001 N Ocean Blvd (Boca Raton) — park on the lush Intracoastal side and walk through one of three shaded tunnels under A1A to a Blue Flag lifeguarded beach.",
-      parking: "Paid daily park entry lot open 8:00 AM to sunset (check City of Boca Raton seasonal daily rates; card accepted at gatehouse).",
-      facilities: "Restrooms, outdoor showers, shaded picnic groves with grills, playground, and Intracoastal observation tower.",
-      rentals: "Bring your own chairs, umbrellas, and cooler from The Tamis Hideaway for a full picnic-to-beach day.",
-      dining: ["grelma", "deck84", "bourbon"],
-      sunset: "Climb the Intracoastal observation tower before closing, or pair the afternoon with Gumbo Limbo Nature Center 3 minutes south."
-    }
-  ];
+  /* v10: use the Tamis Hideaway beach data (window.FC_BEACH_PLANNER). The previous list referenced
+     Palm Drive beach IDs (delraybeach, atlanticdunes, ...) that do not exist in Tamis data, so the
+     tabs showed raw IDs and the panel rendered nothing. */
+  const BEACHES = (window.FC_BEACH_PLANNER || []).map(b => Object.assign({}, b, { spot: b.spotId && byId[b.spotId] ? b.spotId : null }));
+  const BEACH_PHOTOS = { lantana: "images/spots/lantanabeach.jpg", lakeworth: "images/spots/lwbeach.jpg" };
 
-  let activeBeach = BEACHES[0].id;
+  let activeBeach = BEACHES.length ? BEACHES[0].id : null;
   function renderBeachPlanner() {
     const tabs = $("beachTabs"), panel = $("beachPanel");
-    if (!tabs || !panel) return;
-    tabs.innerHTML = BEACHES.map(b => {
-      const s = byId[b.id];
-      return '<button type="button" class="bp-tab' + (b.id === activeBeach ? ' active' : '') + '" role="tab" aria-selected="' + (b.id === activeBeach) + '" data-beach="' + b.id + '">' + esc(s ? s.name : b.id) + '</button>';
-    }).join("");
+    if (!tabs || !panel || !BEACHES.length) return;
+    tabs.innerHTML = BEACHES.map(b =>
+      '<button type="button" class="bp-tab' + (b.id === activeBeach ? ' active' : '') + '" role="tab" aria-selected="' + (b.id === activeBeach) + '" data-beach="' + esc(b.id) + '">' + esc(b.name) + '</button>'
+    ).join("");
 
     const cur = BEACHES.find(b => b.id === activeBeach) || BEACHES[0];
-    const s = byId[cur.id];
-    if (!s) return;
-    const d = dirLinks(s.lat, s.lng);
-    const nearbyHtml = cur.dining.map(id => {
+    const s = cur.spot ? byId[cur.spot] : null;
+    const photo = (s && s.photo) || BEACH_PHOTOS[cur.id] || "";
+    const apple = cur.a || (s ? dirLinks(s.lat, s.lng).apple : "");
+    const google = cur.g || (s ? dirLinks(s.lat, s.lng).google : "");
+    const nearbyHtml = (cur.nearbySpots || []).map(id => {
       const r = byId[id];
       return r ? '<button type="button" class="bp-chip" data-jump-spot="' + r.id + '">' + esc(r.name) + (r.price ? ' <span>' + esc(r.price) + '</span>' : '') + '</button>' : '';
     }).join("");
 
     panel.innerHTML =
-      '<div class="bp-card">' +
-        '<div class="bp-hero">' +
-          '<img loading="lazy" src="' + s.photo + '" alt="' + esc(s.name) + '">' +
+      '<div class="bp-card" data-beach-card="' + esc(cur.id) + '">' +
+        (photo ? '<div class="bp-hero">' +
+          '<img loading="lazy" src="' + photo + '" alt="' + esc(cur.name) + '">' +
           '<span class="gtag">' + esc(cur.tag) + '</span>' +
-          '<span class="gimg-price">' + esc(s.price) + '</span>' +
-        '</div>' +
+          (s && s.price ? '<span class="gimg-price">' + esc(s.price) + '</span>' : '') +
+        '</div>' : '') +
         '<div class="bp-body">' +
           '<div class="bp-head">' +
-            '<div><h3>' + esc(s.name) + '</h3><div class="bp-meta">' + esc(s.time) + ' · ' + esc(s.address) + '</div></div>' +
+            '<div>' + (photo ? '' : '<span class="gtag bp-tag-inline">' + esc(cur.tag) + '</span>') + '<h3>' + esc(cur.name) + '</h3><div class="bp-meta">' + esc(cur.drive) + ' from The Tamis Hideaway · ' + esc(cur.address) + '</div></div>' +
             '<div class="bp-actions">' +
-              '<a class="bp-btn primary" href="' + d.apple + '" target="_blank" rel="noopener">Apple Maps</a>' +
-              '<a class="bp-btn" href="' + d.google + '" target="_blank" rel="noopener">Google Maps</a>' +
-              '<button type="button" class="bp-btn" data-jump-spot="' + s.id + '">Map Pin</button>' +
-              (s.yelp ? '<a class="bp-btn" href="' + esc(s.yelp) + '" target="_blank" rel="noopener">Yelp ↗</a>' : '') +
+              (apple ? '<a class="bp-btn primary" href="' + esc(apple) + '" target="_blank" rel="noopener">Apple Maps</a>' : '') +
+              (google ? '<a class="bp-btn" href="' + esc(google) + '" target="_blank" rel="noopener">Google Maps</a>' : '') +
+              (s ? '<button type="button" class="bp-btn" data-jump-spot="' + s.id + '">Map Pin</button>' : '') +
+              (s && s.yelp ? '<a class="bp-btn" href="' + esc(s.yelp) + '" target="_blank" rel="noopener">Yelp ↗</a>' : '') +
             '</div>' +
           '</div>' +
           '<div class="bp-grid">' +
-            '<div class="bp-item"><b>Beach Access</b><p>' + esc(cur.access) + '</p></div>' +
             '<div class="bp-item"><b>Parking</b><p>' + esc(cur.parking) + '</p></div>' +
-            '<div class="bp-item"><b>Restrooms &amp; Showers</b><p>' + esc(cur.facilities) + '</p></div>' +
+            '<div class="bp-item"><b>Restrooms, Showers &amp; Amenities</b><p>' + esc(cur.amenities) + '</p></div>' +
             '<div class="bp-item"><b>Chairs &amp; Rentals</b><p>' + esc(cur.rentals) + '</p></div>' +
+            '<div class="bp-item"><b>Coffee &amp; Lunch Nearby</b><p>' + esc(cur.dining) + '</p></div>' +
           '</div>' +
-          '<div class="bp-row"><b>Nearby Coffee &amp; Dining:</b><div class="bp-chips">' + nearbyHtml + '</div></div>' +
-          '<div class="bp-sunset"><b>Sunset Recommendation:</b> ' + esc(cur.sunset) + '</div>' +
+          (nearbyHtml ? '<div class="bp-row"><b>Nearby Coffee &amp; Dining:</b><div class="bp-chips">' + nearbyHtml + '</div></div>' : '') +
+          '<div class="bp-sunset"><b>Beach Day Tip:</b> ' + esc(cur.sunset) + '</div>' +
         '</div>' +
       '</div>';
   }
@@ -177,6 +140,7 @@
   }
   if ($("beachPanel")) {
     $("beachPanel").addEventListener("click", e => {
+      if (e.target.closest("a")) return;
       const b = e.target.closest("[data-jump-spot]");
       if (b) jump(b.dataset.jumpSpot);
     });

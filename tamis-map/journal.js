@@ -454,7 +454,7 @@
   /* ---------- vacation summary postcard ---------- */
   function summaryText() {
     const st = stats();
-    const lines = ["My Wellington Experience · The Tamis Hideaway, Wellington", "A Sand and Stay travel journal", ""];
+    const lines = ["My Wellington Experience · The Tamis Hideaway, West Lake Worth, FL", "A Sand and Stay travel journal", ""];
     lines.push("Places visited: " + st.total);
     lines.push("Average rating: " + (st.rated ? st.avgText + " / 5" : "Not rated yet"));
     if (st.favs.length) {
@@ -475,10 +475,10 @@
     const st = stats();
     const list = sortRecent(entries);
     let h = '<div class="jr-card' + (forFile ? " file" : "") + '">' +
-      '<div class="jr-card-stamp">Wellington<br>Florida</div>' +
+      '<div class="jr-card-stamp">West Lake Worth<br>Florida</div>' +
       '<div class="jr-kicker">Vacation Summary · Sand and Stay</div>' +
       '<h2 ' + (forFile ? "" : 'id="jrModalTitle"') + ' class="jr-card-title">My Wellington Experience</h2>' +
-      '<div class="jr-card-place">The Tamis Hideaway · Wellington, Florida</div>' +
+      '<div class="jr-card-place">The Tamis Hideaway · West Lake Worth, FL</div>' +
       '<div class="jr-card-stats"><div><b>' + st.total + '</b><span>Places Visited</span></div><div><b>' + st.avgText + (st.rated ? " ★" : "") + '</b><span>Average Rating</span></div><div><b>' + st.favs.length + '</b><span>Top Favorites</span></div></div>';
     if (st.favs.length) {
       h += '<div class="jr-card-sec">Top Favorite Experiences</div><ol class="jr-card-favs">' + st.favs.map(e => "<li><b>" + esc(e.name) + "</b> " + starsHtml(e.rating, "sm") + "</li>").join("") + "</ol>";

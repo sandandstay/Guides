@@ -289,11 +289,13 @@
   // Extra kid-friendly spots beyond the curated Surprise Kid Fun list (all tagged "family")
   const KID_EXTRA_IDS = ["lion", "mounts", "lantanabeach", "lwbeach", "kekes", "jupiterdonuts", "dakota"];
   const isAdultBar = s => hasCat(s, "drinks") && !hasTag(s, "family");
+  // v10: General Surprise Me never suggests medical, urgent care, pharmacy, gas, or other essentials
+  const isEssentialSpot = s => hasCat(s, "emergency") || hasCat(s, "essentials") || hasTag(s, "essentials") || s.primary === "emergency" || s.primary === "essentials";
 
   const VIBES = [
     { id: "general", label: "General Surprise Pick", short: "General", roll: "general", desc: "Anything and everything around The Tamis Hideaway", tone: "featured",
       icon: '<path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="2.6"/>',
-      pool: () => SPOTS.slice() },
+      pool: () => SPOTS.filter(s => !isEssentialSpot(s)) },
     { id: "date", label: "Surprise Date Night", short: "Date Night", roll: "Date Night", desc: "Romantic dinners, wine & cocktails, sunset spots", tone: "coral",
       icon: '<path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 7.8 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.3 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/>',
       pool: () => SPOTS.filter(s => DATE_IDS.includes(s.id) || SUNSET_IDS.includes(s.id)) },

@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#0D5C63">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="description" content="Private Digital Concierge & Guest Map for The Tamis Hideaway (10820 Tamis Trail, Wellington, FL 33449) — public golf courses, beach day planner, date night itineraries, half-day adventures, local events, and essentials.">
-<title>The Tamis Hideaway · Wellington Digital Concierge · Sand and Stay</title>
+<meta name="description" content="Private Digital Concierge & Guest Map for The Tamis Hideaway (10820 Tamis Trail, West Lake Worth, FL) — public golf courses, beach day planner, date night itineraries, half-day adventures, local events, and essentials.">
+<title>The Tamis Hideaway · West Lake Worth Digital Concierge · Sand and Stay</title>
 <link rel="icon" href="images/emblem.png">
 <link rel="apple-touch-icon" href="images/emblem.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,10 +18,10 @@
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="v2.css">
 <link rel="stylesheet" href="v3.css">
-<link rel="stylesheet" href="calm.css?v=9">
-<link rel="stylesheet" href="journal.css?v=9">
-<link rel="stylesheet" href="day-plan-builder.css?v=9">
-<link rel="stylesheet" href="v9.css?v=9">
+<link rel="stylesheet" href="calm.css?v=10">
+<link rel="stylesheet" href="journal.css?v=10">
+<link rel="stylesheet" href="day-plan-builder.css?v=10">
+<link rel="stylesheet" href="v9.css?v=10">
 </head>
 <body class="calm-guide">
 <!-- Calm preview: airy Guide-first header (prototype, does not replace palm-drive-map) -->
@@ -31,8 +31,8 @@
       <span class="calm-top-brand"><img src="images/emblem.png" alt="Sand and Stay logo" width="480" height="248"></span>
       <span class="calm-top-right"><a class="calm-top-manual" href="https://sandandstay.github.io/Guides/tamis/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16"/><path d="M8 7.5h8M8 11h6"/></svg>House Manual</a></span>
     </div>
-    <div class="calm-eyebrow">Wellington · Sand and Stay Concierge</div>
-    <h1 class="calm-title">The Tamis Hideaway <span>· Wellington</span></h1>
+    <div class="calm-eyebrow">West Lake Worth · Sand and Stay Concierge</div>
+    <h1 class="calm-title">The Tamis Hideaway <span>· West Lake Worth</span></h1>
     <p class="calm-sub">Thoughtfully curated by <b>Sand and Stay</b></p>
     <div class="calm-toggle" role="tablist" aria-label="Guide or Map" hidden>
       <button type="button" class="calm-tog active" id="calmTogGuide" role="tab" aria-selected="true" data-calm-view="guide">Guide</button>
@@ -46,9 +46,9 @@
   <div class="welcome-inner">
     <div class="welcome-copy">
       <div class="concierge-pill"><span class="cp-dot"></span>Sand and Stay · Private Digital Concierge</div>
-      <div class="welcome-eyebrow"><span class="eyebrow-rule"></span>The Tamis Hideaway · Wellington, Florida<span class="eyebrow-rule"></span></div>
-      <h1 class="welcome-title">Welcome to Wellington.<br><em>Your local concierge awaits.</em></h1>
-      <p class="welcome-sub">Curated personally by <b>Michael &amp; Vittoria Bean</b> for your stay at The Tamis Hideaway — verified public golf courses, beach day planning, Atlantic Avenue favorites, half-day adventures, and local secrets.</p>
+      <div class="welcome-eyebrow"><span class="eyebrow-rule"></span>The Tamis Hideaway · West Lake Worth, FL<span class="eyebrow-rule"></span></div>
+      <h1 class="welcome-title">Welcome to West Lake Worth.<br><em>Your local concierge awaits.</em></h1>
+      <p class="welcome-sub">Curated personally by <b>Michael &amp; Vittoria Bean</b> for your stay at The Tamis Hideaway — verified public golf courses, beach day planning, Atlantic Avenue favorites, half-day adventures, and local favorites.</p>
     </div>
 
     <div class="hero-actions-col"><div class="quick-actions concierge-qa hero-primary-qa" role="group" aria-label="Primary concierge actions">
@@ -72,7 +72,7 @@
 </header>
 
 <div id="app" class="explore">
-  <div id="map" aria-label="Interactive map of Wellington and coastal Palm Beach near The Tamis Hideaway"></div>
+  <div id="map" aria-label="Interactive map of West Lake Worth, Wellington, and Palm Beach County near The Tamis Hideaway"></div>
 
   <!-- Floating top bar -->
   <header id="topbar">
@@ -84,7 +84,7 @@
         <div class="brand-text">
           <div class="brand-kicker">Sand and Stay<span class="kicker-ext"> · Digital Concierge</span></div>
           <h1>The Tamis Hideaway</h1>
-          <div class="brand-sub">Wellington · Coastal Palm Beach</div>
+          <div class="brand-sub">West Lake Worth, FL</div>
         </div>
       </div>
       <div class="seg" role="tablist" aria-label="View">
@@ -94,7 +94,7 @@
     </div>
     <div class="map-search" role="search">
       <svg class="ms-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
-      <input id="mapSearch" type="search" inputmode="search" autocomplete="off" enterkeyhint="search" placeholder="Search pizza, coffee, golf, beach, Publix…" aria-label="Search places by name, cuisine, or keyword">
+      <input id="mapSearch" type="search" inputmode="search" autocomplete="off" enterkeyhint="search" placeholder="Search places…" aria-label="Search places by name, cuisine, or keyword">
       <button type="button" class="ms-clear" id="mapSearchClear" aria-label="Clear search" hidden>×</button>
     </div>
     <div class="map-search-status" id="mapSearchStatus" aria-live="polite" hidden></div>
@@ -123,7 +123,7 @@
   </div>
 
   <!-- Calm v3: transparent lock layer over the focal-point map preview (vertical page scroll passes through) -->
-  <div class="calm-lock" id="calmLock" role="button" tabindex="0" aria-label="Map preview of Wellington. Tap to open the full interactive map.">
+  <div class="calm-lock" id="calmLock" role="button" tabindex="0" aria-label="Map preview of West Lake Worth and nearby Palm Beach County. Tap to open the full interactive map.">
     <span class="calm-lock-hint"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Preview · stays still while you scroll</span>
     <span class="calm-openfull" id="calmOpenFull"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg>Open Full Map</span>
   </div>
@@ -139,7 +139,7 @@
   <div class="calm-head-inner" id="calmFilters">
     <div class="calm-search" role="search">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
-      <input id="calmSearch" type="search" inputmode="search" autocomplete="off" enterkeyhint="search" placeholder="Search pizza, coffee, golf, beach, Publix…" aria-label="Search places by name, cuisine, or keyword">
+      <input id="calmSearch" type="search" inputmode="search" autocomplete="off" enterkeyhint="search" placeholder="Search places…" aria-label="Search places by name, cuisine, or keyword">
       <button type="button" class="calm-search-clear" id="calmSearchClear" aria-label="Clear search" hidden>&times;</button>
     </div>
     <div class="calm-cats" id="calmCats" role="tablist" aria-label="Categories"></div>
@@ -163,7 +163,7 @@
     <div class="passport-card booklet">
       <div class="passport-head">
         <div>
-          <div class="brand-kicker gold">The Tamis Hideaway · Delray &amp; Palm Beach</div>
+          <div class="brand-kicker gold">The Tamis Hideaway · West Lake Worth, FL</div>
           <h2 id="passportTitle">Nature Passport</h2>
         </div>
         <button class="sheet-close static" id="passportClose" aria-label="Close passport">
@@ -190,7 +190,7 @@
         </div>
         <div class="cel-body">
           <b>Nature Passport Complete!</b>
-          <p>You collected all five Nature Passport stamps — thank you for exploring Delray &amp; Palm Beach like a local during your stay at The Tamis Hideaway.</p>
+          <p>You collected all five Nature Passport stamps — thank you for exploring Palm Beach County like a local during your stay at The Tamis Hideaway.</p>
           <div class="cel-sign">— Michael &amp; Vittoria Bean · Sand and Stay</div>
           <button type="button" class="cel-replay" id="celReplay">Celebrate again ✨</button>
         </div>
@@ -238,9 +238,9 @@
       <div class="calm-home-img"><img src="images/tamis-hero.jpg" alt="The The Tamis Hideaway home and private pool"><span class="calm-home-badge">Your Home Base</span></div>
       <div class="calm-home-body">
         <div class="calm-home-kicker">Welcome to</div>
-        <div class="calm-home-name">The Tamis Hideaway · Wellington Equestrian Villa</div>
-        <p class="calm-home-desc">Your coastal home base in East Wellington — minutes from Atlantic Avenue, Delray Municipal Beach, Gulfstream Park, and Palm Beach County’s best public golf courses.</p>
-        <div class="calm-home-meta"><span>10820 Tamis Trail, Wellington, FL 33449</span></div>
+        <div class="calm-home-name">The Tamis Hideaway · West Lake Worth, FL</div>
+        <p class="calm-home-desc">Your private home base in West Lake Worth — close to the stables along Tamis Trail and Wellington’s equestrian venues, with Palm Beach County’s public golf courses nearby. The beaches are a scenic drive east: Lantana Public Beach is about 24–31 minutes away, and Lake Worth Beach about 27–35 minutes.</p>
+        <div class="calm-home-meta"><span>10820 Tamis Trail · West Lake Worth, FL</span></div>
         <div class="calm-home-note">Check-in 4:00 PM · Check-out 10:00 AM · Hosted by Michael &amp; Vittoria Bean</div>
         <span class="calm-home-cta">Home base details &amp; directions <i aria-hidden="true">→</i></span>
       </div>
@@ -253,7 +253,7 @@
       <div class="ps-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 6.5 11h3L5 17h14l-4.5-6h3z"/><path d="M12 17v4"/></svg></div>
       <div>
         <div class="ps-kicker">Coastal Keepsake Challenge</div>
-        <div class="ps-title">Delray &amp; Palm Beach Nature Passport</div>
+        <div class="ps-title">Palm Beach County Nature Passport</div>
         <div class="ps-sub">Collect 5 stamps across Oceanfront Park, Wakodahatchee, Morikami, Gumbo Limbo &amp; Green Cay.</div>
       </div>
     </div>
@@ -281,7 +281,7 @@
   <!-- 4. Unified Date Night Experience (Browse Romantic Spots | Build Your Evening | Roll a Surprise) -->
   <section class="gsec dateplans-sec" id="sec-datenight" aria-labelledby="dateNightTitle">
     <div class="gsec-head">
-      <div class="gsec-kicker"><span class="k-ico">♥</span>Romantic Delray &amp; Coast</div>
+      <div class="gsec-kicker"><span class="k-ico">♥</span>Romantic Evenings Nearby</div>
       <h2 id="dateNightTitle">Date Night Concierge</h2>
       <p>Browse our favorite romantic dining and cocktail spots, follow a ready-made evening itinerary, or spin for a spontaneous date-night pick.</p>
       <div class="dn-mode-bar" id="dnModeTabs" role="tablist" aria-label="Date night options">
@@ -370,7 +370,7 @@
     </div>
     <div class="upg-cta">
       <p><b>How to inquire:</b> Message <b>Michael &amp; Vittoria Bean</b> directly through the platform you booked on (Airbnb, Vrbo, or direct) for the fastest coordination, or email us with your stay dates and request.</p>
-      <a href="mailto:hello@sandandstay.com?subject=Palm%20Drive%20Concierge%20Upgrade%20Inquiry">Inquire via Email ↗</a>
+      <a href="mailto:hello@sandandstay.com?subject=Tamis%20Hideaway%20Concierge%20Inquiry">Inquire via Email ↗</a>
     </div>
   </section>
 
@@ -412,7 +412,7 @@
     <div class="book-direct-card">
       <div class="bd-kicker">✦ Exclusive Sand and Stay Returning Guest Benefit ✦</div>
       <h3>Come Back to The Tamis Hideaway — Direct</h3>
-      <p>As a past guest of The Tamis Hideaway, enjoy our exclusive returning-guest savings whenever you book your next Wellington escape back at this villa directly with us.</p>
+      <p>As a past guest of The Tamis Hideaway, enjoy our exclusive returning-guest savings whenever you book your next stay back at this villa directly with us.</p>
       <div class="bd-perks">
         <span>✦ Returning-Guest Discount</span>
         <span>✦ Zero Third-Party Platform Fees</span>
@@ -425,7 +425,7 @@
 
 <footer class="guide-foot">
   <svg class="foot-orn" viewBox="0 0 120 16" aria-hidden="true"><path d="M0 8h44M76 8h44"/><path d="M60 2c3 3 3 9 0 12-3-3-3-9 0-12z"/><path d="M52 8c2-3 5-3 6 0-1 3-4 3-6 0zM68 8c-2-3-5-3-6 0 1 3 4 3 6 0z"/></svg>
-  <div>10820 Tamis Trail · Wellington, FL 33449 · <a class="foot-manual" href="https://sandandstay.github.io/Guides/tamis/" target="_blank" rel="noopener noreferrer">House Manual ↗</a> · <a href="https://sandandstay.com/properties/wellington-equestrian-villa" target="_blank" rel="noopener">Book Direct ↗</a></div>
+  <div>10820 Tamis Trail · West Lake Worth, FL · <a class="foot-manual" href="https://sandandstay.github.io/Guides/tamis/" target="_blank" rel="noopener noreferrer">House Manual ↗</a> · <a href="https://sandandstay.com/properties/wellington-equestrian-villa" target="_blank" rel="noopener">Book Direct ↗</a></div>
   <div>Hosted by <b>Michael &amp; Vittoria Bean</b></div>
   <div class="foot-brand">Sand and Stay · <a href="https://sandandstay.com" target="_blank" rel="noopener">sandandstay.com</a></div>
   <p class="foot-note">Drive times, hours, and seasonal golf greens fees are approximate and subject to change — please confirm tee times and hours directly before heading out.</p>
@@ -442,7 +442,7 @@
   <div class="emg-drawer">
     <div class="emd-head">
       <div>
-        <div class="emd-kicker">The Tamis Hideaway · Wellington</div>
+        <div class="emd-kicker">The Tamis Hideaway · West Lake Worth</div>
         <h3 id="emgModalTitle">Emergency &amp; Essentials</h3>
       </div>
       <button type="button" class="emd-close" id="emgModalClose" aria-label="Close Emergency & Essentials">
@@ -508,7 +508,7 @@
 </nav>
 
 <script src="vendor/leaflet.js"></script>
-<script src="data.js?v=9"></script>
+<script src="data.js?v=10"></script>
 <script src="extras.js"></script>
 <script src="winter-essentials.js"></script>
 <script src="app.js"></script>
@@ -533,11 +533,11 @@
   </div>
 </div>
 <!-- My Wellington Experience: personal vacation journal (Sand and Stay) -->
-<script src="journal.js?v=9"></script>
-<script src="calm.js?v=9"></script>
+<script src="journal.js?v=10"></script>
+<script src="calm.js?v=10"></script>
 <!-- Create Your Own Day Plan builder (Sand and Stay) -->
-<script src="day-plan-builder.js?v=9"></script>
+<script src="day-plan-builder.js?v=10"></script>
 <!-- v9: View More toggles, Surprise Me in Day Plans, This Week bottom button -->
-<script src="v9.js?v=9"></script>
+<script src="v9.js?v=10"></script>
 </body>
 </html>

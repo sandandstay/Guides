@@ -3,12 +3,12 @@
   "use strict";
   window.FC_HOME = {
   "id": "home",
-  "name": "The Tamis Hideaway · Wellington Equestrian Villa",
-  "address": "10820 Tamis Trail, Wellington, FL 33449",
+  "name": "The Tamis Hideaway · West Lake Worth, FL",
+  "address": "10820 Tamis Trail, West Lake Worth, FL",
   "lat": 26.604151,
   "lng": -80.217704,
   "photo": "images/tamis-hero.jpg",
-  "desc": "Your private home base in Wellington’s horse country — close to the stables along Tamis Trail, Sunday polo at the National Polo Center, the Winter Equestrian Festival, nature preserves, and easy day trips to the beach.",
+  "desc": "Your private home base in West Lake Worth — close to the stables along Tamis Trail, with Sunday polo at the National Polo Center and the Winter Equestrian Festival a short drive away. The beaches are a scenic drive east: Lantana Public Beach is about 24–31 minutes away.",
   "note": "Check-out 10:00 AM · Hosted by Michael & Vittoria Bean"
 };
   window.FC_CATEGORIES = [
