@@ -219,7 +219,7 @@
     });
     if (!list.length) { lines.push(""); lines.push("(No stops yet)"); }
     lines.push("");
-    lines.push("— Planned with Sand and Stay · Four Creeks Retreat, 159 Main St E, Girard, PA");
+    lines.push("— Planned with Sand and Stay · Four Creeks Retreat, 3206 Four Creeks Retreat, Girard, PA");
     return lines.join("\n");
   }
   function routeUrl(plan) {
@@ -415,7 +415,7 @@
       '</div>' +
       '<div id="dpbCustomForm" class="dpb-custom-form" hidden>' +
         '<label class="dpb-lbl" for="dpbCustomTitle">Custom stop</label>' +
-        '<input type="text" id="dpbCustomTitle" class="dpb-in" maxlength="120" placeholder="e.g. Pool time at Four Creeks Retreat">' +
+        '<input type="text" id="dpbCustomTitle" class="dpb-in" maxlength="120" placeholder="e.g. Pool time at 3206 Four Creeks Retreat">' +
         '<input type="text" id="dpbCustomNote" class="dpb-in" maxlength="300" placeholder="Optional note (e.g. Nap &amp; shower)">' +
         '<div class="dpb-seg" role="group" aria-label="Time of day for custom stop" id="dpbCustomSlot">' + SLOTS.map(sl =>
           '<button type="button" class="dpb-seg-b' + (sl.id === "any" ? " on" : "") + '" data-dpb-cslot="' + sl.id + '">' + sl.label + '</button>').join("") + '</div>' +
@@ -454,7 +454,7 @@
     { id: "kids", label: "Kid Fun" }, { id: "drinks", label: "Bars & Breweries" }
   ];
   const KID_IDS = (window.FC_SURPRISE_KID || []).map(x => x.id);
-  const KID_EXTRA_IDS = ["atlanticdunes", "oceanfront", "spanishriver", "inlet", "greencay", "morikami", "koco", "garyrack"];
+  const KID_EXTRA_IDS = ["pool", "waldameer", "castle", "saras", "mamabears", "waterworks", "presque", "splash", "pleasant", "avalanche", "flo", "westway", "otters"];
   const hasCat = (s, c) => (s.cats || []).includes(c);
   const hasTag = (s, t) => (s.tags || []).includes(t);
   const isAdultBar = s => hasCat(s, "drinks") && !hasTag(s, "family");
@@ -680,7 +680,7 @@
     openModal(
       '<div class="dpb-kicker">' + I.cal + 'Add to Day Plan</div>' +
       '<h2 class="dpb-title" id="dpbModalTitle">' + esc(s.short || s.name) + '</h2>' +
-      '<p class="dpb-lead">' + esc(driveOf(s)) + ' from Four Creeks Retreat · choose a plan or start a new one.</p>' +
+      '<p class="dpb-lead">' + esc(driveOf(s)) + ' from 3206 Four Creeks Retreat · choose a plan or start a new one.</p>' +
       (plans.length ? '<ul class="dpb-choose">' + plans.map(p => '<li><button type="button" class="dpb-choose-b" data-dpb-addto="' + esc(p.id) + '"><span class="dpb-choose-ico">' + I.cal + '</span><span class="dpb-choose-t"><b>' + esc(p.name) + '</b><small>' + esc(summaryOf(p)) + (p.subtitle ? " · " + esc(p.subtitle) : "") + '</small></span><span class="dpb-choose-plus">' + I.plus + '</span></button></li>').join("") + '</ul>' : "") +
       '<button type="button" class="dpb-btn outline big full" data-dpb-addnew>' + I.plus + '<span>Start a New Day Plan</span></button>' +
       '<p class="dpb-device-note">' + I.pin + '<span>Your custom day plans are saved on this device only.</span></p>', "addto");
@@ -773,7 +773,7 @@
   buildPlansArea();
   addSheetButton();
 
-  window.PalmDriveDayPlans = {
+  window.FourCreeksDayPlans = {
     CustomPlanStorage: CustomPlanStorage,
     plans: () => Store.all(),
     openBuilder: openBuilder,

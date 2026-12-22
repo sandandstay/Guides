@@ -536,7 +536,7 @@ body.is-list .subbar.emergency .emg-notice{display:none}
 .hero-sub-link{background:none;border:none;padding:8px 4px;min-height:44px;display:inline-flex;align-items:center;gap:6px;color:rgba(250,246,238,.86);font-family:inherit;font-size:13px;font-weight:500;letter-spacing:.02em;text-decoration:none;cursor:pointer;border-bottom:1px solid transparent;transition:color .18s,border-color .18s}
 .hero-sub-link:hover{color:#DFC492;border-bottom-color:rgba(223,196,146,.55)}
 
-/* 2. Compact Nature Passport inline strip (doesn't dominate hero) */
+/* 2. Compact Ice Cream Crawl Passport inline strip (doesn't dominate hero) */
 .passport-strip{margin:28px auto 8px;max-width:960px;padding:18px 22px;border-radius:16px;background:linear-gradient(135deg,#FAF6EE 0%,#F3EBDD 100%);border:1px solid rgba(181,145,80,.35);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;box-shadow:0 6px 22px rgba(27,59,82,.06)}
 .ps-left{display:flex;align-items:center;gap:14px;min-width:0;flex:1 1 260px}
 .ps-icon{width:44px;height:44px;border-radius:12px;background:#1B3B52;color:#DFC492;display:flex;align-items:center;justify-content:center;flex-shrink:0}

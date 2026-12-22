@@ -1,4 +1,4 @@
-/* Four Creeks Home · v2 additions — verified extras layered on top of data.js (data.js itself is unchanged).
+/* Four Creeks Retreat · v2 additions — verified extras layered on top of data.js (data.js itself is unchanged).
    New spots verified Dec 2026:
    - Sara's Restaurant, 25 Peninsula Dr, Erie, PA 16505 — OpenStreetMap node "Sara's Restaurant" (42.1125273, -80.1551684);
      address/phone from Visit Erie and sarasandsallys.com. Drive from Four Creeks ≈ 25 min / 12.9 mi (OSRM routing).
@@ -141,7 +141,7 @@
         { id: "lecpark", why: "Our pick for a Lake Erie sunset, about 8 minutes away." },
         { id: "twistedelk", why: "Craft beer, cocktails, and a full menu in Lake City." }
       ] },
-    { id: "rainy", kicker: "When the sky turns gray", title: "Rainy Day Ideas", icon: "rain",
+    { id: "rainy", kicker: "When the sky turns gray", title: "Rainy Day Activities", icon: "rain",
       intro: "Indoor favorites for a wet afternoon — museums, a winery down the street, and cozy places to linger.",
       items: [
         { id: "fullcircle", why: "Cozy up with a tasting a short walk from the front door." },
@@ -161,9 +161,9 @@
         { id: "godfrey", why: "A country farm market with Penn State Berkey Creamery ice cream." },
         { id: "dinor", why: "Old-school diner charm dating to 1913." },
         { tip: true, title: "Sunflowers on Walnut", badge: "Seasonal · Late July – early Sept", meta: "Just one block down · Walnut St",
-          why: "Just one block down from Four Creeks Home, on Walnut Street. Seasonal — typically in bloom from late July to early September." }
+          why: "Just one block down from Four Creeks Retreat, on Walnut Street. Seasonal — typically in bloom from late July to early September." }
       ] },
-    { id: "family", kicker: "For all ages", title: "Family Adventures", icon: "family",
+    { id: "family", kicker: "For all ages", title: "Family Activities", icon: "family",
       intro: "Easy wins for kids and grown-ups, from a pool two minutes away to beaches, coasters, and ice cream.",
       items: [
         { id: "pool", why: "The borough pool and shady park, a 2-minute walk away (summer season)." },
@@ -172,7 +172,7 @@
         { id: "presque", why: "Sandy Lake Erie beaches and gentle summer water." },
         { id: "waldameer", why: "Classic coasters, thrill rides, and the Water World water park." }
       ] },
-    { id: "sunset", kicker: "Golden hour on Lake Erie", title: "Sunset Spots", icon: "sunset",
+    { id: "sunset", kicker: "Golden hour on Lake Erie", title: "Sunsets", icon: "sunset",
       intro: "Lake Erie faces west, so the sun sets right over the water. Arrive a little early and bring a layer.",
       items: [
         { id: "lecpark", why: "Kim’s personal sunset pick — Lake Erie Community Park is known for its beautiful sunsets.", badge: "#1 Sunset Spot · Kim’s pick" },
@@ -217,7 +217,7 @@
     { icon: "icecream", title: "Ice cream stand season", when: "Spring – early fall", spot: "saras",
       text: "Many local stands and drive-ins, including Sara’s at Presque Isle, close for the winter and reopen for the warm season." },
     { icon: "sunflower", title: "Sunflowers on Walnut", when: "Seasonal · typically late July – early September", spot: null,
-      text: "Kim’s local tip: sunflowers just one block down from Four Creeks Home, on Walnut Street. They are typically in bloom from late July to early September." },
+      text: "Kim’s local tip: sunflowers just one block down from Four Creeks Retreat, on Walnut Street. They are typically in bloom from late July to early September." },
     { icon: "tree", title: "Waldameer & Water World season", when: "Late spring – early fall", spot: "waldameer",
       text: "Erie’s classic amusement park and water park operate seasonally." }
   ];
