@@ -1,4 +1,4 @@
-/* The Tamis Hideaway · Wellington · v2 — editorial guide, Surprise Me, Plan My Day, Saved Favorites */
+/* The Tamis Hideaway · v2 — editorial guide, Surprise Me, Plan My Day, Saved Favorites */
 (function () {
   "use strict";
   const FC = window.FC;
@@ -67,7 +67,7 @@
 
   /* ---------- guide cards ---------- */
   function tipcard(it) {
-    return '<div class="gcard tipcard"><div class="gimg"><img loading="lazy" src="images/tamis-hero.jpg" alt="Sunflowers in bloom">' + '<span class="gtag pick">' + esc(it.badge || "Local tip") + '</span></div>' +
+    return '<div class="gcard tipcard"><div class="gimg"><img loading="lazy" src="images/boynton-beach.jpg" alt="Sunflowers in bloom">' + '<span class="gtag pick">' + esc(it.badge || "Local tip") + '</span></div>' +
       '<div class="gbody"><div class="gnm">' + esc(it.title) + '</div><div class="gwhy">' + esc(it.why) + '</div>' +
       '<div class="gmeta"><span>' + esc(it.meta || "") + '</span><span class="go tipnote">Kim’s local tip</span></div></div></div>';
   }
@@ -79,7 +79,7 @@
   }
   function gcard(id, why, badge) {
     if (id === "passport") {
-      return '<button class="gcard" type="button" data-jump-spot="passport"><div class="gimg"><img loading="lazy" src="images/tamis-hero.jpg" alt="Nature Passport">' + '<span class="gtag">Activity</span></div>' +
+      return '<button class="gcard" type="button" data-jump-spot="passport"><div class="gimg"><img loading="lazy" src="images/boynton-beach.jpg" alt="Nature Passport">' + '<span class="gtag">Activity</span></div>' +
         '<div class="gbody"><div class="gnm">Nature Passport</div><div class="gwhy">' + esc(why) + '</div><div class="gmeta"><span>5 nature stops</span><span class="go">Open passport ' + xsvg("arrow") + '</span></div></div></button>';
     }
     const s = byId[id]; if (!s) return "";
@@ -93,7 +93,7 @@
   }
   function renderSections() {
     const host = $("guideSections");
-    host.innerHTML = (window.FC_SECTIONS || []).map(sec =>
+    host.innerHTML = (window.FC_SECTIONS || []).filter(sec => sec.id !== "datenight").map(sec =>
       '<section class="gsec" id="sec-' + sec.id + '" aria-labelledby="t-' + sec.id + '">' +
       '<div class="gsec-head"><div class="gsec-kicker"><span class="k-ico">' + xsvg(sec.icon) + '</span>' + esc(sec.kicker) + '</div>' +
       '<h2 id="t-' + sec.id + '">' + esc(sec.title) + '</h2><p>' + esc(sec.intro) + '</p></div>' +
@@ -112,7 +112,7 @@
   function renderDrives() {
     const el = $("sec-drives");
     el.innerHTML = '<div class="gsec-head"><div class="gsec-kicker"><span class="k-ico">' + xsvg("compass") + '</span>Day trips worth the drive</div>' +
-      '<h2 id="drivesTitle">Take the Scenic Route</h2><p>Three scenic drives from The Tamis Hideaway on Tamis Trail, each with verified stops along the way. Tap a stop to see its card.</p></div>' +
+      '<h2 id="drivesTitle">Take the Scenic Route</h2><p>Three scenic drives from The Tamis Hideaway, each with verified stops along the way. Tap a stop to see its card.</p></div>' +
       '<div class="drives">' + (window.FC_DRIVES || []).map(d =>
         '<article class="drive"><div class="drive-art">' + sceneSvg(d.icon) + '<span class="d-ico">' + xsvg(d.icon) + '</span></div>' +
         '<div class="drive-body"><h3>' + esc(d.title) + '</h3><div class="dsub">' + esc(d.sub) + '</div><p>' + esc(d.text) + '</p>' +
@@ -125,9 +125,8 @@
   /* ---------- happenings ---------- */
   function renderHaps() {
     const el = $("sec-happenings");
-    if (!el) return;
     el.innerHTML = '<div class="gsec-head"><div class="gsec-kicker"><span class="k-ico">' + xsvg("star") + '</span>Through the seasons</div>' +
-      '<h2 id="hapTitle">Weekend Happenings</h2><p>Seasonal events and local happenings around Wellington’s horse country.</p></div>' +
+      '<h2 id="hapTitle">Weekend Happenings</h2><p>Local events and happenings around downtown Wellington and Wellington.</p></div>' +
       '<div class="hap-note">' + xsvg("info") + '<span><b>Seasonal highlights — check local event calendars for exact current dates.</b> Dates shift from year to year, so confirm before planning around them.</span></div>' +
       '<div class="haps">' + (window.FC_HAPPENINGS || []).map(h =>
         '<article class="hap"><div class="h-ico">' + xsvg(h.icon) + '</div><div><h3>' + esc(h.title) + '</h3><span class="when">' + esc(h.when) + '</span><p>' + esc(h.text) + '</p>' +
@@ -138,7 +137,7 @@
   /* ---------- Plan My Day ---------- */
   const PLANS = window.FC_PLANS || [];
   let vibe = null;
-  try { vibe = localStorage.getItem("boynton145Plan.v1"); } catch (e) {}
+  try { vibe = localStorage.getItem("sandandstay_tamis_plan_v1"); } catch (e) {}
   if (!PLANS.some(p => p.id === vibe)) vibe = PLANS[0] && PLANS[0].id;
   function renderVibes() {
     $("vibes").innerHTML = PLANS.map(p => '<button class="vibe' + (p.id === vibe ? ' active' : '') + '" role="tab" aria-selected="' + (p.id === vibe) + '" data-vibe="' + p.id + '">' + xsvg(p.icon) + esc(p.title) + '</button>').join("");
@@ -180,7 +179,7 @@
   $("vibes")?.addEventListener("click", e => {
     const b = e.target.closest("[data-vibe]"); if (!b) return;
     vibe = b.dataset.vibe;
-    try { localStorage.setItem("boynton145Plan.v1", vibe); } catch (err) {}
+    try { localStorage.setItem("sandandstay_tamis_plan_v1", vibe); } catch (err) {}
     renderVibes(); renderPlan();
     b.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
   });

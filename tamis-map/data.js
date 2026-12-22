@@ -451,6 +451,209 @@
     "keywords": "golf tee time greens public golf"
   },
   {
+    "id": "emiliano",
+    "name": "Emiliano Italian Greatness",
+    "cat": "food",
+    "cats": [
+      "food",
+      "datenight"
+    ],
+    "lat": 26.618071,
+    "lng": -80.207122,
+    "mins": 8,
+    "time": "6–10 min drive",
+    "mode": "drive",
+    "price": "$$",
+    "address": "4115 S State Road 7, Suite Z, Wellington, FL 33449",
+    "phone": "561-566-7580",
+    "yelp": "https://www.yelp.com/biz/emiliano-italian-wellington",
+    "photo": "images/spots/emiliano.jpg",
+    "desc": "A highly rated neighborhood Italian restaurant just up State Road 7, known for handmade pasta, risotto, and classic Italian favorites.",
+    "tags": [
+      "datenight"
+    ],
+    "primary": "food",
+    "keywords": "italian restaurant dining dinner lunch pizza pasta risotto restaurants restaurant dining eat"
+  },
+  {
+    "id": "devine",
+    "name": "DeVine Bistro",
+    "cat": "food",
+    "cats": [
+      "food",
+      "datenight"
+    ],
+    "lat": 26.644783,
+    "lng": -80.204788,
+    "mins": 10,
+    "time": "9–13 min drive",
+    "mode": "drive",
+    "price": "$$",
+    "address": "2465 S State Road 7, Wellington, FL 33414",
+    "phone": "561-204-5432",
+    "yelp": "https://www.yelp.com/biz/devine-bistro-wellington",
+    "photo": "images/spots/devine.jpg",
+    "desc": "A neighborhood bistro with an intimate atmosphere, creative dishes, and a relaxed evening vibe.",
+    "tags": [
+      "datenight"
+    ],
+    "primary": "food",
+    "keywords": "bistro restaurant dining dinner date night restaurants restaurant dining eat"
+  },
+  {
+    "id": "kaluz",
+    "name": "Kaluz Restaurant",
+    "cat": "food",
+    "cats": [
+      "food",
+      "datenight"
+    ],
+    "lat": 26.650929,
+    "lng": -80.218279,
+    "mins": 13,
+    "time": "11–16 min drive",
+    "mode": "drive",
+    "price": "$$$",
+    "address": "2025 Wellington Green Dr, Wellington, FL 33414",
+    "phone": "561-784-5500",
+    "yelp": "https://www.yelp.com/biz/kaluz-wellington-wellington",
+    "photo": "images/spots/kaluz.jpg",
+    "desc": "Upscale American dining with seafood, steaks, and cocktails. A great choice for celebrations.",
+    "tags": [
+      "datenight"
+    ],
+    "primary": "food",
+    "keywords": "american seafood steak restaurant dining dinner date night wellington green restaurants restaurant dining eat"
+  },
+  {
+    "id": "alacruz",
+    "name": "Alacruz Grill – Argentine Steakhouse",
+    "cat": "food",
+    "cats": [
+      "food",
+      "datenight"
+    ],
+    "lat": 26.651703,
+    "lng": -80.235487,
+    "mins": 15,
+    "time": "13–18 min drive",
+    "mode": "drive",
+    "price": "$$$$",
+    "address": "11924 W Forest Hill Blvd, Wellington, FL 33414",
+    "phone": "561-328-0007",
+    "yelp": "https://www.yelp.com/biz/alacruz-grill-argentine-restaurant-wellington-3",
+    "photo": "images/spots/alacruz.jpg",
+    "desc": "Argentine-style open-fire grilling, steaks, empanadas, and a great date-night atmosphere.",
+    "tags": [
+      "datenight"
+    ],
+    "primary": "food",
+    "keywords": "argentinian argentine steakhouse steak restaurant dining dinner date night restaurants restaurant dining eat"
+  },
+  {
+    "id": "rustico",
+    "name": "Rustico Italiano",
+    "cat": "food",
+    "cats": [
+      "food",
+      "datenight"
+    ],
+    "lat": 26.616456,
+    "lng": -80.055455,
+    "mins": 25,
+    "time": "23–30 min drive",
+    "mode": "drive",
+    "price": "$$$",
+    "address": "701 Lucerne Ave, Lake Worth Beach, FL 33460",
+    "phone": "561-385-1347",
+    "yelp": "https://www.yelp.com/biz/rustico-italiano-lake-worth",
+    "photo": "images/spots/rustico.jpg",
+    "desc": "A charming, intimate Italian restaurant with classic pasta and Italian dishes.",
+    "tags": [
+      "datenight"
+    ],
+    "primary": "food",
+    "keywords": "italian restaurant dining dinner pasta date night downtown lake worth restaurants restaurant dining eat"
+  },
+  {
+    "id": "oceano",
+    "name": "Oceano Kitchen",
+    "cat": "food",
+    "cats": [
+      "food",
+      "datenight"
+    ],
+    "lat": 26.616754,
+    "lng": -80.053871,
+    "mins": 26,
+    "time": "24–31 min drive",
+    "mode": "drive",
+    "price": "$$$$",
+    "address": "512 Lucerne Ave, Lake Worth Beach, FL 33460",
+    "phone": "561-400-7418",
+    "yelp": "https://www.yelp.com/biz/oceano-kitchen-lake-worth-beach",
+    "photo": "images/spots/oceano.jpg",
+    "desc": "An independent coastal restaurant with creative, contemporary cuisine. Worth the drive for a special dinner.",
+    "tags": [
+      "datenight"
+    ],
+    "primary": "food",
+    "keywords": "seafood coastal restaurant dining dinner date night downtown lake worth restaurants restaurant dining eat"
+  },
+  {
+    "id": "delicias",
+    "name": "Delicias Cuban Bakery",
+    "cat": "coffee",
+    "cats": [
+      "coffee",
+      "food",
+      "secrets"
+    ],
+    "lat": 26.616255,
+    "lng": -80.203168,
+    "mins": 7,
+    "time": "6–9 min drive",
+    "mode": "drive",
+    "price": "$",
+    "address": "9890 Lake Worth Rd, Wellington, FL 33467",
+    "phone": "561-969-2046",
+    "yelp": "https://www.yelp.com/biz/delicias-cuban-bakery-lake-worth-6",
+    "photo": "images/spots/delicias.jpg",
+    "desc": "A hidden gem for Cuban coffee, cortaditos, café con leche, Cuban sandwiches, empanadas, pastelitos, and fresh juice.",
+    "tags": [
+      "secrets",
+      "family",
+      "secrets"
+    ],
+    "primary": "coffee",
+    "keywords": "cuban bakery coffee sandwich breakfast lunch restaurant restaurants restaurant dining eat"
+  },
+  {
+    "id": "oliveu",
+    "name": "Olive U Mediterranean Grill",
+    "cat": "food",
+    "cats": [
+      "food",
+      "datenight"
+    ],
+    "lat": 26.642225,
+    "lng": -80.204715,
+    "mins": 11,
+    "time": "9–14 min drive",
+    "mode": "drive",
+    "price": "$$",
+    "address": "2535 S State Road 7, Suite 130, Wellington, FL 33414",
+    "phone": "561-500-5010",
+    "yelp": "https://www.yelp.com/biz/olive-u-mediterranean-grill-wellington-2",
+    "photo": "images/spots/oliveu.jpg",
+    "desc": "One of Wellington’s highest-rated restaurants, serving fresh Mediterranean brunch, lunch, and dinner with generous portions.",
+    "tags": [
+      "datenight"
+    ],
+    "primary": "food",
+    "keywords": "mediterranean greek restaurant dining brunch lunch dinner restaurants restaurant dining eat"
+  },
+  {
     "id": "chris",
     "name": "Chris’ Taverna",
     "cat": "food",
@@ -497,31 +700,6 @@
     ],
     "primary": "food",
     "keywords": "italian restaurant dining dinner lunch pizza pasta seafood restaurants restaurant dining eat"
-  },
-  {
-    "id": "emiliano",
-    "name": "Emiliano Italian Greatness",
-    "cat": "food",
-    "cats": [
-      "food",
-      "datenight"
-    ],
-    "lat": 26.618071,
-    "lng": -80.207122,
-    "mins": 8,
-    "time": "6–10 min drive",
-    "mode": "drive",
-    "price": "$$",
-    "address": "4115 S State Road 7, Suite Z, Wellington, FL 33449",
-    "phone": "561-566-7580",
-    "yelp": "https://www.yelp.com/biz/emiliano-italian-wellington",
-    "photo": "images/spots/emiliano.jpg",
-    "desc": "A highly rated neighborhood Italian restaurant just up State Road 7, known for handmade pasta, risotto, and classic Italian favorites.",
-    "tags": [
-      "datenight"
-    ],
-    "primary": "food",
-    "keywords": "italian restaurant dining dinner lunch pizza pasta risotto restaurants restaurant dining eat"
   },
   {
     "id": "kekes",
@@ -595,206 +773,28 @@
     "keywords": "coffee bakery pastries breakfast cafe restaurants restaurant dining eat"
   },
   {
-    "id": "delicias",
-    "name": "Delicias Cuban Bakery",
-    "cat": "coffee",
-    "cats": [
-      "coffee",
-      "food",
-      "secrets"
-    ],
-    "lat": 26.616255,
-    "lng": -80.203168,
-    "mins": 7,
-    "time": "6–9 min drive",
-    "mode": "drive",
-    "price": "$",
-    "address": "9890 Lake Worth Rd, Wellington, FL 33467",
-    "phone": "561-969-2046",
-    "yelp": "https://www.yelp.com/biz/delicias-cuban-bakery-lake-worth-6",
-    "photo": "images/spots/delicias.jpg",
-    "desc": "A hidden gem for Cuban coffee, cortaditos, café con leche, Cuban sandwiches, empanadas, pastelitos, and fresh juice.",
-    "tags": [
-      "secrets",
-      "family",
-      "secrets"
-    ],
-    "primary": "coffee",
-    "keywords": "cuban bakery coffee sandwich breakfast lunch restaurant restaurants restaurant dining eat"
-  },
-  {
-    "id": "dune",
-    "name": "Dune Deck Café",
+    "id": "gabriels",
+    "name": "Gabriel’s Café & Grille",
     "cat": "food",
     "cats": [
       "food"
     ],
-    "lat": 26.585262,
-    "lng": -80.037812,
-    "mins": 26,
-    "time": "24–31 min drive",
+    "lat": 26.672219,
+    "lng": -80.248474,
+    "mins": 18,
+    "time": "16–22 min drive",
     "mode": "drive",
-    "price": "$$",
-    "address": "100 N Ocean Blvd, Lantana, FL 33462",
-    "phone": "561-582-0472",
-    "yelp": "https://www.yelp.com/biz/the-dune-deck-cafe-lantana-2",
-    "photo": "images/spots/dune.jpg",
-    "desc": "Casual beachfront breakfast and seafood right by the ocean, next to Lantana Public Beach.",
+    "price": "$",
+    "address": "12793 W Forest Hill Blvd, Wellington, FL 33414",
+    "phone": "561-793-0675",
+    "yelp": "https://www.yelp.com/biz/gabriels-cafe-and-grille-wellington",
+    "photo": "images/spots/gabriels.jpg",
+    "desc": "A longtime Wellington favorite for omelets, eggs Benedict, pancakes, waffles, and crepes.",
     "tags": [
       "family"
     ],
     "primary": "food",
-    "keywords": "beach seafood breakfast brunch restaurant dining oceanfront restaurants restaurant dining eat"
-  },
-  {
-    "id": "alacruz",
-    "name": "Alacruz Grill – Argentine Steakhouse",
-    "cat": "food",
-    "cats": [
-      "food",
-      "datenight"
-    ],
-    "lat": 26.651703,
-    "lng": -80.235487,
-    "mins": 15,
-    "time": "13–18 min drive",
-    "mode": "drive",
-    "price": "$$$$",
-    "address": "11924 W Forest Hill Blvd, Wellington, FL 33414",
-    "phone": "561-328-0007",
-    "yelp": "https://www.yelp.com/biz/alacruz-grill-argentine-restaurant-wellington-3",
-    "photo": "images/spots/alacruz.jpg",
-    "desc": "Argentine-style open-fire grilling, steaks, empanadas, and a great date-night atmosphere.",
-    "tags": [
-      "datenight"
-    ],
-    "primary": "food",
-    "keywords": "argentinian argentine steakhouse steak restaurant dining dinner date night restaurants restaurant dining eat"
-  },
-  {
-    "id": "kaluz",
-    "name": "Kaluz Restaurant",
-    "cat": "food",
-    "cats": [
-      "food",
-      "datenight"
-    ],
-    "lat": 26.650929,
-    "lng": -80.218279,
-    "mins": 13,
-    "time": "11–16 min drive",
-    "mode": "drive",
-    "price": "$$$",
-    "address": "2025 Wellington Green Dr, Wellington, FL 33414",
-    "phone": "561-784-5500",
-    "yelp": "https://www.yelp.com/biz/kaluz-wellington-wellington",
-    "photo": "images/spots/kaluz.jpg",
-    "desc": "Upscale American dining with seafood, steaks, and cocktails. A great choice for celebrations.",
-    "tags": [
-      "datenight"
-    ],
-    "primary": "food",
-    "keywords": "american seafood steak restaurant dining dinner date night wellington green restaurants restaurant dining eat"
-  },
-  {
-    "id": "oliveu",
-    "name": "Olive U Mediterranean Grill",
-    "cat": "food",
-    "cats": [
-      "food",
-      "datenight"
-    ],
-    "lat": 26.642225,
-    "lng": -80.204715,
-    "mins": 11,
-    "time": "9–14 min drive",
-    "mode": "drive",
-    "price": "$$",
-    "address": "2535 S State Road 7, Suite 130, Wellington, FL 33414",
-    "phone": "561-500-5010",
-    "yelp": "https://www.yelp.com/biz/olive-u-mediterranean-grill-wellington-2",
-    "photo": "images/spots/oliveu.jpg",
-    "desc": "One of Wellington’s highest-rated restaurants, serving fresh Mediterranean brunch, lunch, and dinner with generous portions.",
-    "tags": [
-      "datenight"
-    ],
-    "primary": "food",
-    "keywords": "mediterranean greek restaurant dining brunch lunch dinner restaurants restaurant dining eat"
-  },
-  {
-    "id": "oceano",
-    "name": "Oceano Kitchen",
-    "cat": "food",
-    "cats": [
-      "food",
-      "datenight"
-    ],
-    "lat": 26.616754,
-    "lng": -80.053871,
-    "mins": 26,
-    "time": "24–31 min drive",
-    "mode": "drive",
-    "price": "$$$$",
-    "address": "512 Lucerne Ave, Lake Worth Beach, FL 33460",
-    "phone": "561-400-7418",
-    "yelp": "https://www.yelp.com/biz/oceano-kitchen-lake-worth-beach",
-    "photo": "images/spots/oceano.jpg",
-    "desc": "An independent coastal restaurant with creative, contemporary cuisine. Worth the drive for a special dinner.",
-    "tags": [
-      "datenight"
-    ],
-    "primary": "food",
-    "keywords": "seafood coastal restaurant dining dinner date night downtown lake worth restaurants restaurant dining eat"
-  },
-  {
-    "id": "rustico",
-    "name": "Rustico Italiano",
-    "cat": "food",
-    "cats": [
-      "food",
-      "datenight"
-    ],
-    "lat": 26.616456,
-    "lng": -80.055455,
-    "mins": 25,
-    "time": "23–30 min drive",
-    "mode": "drive",
-    "price": "$$$",
-    "address": "701 Lucerne Ave, Lake Worth Beach, FL 33460",
-    "phone": "561-385-1347",
-    "yelp": "https://www.yelp.com/biz/rustico-italiano-lake-worth",
-    "photo": "images/spots/rustico.jpg",
-    "desc": "A charming, intimate Italian restaurant with classic pasta and Italian dishes.",
-    "tags": [
-      "datenight"
-    ],
-    "primary": "food",
-    "keywords": "italian restaurant dining dinner pasta date night downtown lake worth restaurants restaurant dining eat"
-  },
-  {
-    "id": "devine",
-    "name": "DeVine Bistro",
-    "cat": "food",
-    "cats": [
-      "food",
-      "datenight"
-    ],
-    "lat": 26.644783,
-    "lng": -80.204788,
-    "mins": 10,
-    "time": "9–13 min drive",
-    "mode": "drive",
-    "price": "$$",
-    "address": "2465 S State Road 7, Wellington, FL 33414",
-    "phone": "561-204-5432",
-    "yelp": "https://www.yelp.com/biz/devine-bistro-wellington",
-    "photo": "images/spots/devine.jpg",
-    "desc": "A neighborhood bistro with an intimate atmosphere, creative dishes, and a relaxed evening vibe.",
-    "tags": [
-      "datenight"
-    ],
-    "primary": "food",
-    "keywords": "bistro restaurant dining dinner date night restaurants restaurant dining eat"
+    "keywords": "breakfast brunch omelets crepes restaurant dining cafe restaurants restaurant dining eat"
   },
   {
     "id": "kontiki",
@@ -822,28 +822,28 @@
     "keywords": "sushi thai raw bar wine cocktails restaurant dining dinner date night restaurants restaurant dining eat"
   },
   {
-    "id": "gabriels",
-    "name": "Gabriel’s Café & Grille",
+    "id": "dune",
+    "name": "Dune Deck Café",
     "cat": "food",
     "cats": [
       "food"
     ],
-    "lat": 26.672219,
-    "lng": -80.248474,
-    "mins": 18,
-    "time": "16–22 min drive",
+    "lat": 26.585262,
+    "lng": -80.037812,
+    "mins": 26,
+    "time": "24–31 min drive",
     "mode": "drive",
-    "price": "$",
-    "address": "12793 W Forest Hill Blvd, Wellington, FL 33414",
-    "phone": "561-793-0675",
-    "yelp": "https://www.yelp.com/biz/gabriels-cafe-and-grille-wellington",
-    "photo": "images/spots/gabriels.jpg",
-    "desc": "A longtime Wellington favorite for omelets, eggs Benedict, pancakes, waffles, and crepes.",
+    "price": "$$",
+    "address": "100 N Ocean Blvd, Lantana, FL 33462",
+    "phone": "561-582-0472",
+    "yelp": "https://www.yelp.com/biz/the-dune-deck-cafe-lantana-2",
+    "photo": "images/spots/dune.jpg",
+    "desc": "Casual beachfront breakfast and seafood right by the ocean, next to Lantana Public Beach.",
     "tags": [
       "family"
     ],
     "primary": "food",
-    "keywords": "breakfast brunch omelets crepes restaurant dining cafe restaurants restaurant dining eat"
+    "keywords": "beach seafood breakfast brunch restaurant dining oceanfront restaurants restaurant dining eat"
   },
   {
     "id": "antojada",
