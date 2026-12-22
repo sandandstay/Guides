@@ -257,7 +257,9 @@
         '<details class="fc-seasonal-drawer" id="fcSeasonalDrawer"><summary class="fc-seasonal-sum"><span>Seasonal Guide &amp; Winter Closures</span><small>What’s open &amp; seasonal windows</small></summary><div id="fcSeasonalDrawerBody" class="fc-seasonal-body"></div></details>' +
       '</div>' +
       '<div class="fc-visit-picks" id="fcVisitPicks"></div>';
-    anchor.parentNode.insertBefore(root, anchor);
+    /* v17: season picker sits directly UNDER the locked map preview */
+    if (anchor.id === "app") anchor.insertAdjacentElement("afterend", root);
+    else anchor.parentNode.insertBefore(root, anchor);
     if (window.FC2 && window.FC2.renderHaps) window.FC2.renderHaps();
 
     root.addEventListener("click", function (e) {
@@ -398,6 +400,8 @@
     var alts = document.querySelector(".pp-winter-alts");
     var stops = document.getElementById("stops");
     if (!alts || !stops) return;
+    if (window.FC_COFFEE_CRAWL_ACTIVE && window.FC_COFFEE_CRAWL_ACTIVE()) { alts.hidden = true; return; }
+    alts.hidden = false;
     var winterish = active() && crawlOpenCount() <= 2;
     alts.classList.toggle("fc-alts-prominent", winterish);
     if (winterish) {
@@ -427,15 +431,21 @@
   function scopeOpen(months) { if (!active()) return true; var ms = monthsInScope(); return ms.some(function (m) { return months.indexOf(m) >= 0; }); }
   function seasonalSections() {
     var on = active(), hide = on && !state.showClosed;
-    var crawlOff = on && !passportVisible();
+    var crawlOff = on && !passportVisible() && !(window.FC_COFFEE_CRAWL_ACTIVE && window.FC_COFFEE_CRAWL_ACTIVE());
     var strip = document.getElementById("sec-passport-strip");
     if (strip) {
       strip.classList.toggle("fc-crawl-offseason", crawlOff);
       var k = strip.querySelector(".ps-kicker"), sub = strip.querySelector(".ps-sub"), btn = strip.querySelector(".ps-btn");
-      if (!strip.dataset.origKicker && k) { strip.dataset.origKicker = k.textContent; strip.dataset.origSub = sub ? sub.textContent : ""; strip.dataset.origBtn = btn ? btn.textContent : ""; }
+      if (!strip.dataset.origKicker && k && !/Coffee Crawl|Cozy Season/.test(k.textContent)) { strip.dataset.origKicker = k.textContent; strip.dataset.origSub = sub ? sub.textContent : ""; strip.dataset.origBtn = btn ? btn.textContent : ""; }
       if (k) k.textContent = crawlOff ? "Seasonal stands closed in " + label() : strip.dataset.origKicker;
       if (sub) sub.textContent = crawlOff ? "The Ice Cream Crawl runs May through late September. For ice cream now, try our winter-friendly picks: Mama Bears Coffee & Gelato and Niagara Creamery." : strip.dataset.origSub;
       if (btn) btn.textContent = crawlOff ? "See Winter Ice Cream Picks" : strip.dataset.origBtn;
+      if (window.FC_COFFEE_CRAWL_ACTIVE && window.FC_COFFEE_CRAWL_ACTIVE()) {
+        if (k) k.textContent = "October – April · Cozy Season";
+        var t17 = strip.querySelector(".ps-title"); if (t17) t17.textContent = "Lake Erie Coffee Crawl Passport";
+        if (sub) sub.textContent = "Collect 5 stamps at year-round coffee shops, starting with Mama Bears on Main Street in Girard and continuing to four Erie coffee shops.";
+        if (btn) btn.textContent = "Open Passport";
+      }
     }
     document.querySelectorAll("#fcSeasonalDrawerBody article.hap, #sec-happenings article.hap").forEach(function (a) {
       var h = a.querySelector("h3"); var title = h ? h.textContent : "";

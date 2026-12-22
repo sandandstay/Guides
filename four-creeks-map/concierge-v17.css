@@ -1,0 +1,69 @@
+/* ==========================================================================
+   Four Creeks Retreat · v17 · Sand and Stay
+   Bigger logo · season picker under the map · clean address line
+   ========================================================================== */
+
+/* ---------- Bigger Sand and Stay logo ---------- */
+body.calm-guide #calmHead .calm-top-brand img {
+  height: 92px !important;
+  max-height: none !important;
+  width: auto !important;
+}
+@media (min-width: 760px) {
+  body.calm-guide #calmHead .calm-top-brand img { height: 108px !important; }
+}
+@media (max-width: 359px) {
+  body.calm-guide #calmHead .calm-top-brand img { height: 88px !important; }
+}
+
+/* Phones: logo centered on its own row, the two pills centered neatly below */
+@media (max-width: 759px) {
+  body.calm-guide #calmHead .calm-top-row {
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 14px !important;
+    margin-bottom: 16px !important;
+  }
+  body.calm-guide #calmHead .calm-top-brand { justify-content: center; }
+  body.calm-guide #calmHead .calm-top-right {
+    flex-direction: row !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 8px !important;
+  }
+  body.calm-guide #calmHead .calm-eyebrow,
+  body.calm-guide #calmHead .calm-title,
+  body.calm-guide #calmHead .calm-tagline,
+  body.calm-guide #calmHead .calm-sub { text-align: center; }
+  body.calm-guide #calmHead .calm-tagline { margin-left: auto; margin-right: auto; }
+}
+
+/* Desktop: big logo left, pills aligned right and vertically centered */
+@media (min-width: 760px) {
+  body.calm-guide #calmHead .calm-top-row {
+    align-items: center !important;
+    margin-bottom: 18px !important;
+  }
+}
+
+/* ---------- Clean address line (no Home Base details block) ---------- */
+body.calm-guide #calmHead .v17-address {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  font-size: 13px;
+  color: var(--v15-muted, #5A6B70);
+  letter-spacing: 0.01em;
+}
+@media (max-width: 759px) {
+  body.calm-guide #calmHead .v17-address { display: flex; justify-content: center; text-align: center; }
+}
+
+/* ---------- Map first, then season picker ---------- */
+body.calm-guide #app { margin-top: 6px !important; margin-bottom: 14px !important; }
+body.calm-guide #fcVisit { margin-top: 0 !important; margin-bottom: 16px !important; }

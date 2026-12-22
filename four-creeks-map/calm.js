@@ -557,6 +557,12 @@
     if (k === "book") return;
     if (k === "guide") { if (filtering()) resetFilters(); showGuide(); window.scrollTo({ top: 0, behavior: "smooth" }); }
     if (k === "map") { showMap(); }
+    if (k === "happenings") {
+      if (filtering()) resetFilters();
+      if (mode !== "guide") showGuide();
+      const ev = $("sec-events");
+      if (ev) setTimeout(() => ev.scrollIntoView({ behavior: "smooth", block: "start" }), mode === "guide" ? 0 : 80);
+    }
     if (k === "plans") { if (filtering()) resetFilters(); showGuide("plan"); }
     if (k === "saved") { if (filtering()) resetFilters(); showGuide("saved"); }
     if (k === "surprise") openPicker();
@@ -599,7 +605,9 @@
     const plan = $("plan"), saved = $("saved");
     const mid = window.scrollY + window.innerHeight * 0.45;
     let cur = "guide";
+    const happen = $("sec-events");
     if (saved && saved.offsetTop <= mid && !saved.closest("[hidden]")) cur = "saved";
+    else if (happen && !happen.closest("[hidden]") && happen.getBoundingClientRect().top + window.scrollY <= mid && happen.getBoundingClientRect().bottom + window.scrollY > mid) cur = "happenings";
     else if (plan && plan.offsetTop <= mid && !plan.closest("[hidden]")) cur = "plans";
     bottomItems.forEach(b => b.classList.toggle("active", b.dataset.cb === cur));
   }
