@@ -100,7 +100,7 @@
     const blob = searchBlob(s);
     return q.split(/\s+/).every(tok => blob.includes(tok));
   }
-  const inView = s => inCat(s, activeCat) && matchesSearch(s);
+  const inView = s => inCat(s, activeCat) && matchesSearch(s) && (window.FC_VISIT ? window.FC_VISIT.visible(s) : true);
   const filtered = () => SPOTS.filter(inView);
 
   /* ---------- map ---------- */
@@ -257,7 +257,7 @@
   const chipsEl = document.getElementById("chips");
   function renderChips() {
     chipsEl.innerHTML = CATS.map(c => {
-      const n = SPOTS.filter(s => inCat(s, c.id)).length;
+      const n = SPOTS.filter(s => inCat(s, c.id) && (window.FC_VISIT ? window.FC_VISIT.visible(s) : true)).length;
       const color = c.id === "all" ? "#B59150" : (META[c.id] || { color: '#1B3B52', label: c.label, icon: 'pin' }).color;
       return '<button class="chip' + (c.id === activeCat ? ' active' : '') + (c.id === "golf" ? ' golf-chip' : '') + '" data-cat="' + c.id + '" role="tab" aria-selected="' + (c.id === activeCat) + '" style="--c:' + color + '"><span class="dot"></span>' + esc(c.label) + '<span class="cnt">' + n + '</span></button>';
     }).join("");

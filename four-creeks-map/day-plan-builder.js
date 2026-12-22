@@ -471,7 +471,7 @@
   let pickQ = "", pickCat = "all", pickSlot = "any";
   function pickListHtml() {
     const q = normQ(pickQ).trim().split(/\s+/).filter(Boolean);
-    const list = SPOTS.filter(s => inPickCat(s, pickCat)).filter(s => {
+    const list = SPOTS.filter(s => inPickCat(s, pickCat) && (window.FC_VISIT ? window.FC_VISIT.visible(s) : true)).filter(s => {
       if (!q.length) return true;
       const blob = normQ([s.name, s.short, s.desc, (s.cats || []).join(" "), (s.tags || []).join(" "), s.address].join(" "));
       return q.every(t => blob.includes(t));

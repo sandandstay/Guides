@@ -18,6 +18,7 @@
 
   const normQ = t => String(t == null ? "" : t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   const GROCERY_IDS = ["gianteagle", "walmart", "westside", "godfrey", "dollargeneral", "countryfair", "dollartree"];
+  const seasonOk = s => (window.FC_VISIT ? window.FC_VISIT.visible(s) : true);
   function inCat(s, c) {
     const tags = s.tags || [];
     if (c === "all") return true;
@@ -63,7 +64,7 @@
   const EXTRA_CAT_LABELS = { grocery: "Grocery Stores & Markets", kids: "Kid-Friendly Activities" };
   function renderCats() {
     catsEl.innerHTML = CHIP_CATS.map(c => {
-      const n = SPOTS.filter(s => inCat(s, c.id)).length;
+      const n = SPOTS.filter(s => inCat(s, c.id) && seasonOk(s)).length;
       return '<button type="button" class="calm-cat' + (c.id === cat ? " active" : "") + '" role="tab" aria-selected="' + (c.id === cat) + '" data-calm-cat="' + c.id + '">' +
         esc(c.label) + '<span class="n">' + n + "</span></button>";
     }).join("");
@@ -99,7 +100,7 @@
     if (guideMain) guideMain.hidden = on;
     const nav = $("guideNav"); if (nav) nav.hidden = on;
     if (!on) { results.innerHTML = ""; return; }
-    let list = SPOTS.filter(s => inCat(s, cat) && matches(s));
+    let list = SPOTS.filter(s => inCat(s, cat) && matches(s) && seasonOk(s));
     // v6: in Restaurants, spots with a verified Book a Reservation link come first (stable within each group)
     if (cat === "restaurants") list = list.filter(s => RESERVATIONS[s.id]).concat(list.filter(s => !RESERVATIONS[s.id]));
     if (cat === "winter") list = list.filter(s => (s.tags || []).includes("winter")).concat(list.filter(s => !(s.tags || []).includes("winter")));
@@ -404,22 +405,22 @@
   const VIBES = [
     { id: "restaurant", label: "Restaurant", short: "Restaurant", roll: "Restaurant", desc: "Girard diners, Italian comfort food, coffee & Erie waterfront", tone: "teal",
       icon: '<path d="M7 3v7a2 2 0 0 0 4 0V3M9 10v11"/><path d="M16.5 3c-1.4 1.2-2 3-2 5.5 0 1.7.7 2.7 2 3V21"/>',
-      pool: () => SPOTS.filter(s => hasCat(s, "food")) },
+      pool: () => SPOTS.filter(seasonOk).filter(s => hasCat(s, "food")) },
     { id: "family", label: "Family Activity", short: "Family Activity", roll: "Family", desc: "Beaches, pool, coasters, ice cream, tubing & kid favorites", tone: "teal",
       icon: '<circle cx="12" cy="12" r="8.5"/><path d="M8.8 13.5a3.6 3.6 0 0 0 6.4 0"/><circle cx="9.3" cy="10" r=".9"/><circle cx="14.7" cy="10" r=".9"/>',
-      pool: () => SPOTS.filter(s => isKidSpot(s)) },
+      pool: () => SPOTS.filter(seasonOk).filter(s => isKidSpot(s)) },
     { id: "outdoors", label: "Outdoor Adventure", short: "Outdoor Adventure", roll: "Outdoor", desc: "Presque Isle, Lake Erie bluffs, Steelhead creeks & winter trails", tone: "teal",
       icon: '<circle cx="12" cy="8" r="3.2"/><path d="M3 17.5c2-1.4 4-1.4 6 0s4 1.4 6 0 4-1.4 6 0M3 21c2-1.4 4-1.4 6 0s4 1.4 6 0 4-1.4 6 0"/>',
-      pool: () => SPOTS.filter(s => (hasCat(s, "parks") || hasCat(s, "fishing") || hasTag(s, "outdoors") || hasTag(s, "w-hike") || hasTag(s, "w-tubing") || hasTag(s, "w-sled")) && !hasCat(s, "emergency")) },
+      pool: () => SPOTS.filter(seasonOk).filter(s => (hasCat(s, "parks") || hasCat(s, "fishing") || hasTag(s, "outdoors") || hasTag(s, "w-hike") || hasTag(s, "w-tubing") || hasTag(s, "w-sled")) && !hasCat(s, "emergency")) },
     { id: "attraction", label: "Nearby Attraction", short: "Nearby Attraction", roll: "Attraction", desc: "Museums, wineries, Waldameer, Erie Otters & iconic Erie stops", tone: "coral",
       icon: '<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',
-      pool: () => SPOTS.filter(s => ATTRACTION_IDS.includes(s.id)) },
+      pool: () => SPOTS.filter(seasonOk).filter(s => ATTRACTION_IDS.includes(s.id)) },
     { id: "rainy", label: "Rainy Day Activity", short: "Rainy Day", roll: "Rainy Day", desc: "Cozy indoor spots, museums, markets, bowling & tasting rooms", tone: "teal",
       icon: '<path d="M7 16a4 4 0 0 1-.8-7.9A5.5 5.5 0 0 1 17 9a3.5 3.5 0 0 1 .5 7H7z"/><path d="M9 19l-1 2M13 19l-1 2M17 19l-1 2"/>',
-      pool: () => SPOTS.filter(s => hasTag(s, "rainy") || hasTag(s, "w-indoor") || RAINY_IDS.includes(s.id)) },
+      pool: () => SPOTS.filter(seasonOk).filter(s => hasTag(s, "rainy") || hasTag(s, "w-indoor") || RAINY_IDS.includes(s.id)) },
     { id: "date", label: "Date Night", short: "Date Night", roll: "Date Night", desc: "Rooftop dining, Lake Erie sunsets, wineries & cozy evenings", tone: "coral",
       icon: '<path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 7.8 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.3 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/>',
-      pool: () => SPOTS.filter(s => DATE_IDS.includes(s.id) || DATE_EXTRA_IDS.includes(s.id) || SUNSET_IDS.includes(s.id) || hasTag(s, "w-date")) }
+      pool: () => SPOTS.filter(seasonOk).filter(s => DATE_IDS.includes(s.id) || DATE_EXTRA_IDS.includes(s.id) || SUNSET_IDS.includes(s.id) || hasTag(s, "w-date")) }
   ];
   const vibeById = id => VIBES.find(v => v.id === id);
 
