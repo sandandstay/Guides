@@ -332,3 +332,95 @@ button { font: inherit; }
 }
 
 .lg-card .btn { white-space: nowrap; padding-left: 16px; padding-right: 16px; }
+
+/* ============================================================
+   House Manual header polish: slim single-row boutique header
+   ============================================================ */
+:root { --topbar-h: 58px; }
+.topbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  height: calc(58px + var(--sat)); padding: var(--sat) 18px 0;
+  background: rgba(27,42,61,.72);
+  -webkit-backdrop-filter: blur(12px) saturate(1.15); backdrop-filter: blur(12px) saturate(1.15);
+  border-bottom: 1px solid rgba(255,255,255,.08);
+  box-shadow: 0 1px 0 rgba(0,0,0,.04);
+}
+.topbar .brand { flex: 1 1 auto; min-width: 0; margin: 0; padding: 0; max-width: none; gap: 11px; }
+.topbar .brand img { width: 38px; }
+.topbar .brand-txt { min-width: 0; }
+.topbar .brand-txt b { font-size: 17px; letter-spacing: .2px; white-space: nowrap; }
+.topbar .brand-txt small { font-size: 9px; letter-spacing: .2em; margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.topbar .jump { flex: 0 0 auto; display: flex; align-items: center; gap: 8px; margin: 0; padding: 0; max-width: none; overflow: visible; flex-wrap: nowrap; }
+.topbar .jump a { white-space: nowrap; }
+
+/* Local Guide: one refined accent pill */
+.topbar .jump a.jump-ext {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 11.5px; font-weight: 600; letter-spacing: .06em;
+  padding: 7px 14px; border-radius: 999px;
+  color: #F3E6C8; border: 1px solid rgba(201,177,132,.6);
+  background: rgba(201,177,132,.12);
+  transition: background .2s, border-color .2s, color .2s;
+}
+.topbar .jump a.jump-ext:hover, .topbar .jump a.jump-ext:focus-visible { background: rgba(201,177,132,.26); border-color: rgba(201,177,132,.9); color: #fff; }
+
+/* Mobile & small tablets: only brand + Local Guide; bottom tab bar handles the rest */
+@media (max-width: 767.98px) {
+  .topbar .jump a[data-jump] { display: none; }
+  .bottomnav { display: grid; }
+  body { padding-bottom: calc(64px + var(--sab)); }
+}
+@media (max-width: 359px) {
+  .topbar { padding-left: 14px; padding-right: 14px; gap: 8px; }
+  .topbar .brand img { width: 32px; }
+  .topbar .brand-txt b { font-size: 16px; }
+  .topbar .jump a.jump-ext { padding: 6px 11px; font-size: 11px; }
+}
+
+/* Desktop: minimal borderless text links + accent Local Guide pill on the far right */
+@media (min-width: 768px) {
+  .topbar { padding-left: max(32px, calc((100% - 1120px) / 2)); padding-right: max(32px, calc((100% - 1120px) / 2)); gap: 28px; }
+  .topbar .brand img { width: 42px; }
+  .topbar .brand-txt b { font-size: 18px; }
+  .topbar .jump { gap: 6px; }
+  .topbar .jump a[data-jump] {
+    position: relative; border: 0; background: transparent; border-radius: 0;
+    padding: 8px 12px; font-size: 12.5px; font-weight: 500; letter-spacing: .04em;
+    color: rgba(244,239,230,.78); transition: color .2s;
+  }
+  .topbar .jump a[data-jump]::after {
+    content: ""; position: absolute; left: 12px; right: 12px; bottom: 2px; height: 1px;
+    background: var(--gold-soft); transform: scaleX(0); transform-origin: center; transition: transform .22s ease;
+  }
+  .topbar .jump a[data-jump]:hover, .topbar .jump a[data-jump]:focus-visible { background: transparent; color: #fff; }
+  .topbar .jump a[data-jump]:hover::after { transform: scaleX(.5); opacity: .6; }
+  .topbar .jump a[data-jump].active { background: transparent; color: #fff; }
+  .topbar .jump a[data-jump].active::after { transform: scaleX(1); opacity: 1; }
+  .topbar .jump a.jump-ext { margin-left: 14px; padding: 8px 16px; font-size: 12px; }
+}
+
+/* Hero: balanced breathing room above the mobile tab bar */
+.hero { height: min(80svh, 720px); }
+.hero-body { padding-bottom: 50px; }
+.hero-cta { gap: 12px; margin-top: 22px; }
+.hero-cta .btn { min-width: 132px; padding: 12px 22px; }
+.hero-cta .btn-gold { background: linear-gradient(180deg, #B39560, #A68952); }
+.hero-cta .btn-ghost { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.5); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+@media (min-width: 680px) { .hero { height: min(78vh, 700px); } }
+@media (max-height: 700px) and (max-width: 767.98px) { .hero-body { padding-bottom: 44px; } }
+/* Keep the full property subtitle visible on narrow phones */
+@media (max-width: 430px) {
+  .topbar { gap: 10px; }
+  .topbar .brand { gap: 9px; }
+  .topbar .brand img { width: 34px; }
+  .topbar .brand-txt small { font-size: 8.5px; letter-spacing: .06em; }
+  .topbar .jump a.jump-ext { padding: 7px 12px; }
+}
+@media (max-width: 359px) {
+  .topbar { padding-left: 12px; padding-right: 12px; gap: 8px; }
+  .topbar .brand { gap: 7px; }
+  .topbar .brand img { width: 28px; }
+  .topbar .brand-txt b { font-size: 15.5px; }
+  .topbar .brand-txt small { font-size: 8px; letter-spacing: .03em; }
+  .topbar .jump a.jump-ext { padding: 6px 10px; font-size: 10.5px; }
+}
