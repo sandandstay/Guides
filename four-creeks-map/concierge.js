@@ -134,8 +134,8 @@
     const el = $("sec-dateplans");
     if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
   });
-  if ($("qaGolf")) $("qaGolf").addEventListener("click", () => {
-    const el = $("sec-golf");
+  if ($("qaWinter")) $("qaWinter").addEventListener("click", () => {
+    const el = $("sec-winter");
     if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
   });
   if ($("qaSecrets")) $("qaSecrets").addEventListener("click", () => {

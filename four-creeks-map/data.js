@@ -112,7 +112,10 @@
     "mode": "drive",
     "desc": "Chef-inspired seafood, steaks, and pasta on the eighth floor of the Hampton Inn & Suites on Erie’s Bayfront, with views of Presque Isle Bay and the U.S. Brig Niagara. Reservations recommended.",
     "note": "Special occasion & date night",
-    "photo": "images/olivers-rooftop.jpg"
+    "photo": "images/olivers-rooftop.jpg",
+    "season": "Open Year-Round",
+    "when": "Open year-round (indoor waterfront dining; rooftop seasonal)",
+    "hours": "Sun 10 AM–10 PM · Mon–Thu 11 AM–10 PM · Fri–Sat 11 AM–11 PM · Closed Thanksgiving & Christmas Day"
   },
   {
     "id": "fullcircle",
@@ -131,7 +134,10 @@
     "mode": "walk",
     "desc": "Just a few doors down from the house — a family-owned winery, wine bar, and wine store in a historic building in the heart of Girard.",
     "photo": "images/full-circle-winery.jpg",
-    "highlight": "Just a few doors down"
+    "highlight": "Just a few doors down",
+    "season": "Open Year-Round",
+    "when": "Open year-round (cozy indoor tasting room)",
+    "hours": "Thu–Fri 4–9 PM · Closed Sat–Wed · Check social media for seasonal hour updates"
   },
   {
     "id": "pool",
@@ -151,7 +157,10 @@
     "note": "Summer season · early June through late August (2026: June 7 – August 22) · public swim 1–7 PM, adult swim 7–8 PM",
     "photo": "images/girard-pool.jpg",
     "photo2": "images/girard-borough-park.jpg",
-    "photo2cap": "Girard Borough Park"
+    "photo2cap": "Girard Borough Park",
+    "season": "Pool: Summer Only (Jun–Aug) · Park: Year-Round",
+    "when": "Municipal Pool: summer only, early June – late August (closed fall & winter) · Girard Borough Park grounds: open year-round",
+    "hours": "Pool public swim 1–7 PM · Adult swim 7–8 PM (summer season only)"
   },
   {
     "id": "gianteagle",
@@ -169,7 +178,10 @@
     "mode": "drive",
     "desc": "The closest full grocery store, with a pharmacy.",
     "note": "Prefer groceries waiting for you? Instacart delivers from local stores to the home.",
-    "egroup": "grocery"
+    "egroup": "grocery",
+    "season": "Open Year-Round",
+    "when": "Open year-round",
+    "hours": "Store daily 7 AM–9 PM · Pharmacy Mon–Fri 9 AM–8 PM, Sat 9 AM–6 PM, Sun 9 AM–5 PM"
   },
   {
     "id": "pharmacy",
@@ -189,7 +201,10 @@
     "mode": "walk",
     "desc": "The local neighborhood pharmacy, a short stroll west along Main Street.",
     "note": "Pharmacy hours can differ from store hours, so please call before making a special trip.",
-    "egroup": "pharmacy"
+    "egroup": "pharmacy",
+    "season": "Open Year-Round",
+    "when": "Open year-round",
+    "hours": "Mon–Fri 9 AM–5 PM · Sat 9 AM–1 PM · Sun closed"
   },
   {
     "id": "cork",
@@ -208,7 +223,10 @@
     "mode": "drive",
     "desc": "A contemporary American restaurant and wine bar on Erie’s west side.",
     "note": "Special occasion & date night",
-    "photo": "images/cork-1794.jpg"
+    "photo": "images/cork-1794.jpg",
+    "season": "Open Year-Round",
+    "when": "Open year-round",
+    "hours": "Mon–Thu 11 AM–9 PM · Fri 11 AM–10 PM · Sat 10 AM–10 PM · Sun 10 AM–8 PM"
   },
   {
     "id": "mike",
@@ -227,7 +245,10 @@
     "time": "1-minute walk",
     "mode": "walk",
     "desc": "A mom-and-pop Italian spot just a few doors down, with homemade sauces, pizza, pasta, and subs. Breakfast, lunch, and dinner; takeout and delivery.",
-    "photo": "images/mike-n-dangelos.jpg"
+    "photo": "images/mike-n-dangelos.jpg",
+    "season": "Open Year-Round",
+    "when": "Open year-round",
+    "hours": "Mon–Thu 11 AM–7:30 PM · Fri 11 AM–8:30 PM · Sat 12–8:30 PM · Sun closed"
   },
   {
     "id": "elkbridge",
@@ -244,7 +265,10 @@
     "time": "12-minute walk",
     "mode": "walk",
     "desc": "One of Pennsylvania’s best-known steelhead streams, and a lovely spot for a walk along the water. From the house, head west on Main Street to where West Main Street crosses the creek.",
-    "note": "Steelhead Oct–Apr · Smallmouth bass Apr–May. Stick to public access corridors and obey all posted private property signs."
+    "note": "Steelhead Oct–Apr · Smallmouth bass Apr–May. Stick to public access corridors and obey all posted private property signs.",
+    "season": "Open Year-Round · Steelhead Oct–Apr",
+    "when": "Public creek access open year-round · Fall & winter Steelhead Run typically October – April",
+    "hours": "Outdoor public access; daylight hours — respect posted private property boundaries"
   },
   {
     "id": "waterworks",
@@ -262,7 +286,10 @@
     "time": "20-minute walk",
     "mode": "walk",
     "desc": "A 1.75-mile natural trail along Elk Creek for hiking, fishing, and bird watching, starting at Waterworks Park, which also has a children’s fishing pond and a picnic pavilion.",
-    "note": "About a 3-minute drive · free public parking on site · ADA-accessible children’s & handicapped fishing pond with pier."
+    "note": "About a 3-minute drive · free public parking on site · ADA-accessible children’s & handicapped fishing pond with pier.",
+    "season": "Open Year-Round · Steelhead & Sledding",
+    "when": "Park & Elk Creek trail open year-round · Steelhead Run Oct–Apr · Sledding when snow allows",
+    "hours": "Public park & trail; open daily"
   },
   {
     "id": "dinor",
@@ -281,7 +308,10 @@
     "time": "5-minute walk",
     "mode": "walk",
     "desc": "A classic Girard diner with roots going back to 1913, known for breakfast, broasted chicken, homemade soups, and pies.",
-    "photo": "images/girard-dinor.jpg"
+    "photo": "images/girard-dinor.jpg",
+    "season": "Open Year-Round",
+    "when": "Open year-round",
+    "hours": "Mon & Wed–Fri 8 AM–2:30 PM · Sat–Sun 7:30 AM–2:30 PM · Tue closed"
   },
   {
     "id": "mamabears",
@@ -301,7 +331,10 @@
     "time": "5-minute walk",
     "mode": "walk",
     "desc": "A cozy neighborhood coffee shop with espresso drinks and house gelato — and the first stop on the Four Creeks Ice Cream Crawl.",
-    "photo": "images/mama-bears.jpg"
+    "photo": "images/mama-bears.jpg",
+    "season": "Open Year-Round · Weekdays",
+    "when": "Open year-round (coffee & gelato), weekdays — great winter ice cream pick when seasonal stands close",
+    "hours": "Mon–Fri 8:30 AM–2:30 PM, plus Fri 4–6 PM · Occasional Bonus Saturdays on Facebook · Closed Sun"
   },
   {
     "id": "timhortons",
@@ -318,7 +351,10 @@
     "lng": -80.3079039,
     "time": "2-minute drive",
     "mode": "drive",
-    "desc": "A quick coffee and breakfast run, just a 2-minute drive east on Main Street."
+    "desc": "A quick coffee and breakfast run, just a 2-minute drive east on Main Street.",
+    "season": "Open Year-Round",
+    "when": "Open year-round",
+    "hours": "Daily 5:30 AM–7 PM (dine-in & drive-thru)"
   },
   {
     "id": "cakery",
@@ -336,7 +372,10 @@
     "time": "7-minute drive",
     "mode": "drive",
     "desc": "A family-owned Fairview bakery and cafe serving breakfast, lunch, dinner, fresh pastries, desserts, and coffee. Closed Sundays.",
-    "photo": "images/main-street-cakery.jpg"
+    "photo": "images/main-street-cakery.jpg",
+    "season": "Open Year-Round",
+    "when": "Open year-round",
+    "hours": "Mon–Sat 7 AM–8 PM · Sun closed"
   },
   {
     "id": "westside",
@@ -354,7 +393,10 @@
     "time": "20-minute drive",
     "mode": "drive",
     "desc": "A year-round indoor marketplace in Millcreek with local farmers and vendors: Mediterranean, American, and deli dishes, plus a bakery, gifts, and local products. Also great for local produce and specialty goods.",
-    "photo": "images/westside-market.jpg"
+    "photo": "images/westside-market.jpg",
+    "season": "Open Year-Round (Indoor)",
+    "when": "Open year-round (indoor marketplace)",
+    "hours": "Wed–Fri 9 AM–6 PM · Sat 9 AM–2 PM · Sun–Mon closed · Check for winter Tuesday hours"
   },
   {
     "id": "godfrey",
@@ -372,7 +414,10 @@
     "mode": "drive",
     "desc": "A charming country farm market serving Penn State Berkey Creamery ice cream alongside local produce. Ice Cream Crawl stop #2.",
     "note": "Seasonal hours — many stands close for the winter, so check before you go.",
-    "photo": "images/godfrey-run.jpg"
+    "photo": "images/godfrey-run.jpg",
+    "season": "Seasonal · Closes Jan–May (Mem Day–New Year’s)",
+    "when": "Seasonal farm market: Memorial Day weekend through New Year’s · Closed January until Memorial Day weekend",
+    "hours": "In season: Mon–Wed 10 AM–8 PM · Thu–Sat 10 AM–9 PM · Sun 10 AM–5 PM"
   },
   {
     "id": "castle",
@@ -390,7 +435,10 @@
     "mode": "drive",
     "desc": "A classic summer ice cream stand on West Lake Road with a mini golf course — now Zim’s Summer Spot. Ice Cream Crawl stop #3.",
     "note": "Seasonal hours — many stands close for the winter, so check before you go.",
-    "photo": "images/castle-zims.jpg"
+    "photo": "images/castle-zims.jpg",
+    "season": "Seasonal · Closes for Winter (May–Early Oct)",
+    "when": "Seasonal ice cream & mini golf (now Zim’s Summer Spot): early May to early October · Closed for the winter",
+    "hours": "Summer hours vary by day & weather — check Zim’s Summer Spot before going"
   },
   {
     "id": "creamland",
@@ -409,7 +457,10 @@
     "mode": "drive",
     "desc": "A beloved Erie drive-in for twist cones, flurries, hot fudge sundaes, and parfaits. Ice Cream Crawl stop #4.",
     "note": "Seasonal hours — many stands close for the winter, so check before you go.",
-    "photo": "images/creamland.jpg"
+    "photo": "images/creamland.jpg",
+    "season": "Seasonal · Closes for Winter (Spring–Fall)",
+    "when": "Seasonal drive-in & ice cream stand: spring through early fall · Closed for the winter",
+    "hours": "In season: Mon–Sat 11 AM–10 PM · Sun 12–10 PM"
   },
   {
     "id": "whiteturkey",
@@ -427,7 +478,10 @@
     "mode": "drive",
     "desc": "A retro roadside drive-in open since 1952, famous for frosty mugs of root beer, root beer floats, and ice cream. Ice Cream Crawl stop #5.",
     "note": "Seasonal hours — many stands close for the winter, so check before you go.",
-    "photo": "images/white-turkey.jpg"
+    "photo": "images/white-turkey.jpg",
+    "season": "Seasonal · Closes for Winter (May–Sept)",
+    "when": "Seasonal drive-in: Mother’s Day weekend through Labor Day / late September · Closed fall & winter",
+    "hours": "In season: daily 11 AM–7 PM · Cash only"
   },
   {
     "id": "twistedelk",
@@ -444,7 +498,10 @@
     "time": "7-minute drive",
     "mode": "drive",
     "desc": "A local craft brewery with house beers, cocktails, and a full menu, plus Sunday brunch from 11 AM to 3 PM. Closed Tuesdays.",
-    "photo": "images/twisted-elk.jpg"
+    "photo": "images/twisted-elk.jpg",
+    "season": "Open Year-Round",
+    "when": "Open year-round",
+    "hours": "Mon & Wed 3–9 PM · Thu–Fri 3–10 PM · Sat 11 AM–10 PM · Sun 11 AM–8 PM · Tue closed"
   },
   {
     "id": "mazza",
@@ -462,7 +519,10 @@
     "mode": "drive",
     "desc": "The Mazza family’s flagship winery, with a Mediterranean-style tasting room and award-winning wines ranging from dry European varietals to sweet fruit wines.",
     "note": "Lake Erie Wine Country",
-    "photo": "images/mazza-vineyards.jpg"
+    "photo": "images/mazza-vineyards.jpg",
+    "season": "Open Year-Round",
+    "when": "Open year-round, 7 days a week (except major holidays) · Wine harvest early fall",
+    "hours": "Sept–June: Mon–Sat 9 AM–5:30 PM, Sun 12–4:30 PM · July–Aug: Fri–Sat until 7 PM, Sun 11 AM–5 PM"
   },
   {
     "id": "southshore",
@@ -480,7 +540,10 @@
     "mode": "drive",
     "desc": "Owned by the Mazza family and famous for its historic stone cavern tasting room built in the 1860s. Known for sparkling wines.",
     "note": "Lake Erie Wine Country",
-    "photo": "images/south-shore-wine.jpg"
+    "photo": "images/south-shore-wine.jpg",
+    "season": "Open Year-Round",
+    "when": "Open year-round, 7 days a week (except major holidays) · Wine harvest early fall",
+    "hours": "Sept–June: Mon–Fri 12–5:30 PM, Sat 10 AM–5:30 PM, Sun 12–4:30 PM · July–Aug: Fri–Sat until 7 PM"
   },
   {
     "id": "lowerelk",
@@ -495,7 +558,10 @@
     "lng": -80.364881,
     "time": "9-minute drive",
     "mode": "drive",
-    "desc": "Scenic woodland trails along Elk Creek. The shallow, rocky riffles let you watch large fish moving through the clear water, away from the crowds."
+    "desc": "Scenic woodland trails along Elk Creek. The shallow, rocky riffles let you watch large fish moving through the clear water, away from the crowds.",
+    "season": "Open Year-Round · Steelhead Oct–Apr",
+    "when": "Nature reserve open year-round in daylight · Fall & winter Steelhead Run typically October – April",
+    "hours": "Daylight hours; no posted gate hours"
   },
   {
     "id": "walnut",
@@ -511,7 +577,10 @@
     "time": "12-minute drive",
     "mode": "drive",
     "desc": "PFBC public access area and launch on Lake Erie — the closest charter launch to Four Creeks, used by Mike’s Walleye Rigs, Loco Loco Fishing Charters, and Bushwhacker Fishing Charters.",
-    "note": "About 8 miles · Lake Erie boat charters are seasonal, typically May–October."
+    "note": "About 8 miles · Lake Erie boat charters are seasonal, typically May–October.",
+    "season": "Year-Round Launch · Charters May–Oct",
+    "when": "Boat launch & fish-cleaning station open year-round (24 hrs) · Marina office May–Nov · Lake Erie boat charters typically May–October",
+    "hours": "Launch open 24 hours · Call marina/charters for seasonal schedules"
   },
   {
     "id": "folly",
@@ -529,7 +598,10 @@
     "mode": "drive",
     "desc": "The closest bait and tackle shop to Four Creeks, right beside Elk Creek, with a full-line fly, tackle, and bait shop plus ice and camping supplies.",
     "note": "Closest tackle shop · ~4.5 miles · seasonal shop hours, call ahead (under new ownership as of June 2026).",
-    "highlight": "Closest tackle shop"
+    "highlight": "Closest tackle shop",
+    "season": "Open Year-Round · Seasonal Hours",
+    "when": "Tackle shop open year-round with seasonal hours (busiest during Oct–Apr Steelhead Run) — please call ahead",
+    "hours": "Seasonal hours — call ahead before heading over"
   },
   {
     "id": "fishusa",
@@ -545,7 +617,10 @@
     "lng": -80.2394763,
     "time": "11-minute drive",
     "mode": "drive",
-    "desc": "A year-round superstore open 7 days a week, with a full showroom (steelhead, fly, walleye, perch, and bass gear), plus line spooling, PA fishing licenses, launch permits, and area maps."
+    "desc": "A year-round superstore open 7 days a week, with a full showroom (steelhead, fly, walleye, perch, and bass gear), plus line spooling, PA fishing licenses, launch permits, and area maps.",
+    "season": "Open Year-Round",
+    "when": "Open year-round",
+    "hours": "Mon–Sat 9 AM–7 PM · Sun 9 AM–5 PM"
   },
   {
     "id": "poorrichard",
@@ -562,7 +637,10 @@
     "time": "12-minute drive",
     "mode": "drive",
     "desc": "A family-owned shop for gear, bait, and expert local advice on steelhead and Lake Erie fishing. Also offers fish cleaning, fish smoking, and boat storage.",
-    "note": "Open daily 5 AM–9 PM · call ahead for winter seasonal hours."
+    "note": "Open daily 5 AM–9 PM · call ahead for winter seasonal hours.",
+    "season": "Open Year-Round · Call Ahead in Winter",
+    "when": "Open year-round · Call ahead in winter for snow/weather hours",
+    "hours": "Daily 5 AM–6 PM (winter hours may vary)"
   },
   {
     "id": "presque",
@@ -578,7 +656,10 @@
     "lng": -80.11,
     "time": "30-minute drive",
     "mode": "drive",
-    "desc": "Golden sandy beaches along the Lake Erie shoreline, with sailboats and kayaks on the calm summer water. A National Natural Landmark and a favorite for migrating birds."
+    "desc": "Golden sandy beaches along the Lake Erie shoreline, with sailboats and kayaks on the calm summer water. A National Natural Landmark and a favorite for migrating birds.",
+    "season": "Open Year-Round · Beaches Mem–Labor Day",
+    "when": "State park open year-round (winter trails, ice dunes & sunset views) · Lifeguarded beaches & rentals Memorial Day – Labor Day",
+    "hours": "Daily 5 AM–sunset (day-use areas close at dusk)"
   },
   {
     "id": "eriebluffs",
@@ -594,7 +675,10 @@
     "lng": -80.37421,
     "time": "10-minute drive",
     "mode": "drive",
-    "desc": "A wild, peaceful stretch of Lake Erie shoreline with about 2 miles of trails through old-growth forest and dramatic bluff overlooks. Terrain near the bluff edges is rugged."
+    "desc": "A wild, peaceful stretch of Lake Erie shoreline with about 2 miles of trails through old-growth forest and dramatic bluff overlooks. Terrain near the bluff edges is rugged.",
+    "season": "Open Year-Round",
+    "when": "State park & bluff trails open year-round",
+    "hours": "Daily sunrise–sunset"
   },
   {
     "id": "lecpark",
@@ -609,7 +693,10 @@
     "lng": -80.347787,
     "time": "8-minute drive",
     "mode": "drive",
-    "desc": "A Lake Erie shoreline park known for its beautiful sunsets."
+    "desc": "A Lake Erie shoreline park known for its beautiful sunsets.",
+    "season": "Open Year-Round",
+    "when": "Park & Lake Erie bluff overlooks open year-round",
+    "hours": "Sunrise to evening daily"
   },
   {
     "id": "waldameer",
@@ -624,7 +711,10 @@
     "lng": -80.1554787,
     "time": "25-minute drive",
     "mode": "drive",
-    "desc": "Classic roller coasters and thrill rides in the Erie tradition, plus the Water World water park with slides and pools."
+    "desc": "Classic roller coasters and thrill rides in the Erie tradition, plus the Water World water park with slides and pools.",
+    "season": "Seasonal · Closes for Winter (May–Early Fall)",
+    "when": "Seasonal amusement & water park: opens in May through early fall · Water World Memorial Day – Labor Day · Closed for winter",
+    "hours": "Operating days & hours vary by month — check the park calendar"
   },
   {
     "id": "maritime",
@@ -639,7 +729,10 @@
     "lng": -80.0871807,
     "time": "30-minute drive",
     "mode": "drive",
-    "desc": "Home port of the U.S. Brig Niagara, Commodore Perry’s War of 1812 flagship, with exhibits on the Battle of Lake Erie."
+    "desc": "Home port of the U.S. Brig Niagara, Commodore Perry’s War of 1812 flagship, with exhibits on the Battle of Lake Erie.",
+    "season": "Open Year-Round (Indoor)",
+    "when": "Open year-round (indoor museum)",
+    "hours": "Wed–Sat 9:30 AM–5 PM · Sun 1–5 PM · Closed Mon–Tue & major holidays"
   },
   {
     "id": "hagen",
@@ -654,7 +747,10 @@
     "lng": -80.0936234,
     "time": "30-minute drive",
     "mode": "drive",
-    "desc": "A historic mansion on West 6th Street, plus a self-guided walk past preserved Victorian and Gilded Age mansions."
+    "desc": "A historic mansion on West 6th Street, plus a self-guided walk past preserved Victorian and Gilded Age mansions.",
+    "season": "Open Year-Round (Indoor)",
+    "when": "Open year-round (indoor history center)",
+    "hours": "Tue–Sat 10 AM–5 PM · Sun 12–5 PM · Closed Mondays & major holidays"
   },
   {
     "id": "niagara",
@@ -670,7 +766,10 @@
     "time": "About 2-hour drive",
     "mode": "drive",
     "desc": "An incredible bucket-list day trip. Leave early (around 7–8 AM), go on a weekday if you can, and plan 4–6 hours at the falls.",
-    "note": "Day trip · Bring a passport if you plan to cross into Canada for the best views."
+    "note": "Day trip · Bring a passport if you plan to cross into Canada for the best views.",
+    "season": "Open Year-Round · Boat Tours Seasonal",
+    "when": "Park grounds & falls overlooks open year-round · Seasonal boat tours & Cave of the Winds typically late spring – fall",
+    "hours": "Park grounds open daily; attraction hours vary by season"
   },
   {
     "id": "sheetz",
@@ -687,7 +786,10 @@
     "mode": "drive",
     "desc": "The closest gas station to Four Creeks Home, just east on Main Street.",
     "note": "0.5 miles away",
-    "highlight": "Closest gas station"
+    "highlight": "Closest gas station",
+    "season": "Open Year-Round · 24 Hours",
+    "when": "Open year-round, 24 hours",
+    "hours": "Open 24 hours"
   },
   {
     "id": "walmart",
@@ -704,7 +806,10 @@
     "time": "16-minute drive",
     "mode": "drive",
     "desc": "Groceries, household goods, and a pharmacy.",
-    "egroup": "grocery"
+    "egroup": "grocery",
+    "season": "Open Year-Round",
+    "when": "Open year-round",
+    "hours": "Store daily 6 AM–11 PM · Pharmacy Mon–Sat 9 AM–7 PM, Sun 10 AM–6 PM"
   },
   {
     "id": "dollartree",
@@ -719,7 +824,10 @@
     "lng": -80.3017765,
     "time": "4-minute drive",
     "mode": "drive",
-    "desc": "A handy stop for household supplies."
+    "desc": "A handy stop for household supplies.",
+    "season": "Open Year-Round",
+    "when": "Open year-round",
+    "hours": "Daily 7 AM–11 PM"
   },
   {
     "id": "carwash",
@@ -736,7 +844,10 @@
     "time": "2-minute drive",
     "mode": "drive",
     "desc": "A convenient car wash on Main Street East, handy for rinsing off after a day at the creek or lake.",
-    "note": "Listed as open 24 hours."
+    "note": "Listed as open 24 hours.",
+    "season": "Open Year-Round · 24 Hours",
+    "when": "Open year-round",
+    "hours": "Open 24 hours"
   },
   {
     "id": "ahnurgent",
@@ -753,7 +864,10 @@
     "mins": 16,
     "time": "16–20 min drive",
     "photo": "images/four-creeks-home.jpg",
-    "desc": "Walk-in urgent care on West Ridge Road for minor injuries, illnesses, and prescriptions."
+    "desc": "Walk-in urgent care on West Ridge Road for minor injuries, illnesses, and prescriptions.",
+    "season": "Open Year-Round",
+    "when": "Open year-round",
+    "hours": "Mon–Fri 7 AM–7 PM · Sat–Sun 8 AM–4 PM"
   },
   {
     "id": "upmchamot",
@@ -770,7 +884,10 @@
     "mins": 24,
     "time": "24–28 min drive",
     "photo": "images/four-creeks-home.jpg",
-    "desc": "Full-service 24-hour hospital emergency room and regional trauma center in downtown Erie. In a life-threatening emergency, always call 911."
+    "desc": "Full-service 24-hour hospital emergency room and regional trauma center in downtown Erie. In a life-threatening emergency, always call 911.",
+    "season": "Open Year-Round · 24 Hours",
+    "when": "Open year-round · 24-hour Emergency Department",
+    "hours": "Emergency Room open 24 hours · In an emergency call 911"
   }
 ];
 })();

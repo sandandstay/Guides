@@ -498,7 +498,7 @@ body.is-list .subbar.emergency .emg-notice{display:none}
   border: none;
   padding: 10px 12px;
 }
-/* Palm Drive · Public Golf & Guidebook additions */
+/* Four Creeks Retreat · Guidebook additions */
 .qa.qa-golf{background:linear-gradient(135deg,#245A41 0%,#2D6A4F 100%);color:#FAF6EE;border-color:rgba(212,175,106,.45)}
 .qa.qa-golf:hover{background:linear-gradient(135deg,#1D4B35 0%,#245A41 100%)}
 .qa.qa-guide{background:rgba(250,246,238,.12);color:#FAF6EE;border-color:rgba(250,246,238,.28);text-decoration:none}
@@ -519,7 +519,7 @@ body.is-list .subbar.emergency .emg-notice{display:none}
 #qaPassport .qa-count{background:#1B3B52 !important;color:#FAF6EE !important}
 
 /* ============================================================================
-   PALM DRIVE · BOUTIQUE COASTAL LUXURY V2 UPGRADES
+   FOUR CREEKS RETREAT · CONCIERGE V2 UPGRADES
    ============================================================================ */
 
 /* PR #6 mobile header fix: keep topbar eyebrow crisp on <= 480px */

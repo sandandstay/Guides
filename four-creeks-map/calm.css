@@ -1,4 +1,4 @@
-/* Palm Drive · Calm Guide-first preview (Sand and Stay) */
+/* Four Creeks Retreat · Calm Guide-first layout (Sand and Stay) */
 :root{
   --calm-bg:#f7f4ee;
   --calm-card:#ffffff;
@@ -155,7 +155,7 @@ body.calm-guide .emg-float-btn span:not(.ef-cross){position:absolute;width:1px;h
 body.calm-guide .emg-float-btn .ef-cross{font-size:18px}
 
 /* =====================================================================
-   Palm Drive · Calm v2 — "Sun-Washed Delray" coastal editorial styling
+   Four Creeks Retreat · Calm v2 — editorial styling
    Keeps the calm UX: Guide-first, no map on the Guide screen, bottom bar.
    ===================================================================== */
 :root{
@@ -394,7 +394,7 @@ body.csp-lock{overflow:hidden}
 }
 
 /* =====================================================================
-   Palm Drive · Calm v3 — locked focal-point map hero on the Guide screen
+   Four Creeks Retreat · Calm v3 — locked focal-point map hero on the Guide screen
    ===================================================================== */
 /* compact coastal top bar */
 body.calm-guide .calm-top{max-width:1080px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 16px) 20px 14px}
@@ -587,3 +587,45 @@ body.calm-map #map {
   min-height: 0 !important;
   width: 100% !important;
 }
+
+
+/* ================= v8: Four Creeks Seasonality Pills, Winter Guide & Openbox ================= */
+.gseason, .cc-season { margin: 5px 0 4px; display: flex; flex-wrap: wrap; gap: 4px; }
+.season-pill {
+  display: inline-flex; align-items: center; gap: 3px;
+  font-size: 11px; font-weight: 600; line-height: 1.25;
+  padding: 3px 8px; border-radius: 999px; letter-spacing: .01em;
+  max-width: 100%; white-space: normal;
+}
+.season-pill.is-seasonal {
+  background: #FEF3C7; color: #92400E; border: 1px solid #F59E0B55;
+}
+.season-pill.is-winter {
+  background: #E0F2FE; color: #075985; border: 1px solid #38BDF866;
+}
+.season-pill.is-yearround {
+  background: #ECFDF5; color: #065F46; border: 1px solid #10B98144;
+}
+.openbox {
+  margin: 12px 0; padding: 11px 13px; border-radius: 12px;
+  background: #F8FAFC; border: 1px solid #CBD5E1; display: grid; gap: 6px;
+}
+.openbox.is-seasonal { background: #FFFBEB; border-color: #F59E0B88; }
+.openbox.is-winter { background: #F0F9FF; border-color: #38BDF888; }
+.openbox.is-yearround { background: #F0FDF4; border-color: #86EFAC; }
+.openbox-r { display: flex; flex-direction: column; gap: 2px; font-size: 13px; line-height: 1.4; }
+.openbox-r span { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: #475569; }
+.openbox-r b { font-weight: 600; color: #0F172A; }
+.inline-winter-subs {
+  position: static !important; display: flex; flex-wrap: nowrap; overflow-x: auto;
+  gap: 8px; padding: 2px 0 12px; margin: 0 0 8px; background: transparent !important;
+  box-shadow: none !important; border: 0 !important; -webkit-overflow-scrolling: touch;
+}
+.inline-winter-subs .subchip {
+  flex: 0 0 auto; border: 1px solid rgba(40,84,115,.22); background: #F0F6FA;
+  color: #1D3E55; border-radius: 999px; padding: 7px 13px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+}
+.inline-winter-subs .subchip.active {
+  background: #1D3E55; color: #fff; border-color: #1D3E55;
+}
+.winter-tag { background: #1D3E55 !important; color: #fff !important; }

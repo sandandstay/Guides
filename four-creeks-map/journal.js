@@ -120,7 +120,7 @@
   function categoryOf(s) {
     if (!s) return "Place";
     const c = s.cats || [];
-    if (c.includes("golf")) return "Golf";
+    if (c.includes("fishing")) return "Fishing & Creeks"; if (c.includes("winter")) return "Winter Outing";
     if (c.includes("food")) return "Restaurant";
     if (c.includes("coffee")) return "Coffee & Treats";
     if (c.includes("drinks")) return "Bar & Drinks";
@@ -317,7 +317,7 @@
     h += '<section class="jr-block"><div class="jr-block-head"><span class="jr-block-kicker">Places I’ve visited</span><h3>' + (list.length ? "Your Journal Entries" : "Start Your Journal") + "</h3></div>";
     if (!list.length) {
       h += '<div class="jr-empty"><div class="jr-empty-ico">' + BOOK + '</div><p>Your journal is waiting for its first memory.</p>' +
-        '<p class="jr-empty-hint">Open any restaurant, beach, golf course, or activity in the guide and tap <b>Log Visit &amp; Rate</b> — or add a place you discovered yourself.</p>' +
+        '<p class="jr-empty-hint">Open any restaurant, creek, park, winery, winter outing, or activity in the guide and tap <b>Log Visit &amp; Rate</b> — or add a place you discovered yourself.</p>' +
         '<button type="button" class="jr-btn primary" data-jr-add>' + PLUS + 'Add My Own Place</button></div>';
     } else {
       h += '<div class="jr-entries">' + list.map(entryCard).join("") + "</div>";
@@ -374,7 +374,7 @@
   }, true);
 
   /* ---------- entry editor (guide spot or custom place) ---------- */
-  const CUSTOM_CATS = ["Restaurant", "Beach", "Golf", "Activity", "Coffee & Treats", "Bar & Drinks", "Shopping", "Hidden Gem", "Other"];
+  const CUSTOM_CATS = ["Restaurant", "Parks & Lake", "Fishing & Creeks", "Winter Outing", "Ice Cream", "Winery & Brews", "Activity", "Hidden Gem", "Other"];
   const PROMPT = "What did you love? What would you order or recommend? Any tips for future guests?";
 
   function editorHtml(opts) {
@@ -454,7 +454,7 @@
   /* ---------- vacation summary postcard ---------- */
   function summaryText() {
     const st = stats();
-    const lines = ["My Lake Erie Experience · Four Creeks Retreat, Lake Erie", "A Sand and Stay travel journal", ""];
+    const lines = ["My Lake Erie Experience · Four Creeks Retreat, Girard, PA", "A Sand and Stay travel journal", ""];
     lines.push("Places visited: " + st.total);
     lines.push("Average rating: " + (st.rated ? st.avgText + " / 5" : "Not rated yet"));
     if (st.favs.length) {
@@ -475,10 +475,10 @@
     const st = stats();
     const list = sortRecent(entries);
     let h = '<div class="jr-card' + (forFile ? " file" : "") + '">' +
-      '<div class="jr-card-stamp">Lake Erie<br>Pennsylvania</div>' +
+      '<div class="jr-card-stamp">Girard, PA<br>Pennsylvania</div>' +
       '<div class="jr-kicker">Vacation Summary · Sand and Stay</div>' +
       '<h2 ' + (forFile ? "" : 'id="jrModalTitle"') + ' class="jr-card-title">My Lake Erie Experience</h2>' +
-      '<div class="jr-card-place">Four Creeks Retreat · Girard, Pennsylvania</div>' +
+      '<div class="jr-card-place">Four Creeks Retreat · Girard, PA</div>' +
       '<div class="jr-card-stats"><div><b>' + st.total + '</b><span>Places Visited</span></div><div><b>' + st.avgText + (st.rated ? " ★" : "") + '</b><span>Average Rating</span></div><div><b>' + st.favs.length + '</b><span>Top Favorites</span></div></div>';
     if (st.favs.length) {
       h += '<div class="jr-card-sec">Top Favorite Experiences</div><ol class="jr-card-favs">' + st.favs.map(e => "<li><b>" + esc(e.name) + "</b> " + starsHtml(e.rating, "sm") + "</li>").join("") + "</ol>";
@@ -631,8 +631,8 @@
       }
       return;
     }
-    if (t.closest("[data-jr-download-html]")) { download("my-delray-experience-keepsake.html", keepsakeHtml(), "text/html;charset=utf-8"); toast("Keepsake downloaded"); return; }
-    if (t.closest("[data-jr-download-json]")) { download("my-delray-experience-backup.json", JournalStorage.exportJSON(), "application/json"); toast("Backup downloaded"); return; }
+    if (t.closest("[data-jr-download-html]")) { download("my-four-creeks-experience-keepsake.html", keepsakeHtml(), "text/html;charset=utf-8"); toast("Keepsake downloaded"); return; }
+    if (t.closest("[data-jr-download-json]")) { download("my-four-creeks-experience-backup.json", JournalStorage.exportJSON(), "application/json"); toast("Backup downloaded"); return; }
     const mail = t.closest("#jrTipMail");
     if (mail && mail.classList.contains("disabled")) { ev.preventDefault(); toast("Please tick the permission box first"); return; }
     const cp = t.closest("#jrTipCopy");

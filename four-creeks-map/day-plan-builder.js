@@ -219,7 +219,7 @@
     });
     if (!list.length) { lines.push(""); lines.push("(No stops yet)"); }
     lines.push("");
-    lines.push("— Planned with Sand and Stay · Four Creeks Retreat, 159 Main St E, Girard");
+    lines.push("— Planned with Sand and Stay · Four Creeks Retreat, 159 Main St E, Girard, PA");
     return lines.join("\n");
   }
   function routeUrl(plan) {
@@ -404,7 +404,7 @@
       '<div class="dpb-kicker">' + I.cal + 'Sand and Stay · Day Plan Builder</div>' +
       '<h2 class="dpb-title" id="dpbModalTitle">' + (isNew ? "Create Your Own Day Plan" : "Edit Day Plan") + '</h2>' +
       '<label class="dpb-lbl" for="dpbName">Plan name</label>' +
-      '<input type="text" id="dpbName" class="dpb-in" maxlength="80" placeholder="e.g. Our Beach &amp; Dinner Day" value="' + esc(draft.name) + '">' +
+      '<input type="text" id="dpbName" class="dpb-in" maxlength="80" placeholder="e.g. Our Lake Erie &amp; Creek Day" value="' + esc(draft.name) + '">' +
       '<label class="dpb-lbl" for="dpbSub">Short note or date <span>(optional)</span></label>' +
       '<input type="text" id="dpbSub" class="dpb-in" maxlength="80" placeholder="e.g. Thursday · relaxed pace" value="' + esc(draft.subtitle) + '">' +
       '<div class="dpb-stops-head"><h3>Your stops</h3><span class="dpb-sum" id="dpbSum">' + esc(summaryOf(draft)) + '</span></div>' +
@@ -450,7 +450,7 @@
   /* ---------- spot picker ---------- */
   const PICK_CATS = [
     { id: "all", label: "All" }, { id: "restaurants", label: "Restaurants" }, { id: "essentials", label: "Essentials" },
-    { id: "parks", label: "Beaches & Parks" }, { id: "golf", label: "Golf" }, { id: "coffee", label: "Coffee & Sweets" },
+    { id: "parks", label: "Parks & Lake" }, { id: "fishing", label: "Fishing & Creeks" }, { id: "winter", label: "❄️ Winter & Year-Round" }, { id: "icecream", label: "Ice Cream" }, { id: "wine", label: "Wineries & Brews" },
     { id: "kids", label: "Kid Fun" }, { id: "drinks", label: "Bars & Breweries" }
   ];
   const KID_IDS = (window.FC_SURPRISE_KID || []).map(x => x.id);
@@ -463,6 +463,7 @@
     if (c === "all") return true;
     if (c === "restaurants") return hasCat(s, "food");
     if (c === "essentials") return hasCat(s, "essentials") || hasCat(s, "emergency");
+    if (c === "winter") return window.FC_IS_OPEN_WINTER ? window.FC_IS_OPEN_WINTER(s) : hasTag(s, "winter");
     if (c === "kids") return isKidSpot(s);
     return hasCat(s, c) || hasTag(s, c);
   }
