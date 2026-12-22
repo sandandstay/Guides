@@ -328,12 +328,11 @@
     ],
     seasonal: [
       { label: "Rainy Day", action: () => jumpToSection("sec-rainy") },
-      { label: "Local Events", action: () => jumpToSection("sec-happening") }
+      { label: "Local Events", action: () => jumpToSection("sec-events") }
     ],
     essentials: [
       { label: "Emergency Information", action: () => jumpToSection("sec-emergency") },
       { label: "Grocery Stores", action: () => filterToCat("grocery") },
-      { label: "Vacation Upgrades", action: () => jumpToSection("sec-upgrades") },
       { label: "House Manual ↗", href: "https://sandandstay.github.io/Guides/four-creeks/" }
     ]
   };

@@ -443,7 +443,7 @@
       });
       a.classList.toggle("fc-season-hidden", hide && closed);
     });
-    document.querySelectorAll("#sec-happening article.ev-card").forEach(function (a) {
+    document.querySelectorAll("#sec-events article.ev-card").forEach(function (a) {
       var h = a.querySelector("h3"); var title = h ? h.textContent : "";
       var closed = false;
       EV_MONTHS.forEach(function (pair) { if (pair[0].test(title) && !scopeOpen(pair[1])) closed = true; });

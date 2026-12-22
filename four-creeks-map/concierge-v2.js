@@ -1,5 +1,5 @@
 /* Four Creeks Retreat · Girard, PA & Lake Erie Concierge Modules
-   (Lake Erie Shores & Parks Planner, Half-Day Adventures, Erie County Events, Upgrades, Date Night, Emergency Drawer) */
+   (Lake Erie Shores & Parks Planner, Half-Day Adventures, Erie County Events, Date Night, Emergency Drawer) */
 (function () {
   "use strict";
   const FC = window.FC;
@@ -502,8 +502,7 @@
     qaWinter: "sec-winter",
     qaBeach: "sec-beach",
     qaDateNight: "sec-datenight",
-    qaAdventures: "sec-adventures",
-    qaUpgrades: "sec-upgrades"
+    qaAdventures: "sec-adventures"
   };
   Object.keys(heroJumpMap).forEach(btnId => {
     const btn = $(btnId);

@@ -42,8 +42,8 @@
       } else if (dest === "datenight") {
         const target = $("sec-datenight");
         if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
-      } else if (dest === "upgrades") {
-        const target = $("sec-upgrades");
+      } else if (dest === "events") {
+        const target = $("sec-events");
         if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
       }
     });
@@ -295,111 +295,6 @@
   window.addEventListener("fc:seasonchange", renderExperiences);
 
   /* =========================================================================
-     4. VACATION UPGRADES CONCIERGE INQUIRY MODAL
-     ========================================================================= */
-  const upgModal = $("v13UpgModal");
-  const upgForm = $("v13UpgForm");
-  const upgConfirm = $("v13UpgConfirm");
-  const upgConfirmText = $("v13UpgConfirmText");
-  const upgMailtoLink = $("v13UpgMailto");
-  const upgCopyBtn = $("v13UpgCopy");
-  const upgResetBtn = $("v13UpgReset");
-  const upgServiceSelect = $("v13UpgService");
-  let lastRequestText = "";
-
-  function openUpgModal(serviceName) {
-    if (!upgModal) return;
-    if (upgServiceSelect && serviceName) upgServiceSelect.value = serviceName;
-    if (upgForm) upgForm.hidden = false;
-    if (upgConfirm) upgConfirm.hidden = true;
-    upgModal.hidden = false;
-    const nameInput = $("v13UpgName");
-    if (nameInput) setTimeout(() => nameInput.focus(), 60);
-  }
-
-  function closeUpgModal() {
-    if (upgModal) upgModal.hidden = true;
-  }
-
-  document.addEventListener("click", e => {
-    const reqBtn = e.target.closest("[data-request-upgrade]");
-    if (reqBtn) {
-      openUpgModal(reqBtn.dataset.requestUpgrade);
-      return;
-    }
-    if (e.target.closest("[data-v13-modal-close]")) {
-      closeUpgModal();
-    }
-  });
-  document.addEventListener("keydown", e => {
-    if (e.key === "Escape" && upgModal && !upgModal.hidden) closeUpgModal();
-  });
-
-  if (upgForm) {
-    upgForm.addEventListener("submit", e => {
-      e.preventDefault();
-      const guestName = ($("v13UpgName").value || "").trim();
-      const checkin = $("v13UpgCheckin").value || "TBD";
-      const checkout = $("v13UpgCheckout").value || "TBD";
-      const service = upgServiceSelect ? upgServiceSelect.value : "Concierge Upgrade";
-      const notes = ($("v13UpgNotes").value || "").trim() || "None specified";
-
-      const subject = "Four Creeks Retreat Upgrade Request: " + service;
-      const body = [
-        "Hello Michael & Vittoria,",
-        "",
-        "I would like to inquire about a vacation upgrade for our stay:",
-        "• Guest Name: " + (guestName || "Guest"),
-        "• Property: Four Creeks Retreat (159 Main St E, Girard, PA 16417)",
-        "• Stay Dates: " + checkin + " to " + checkout,
-        "• Requested Service: " + service,
-        "• Preferences / Details: " + notes,
-        "",
-        "(Understood that this is a request only and is not confirmed until availability and pricing are confirmed.)"
-      ].join("\n");
-
-      lastRequestText = body;
-      const mailto = "mailto:hello@sandandstay.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-      if (upgConfirmText) upgConfirmText.textContent = body;
-      if (upgMailtoLink) upgMailtoLink.href = mailto;
-      upgForm.hidden = true;
-      if (upgConfirm) upgConfirm.hidden = false;
-
-      // Trigger pre-filled email client draft without navigating away from the confirmation view
-      try {
-        const a = document.createElement("a");
-        a.href = mailto;
-        a.style.display = "none";
-        document.body.appendChild(a);
-        a.click();
-        setTimeout(() => a.remove(), 100);
-      } catch (err) {}
-    });
-  }
-
-  if (upgCopyBtn) {
-    upgCopyBtn.addEventListener("click", () => {
-      if (!lastRequestText) return;
-      const done = () => {
-        upgCopyBtn.textContent = "Copied! Paste into Airbnb / Vrbo / Email ✓";
-        setTimeout(() => { upgCopyBtn.textContent = "Copy Request Details"; }, 2600);
-      };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(lastRequestText).then(done).catch(done);
-      } else {
-        done();
-      }
-    });
-  }
-
-  if (upgResetBtn) {
-    upgResetBtn.addEventListener("click", () => {
-      if (upgForm) upgForm.hidden = false;
-      if (upgConfirm) upgConfirm.hidden = true;
-    });
-  }
-
-  /* =========================================================================
      5. INTERACTIVE MAP HOME-BASE & CATEGORY LEGEND
      ========================================================================= */
   const appEl = $("app");
@@ -418,5 +313,5 @@
     appEl.appendChild(leg);
   }
 
-  window.FC_V13 = { setTripTab, openUpgModal, renderExperiences };
+  window.FC_V13 = { setTripTab, renderExperiences };
 })();
