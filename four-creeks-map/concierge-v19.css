@@ -1,0 +1,99 @@
+/* ==========================================================================
+   Four Creeks Retreat · v19 · Sand and Stay
+   1) Phones: Sand and Stay logo INLINE on the same row as Emergency + House Manual
+      (undoes the v17 stacked, centered logo row)
+   2) Clear top breathing room so the floating iOS in-app browser bar
+      (close · address pill · ···) never covers the logo
+   ========================================================================== */
+
+/* ---------- 1. One single horizontal header row on every screen size ---------- */
+body.calm-guide #calmHead .calm-top-row {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+}
+body.calm-guide #calmHead .calm-top-brand {
+  flex: 0 0 auto !important;
+  justify-content: flex-start !important;
+}
+body.calm-guide #calmHead .calm-top-right {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  flex: 0 0 auto !important;
+}
+
+/* Desktop: keep the v17 big logo */
+body.calm-guide #calmHead .calm-top-brand img {
+  height: 108px !important;
+  max-height: none !important;
+  width: auto !important;
+}
+
+/* Phones / tablets under 760px: prominent logo that still fits beside compact pills */
+@media (max-width: 759px) {
+  body.calm-guide #calmHead .calm-top-row {
+    gap: 8px !important;
+    margin-bottom: 16px !important;
+  }
+  body.calm-guide #calmHead .calm-top-brand img {
+    height: 56px !important;
+  }
+  body.calm-guide #calmHead .calm-top-right {
+    gap: 6px !important;
+  }
+  body.calm-guide #calmHead .calm-top-emg,
+  body.calm-guide #calmHead .calm-top-manual {
+    padding: 7px 9px !important;
+    font-size: 12px !important;
+    gap: 4px !important;
+    white-space: nowrap !important;
+    min-height: 0 !important;
+    line-height: 1.2 !important;
+  }
+  body.calm-guide #calmHead .calm-top-emg svg,
+  body.calm-guide #calmHead .calm-top-manual svg {
+    width: 13px !important;
+    height: 13px !important;
+  }
+}
+/* 375–390px phones: slightly tighter side padding to give the row room */
+@media (max-width: 420px) {
+  body.calm-guide #calmHead { padding-left: 12px !important; padding-right: 12px !important; }
+}
+/* very narrow phones (<= 359px): scale down gently, still one row */
+@media (max-width: 359px) {
+  body.calm-guide #calmHead { padding-left: 10px !important; padding-right: 10px !important; }
+  body.calm-guide #calmHead .calm-top-brand img { height: 44px !important; }
+  body.calm-guide #calmHead .calm-top-right { flex-direction: row !important; gap: 5px !important; }
+  body.calm-guide #calmHead .calm-top-emg,
+  body.calm-guide #calmHead .calm-top-manual {
+    padding: 6px 7px !important;
+    font-size: 11px !important;
+    gap: 4px !important;
+  }
+}
+
+/* ---------- 2. Normal, clean top clearance (v19) ----------
+   v18 reserved 112px at the top for the floating iOS in-app browser bar, which left a
+   big empty band in regular Safari. v19 restores normal spacing: safe-area + 12px on
+   phones/tablets, safe-area + 18px on desktop. Header stays static in normal flow. */
+body.calm-guide #calmHead {
+  position: static !important;
+  top: auto !important;
+  margin-top: 0 !important;
+  padding-top: calc(env(safe-area-inset-top, 0px) + 18px) !important;
+}
+body.calm-guide #calmHead .calm-top {
+  padding-top: 0 !important;
+}
+@media (max-width: 759px) {
+  body.calm-guide #calmHead {
+    padding-top: calc(env(safe-area-inset-top, 0px) + 12px) !important;
+  }
+}
