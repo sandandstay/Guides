@@ -81,7 +81,7 @@
   const guideMain = $("guide");
   function hookFor(s) { return s.desc || ""; }
   function card(s) {
-    return '<button type="button" class="calm-card" data-calm-spot="' + s.id + '">' +
+    return '<article class="calm-card" role="button" tabindex="0" data-calm-spot="' + s.id + '">' +
       '<div class="cc-img"><img loading="lazy" src="' + s.photo + '" alt="' + esc(s.name) + '">' +
       '<span class="cc-badge">' + esc(((window.FC_CAT_META || {})[s.primary] || {}).label || "") + '</span>' +
       '<span class="cc-time">' + esc(s.time) + '</span>' +
@@ -91,7 +91,9 @@
       '<div class="cc-body"><div class="cc-name">' + esc(s.name) + "</div>" +
       (window.FC_SEASON_PILL && s.season ? '<div class="cc-season">' + window.FC_SEASON_PILL(s, "in-cc") + '</div>' : "") +
       '<div class="cc-meta"><span>' + esc(s.time) + " from home</span>" + (s.price ? '<span class="dot">·</span><span class="cc-price">' + esc(s.price) + "</span>" : "") + "</div>" +
-      '<div class="cc-hook">' + esc(hookFor(s)) + "</div></div></button>";
+      '<div class="cc-hook">' + esc(hookFor(s)) + '</div>' +
+      '<div class="cc-foot"><span class="cc-det">Details ›</span><button type="button" class="v15-map-btn" data-show-on-map="' + s.id + '">Show on Map</button></div>' +
+      "</div></article>";
   }
   let renderResults = function () {
     const on = filtering();
@@ -116,6 +118,7 @@
   }
   results.addEventListener("click", e => {
     if (e.target.closest("#calmClearFilter")) { resetFilters(); return; }
+    if (e.target.closest("[data-show-on-map]")) return;
     const c = e.target.closest("[data-calm-spot]");
     if (c) FC.openSheet(c.dataset.calmSpot);
   });
@@ -154,7 +157,7 @@
       const b = $(id); b.classList.toggle("active", mode === v); b.setAttribute("aria-selected", String(mode === v));
     });
     document.querySelectorAll(".calm-map-switch button").forEach(b => b.classList.toggle("active", b.dataset.calmView === mode));
-    document.querySelectorAll(".cb-item[data-cb]").forEach(b => b.classList.toggle("active", mode === "guide" && b.dataset.cb === "guide"));
+    document.querySelectorAll(".cb-item[data-cb]").forEach(b => b.classList.toggle("active", (mode === "guide" && b.dataset.cb === "guide") || (mode === "map" && b.dataset.cb === "map")));
   }
   function refreshMap(focusId) {
     const map = FC.map;
@@ -235,6 +238,7 @@
       setTimeout(() => { FC.map.invalidateSize(); if (pts.length > 1) FC.map.fitBounds(L.latLngBounds(pts), { padding: [50, 50], maxZoom: 15 }); }, 200);
       return;
     }
+    if (e.target.closest("[data-show-on-map]")) return;
     const t = e.target.closest("[data-jump-spot]");
     if (!t) return;
     if (e.target.closest("a")) return;
@@ -552,6 +556,7 @@
     const k = b.dataset.cb;
     if (k === "book") return;
     if (k === "guide") { if (filtering()) resetFilters(); showGuide(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+    if (k === "map") { showMap(); }
     if (k === "plans") { if (filtering()) resetFilters(); showGuide("plan"); }
     if (k === "saved") { if (filtering()) resetFilters(); showGuide("saved"); }
     if (k === "surprise") openPicker();
@@ -663,7 +668,7 @@
   const backTop = $("calmBackTop");
   if (backTop) {
     const syncTop = () => {
-      const show = mode === "guide" && window.scrollY > 300;
+      const show = mode === "guide" && window.scrollY > 520;
       if (show && backTop.hidden) backTop.hidden = false;
       backTop.classList.toggle("show", show);
       if (!show && !backTop.hidden) setTimeout(() => { if (!backTop.classList.contains("show")) backTop.hidden = true; }, 260);
@@ -806,4 +811,27 @@
     if (el) setTimeout(() => el.scrollIntoView({ block: "start" }), 300);
   }
   window.CALM = { showMap, showGuide, getMode: () => mode, framePreview, isLocked: () => !FC.map.dragging.enabled(), openSurprise: openPicker, filterToCat, jumpToSection };
+
+  /* ---------- v15: Global "Show on Map" & "Surprise Me" handlers ---------- */
+  document.addEventListener("click", e => {
+    const mapBtn = e.target.closest("[data-show-on-map]");
+    if (mapBtn) {
+      e.preventDefault();
+      e.stopPropagation();
+      const id = mapBtn.dataset.showOnMap;
+      if (id && byId[id]) {
+        showMap(id);
+      } else {
+        showMap();
+      }
+      return;
+    }
+    const surpBtn = e.target.closest("[data-open-surprise]");
+    if (surpBtn) {
+      e.preventDefault();
+      openPicker();
+    }
+  }, true);
+
+  window.FC_CALM = { showMap, showGuide, openPicker, resetFilters };
 })();

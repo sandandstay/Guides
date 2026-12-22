@@ -87,13 +87,13 @@
     const img = s.photo
       ? '<div class="gimg"><img loading="lazy" src="' + s.photo + '" alt="' + esc(s.short || s.name) + '"><span class="gtag' + (badge ? ' pick' : '') + '">' + esc(badge || m.label) + '</span>' + (s.price ? '<span class="gimg-price">' + esc(s.price) + '</span>' : '') + marks(id) + '</div>'
       : '<div class="gimg ill" style="--c:' + m.color + '">' + svg(m.icon) + '<span class="gtag' + (badge ? ' pick' : '') + '">' + esc(badge || m.label) + '</span>' + marks(id) + '</div>';
-    return '<button class="gcard" type="button" data-jump-spot="' + id + '">' + img +
+    return '<article class="gcard" role="button" tabindex="0" data-jump-spot="' + id + '">' + img +
       '<div class="gbody"><div class="gnm">' + esc(s.short || s.name) + '</div>' + (window.FC_SEASON_PILL && s.season ? '<div class="gseason">' + window.FC_SEASON_PILL(s, "in-gcard") + '</div>' : '') + '<div class="gwhy">' + esc(why || s.desc) + '</div>' +
-      '<div class="gmeta"><span>' + esc(s.time) + ' from home</span><span class="go">View on map ' + xsvg("arrow") + '</span></div></div></button>';
+      '<div class="gmeta"><span>' + esc(s.time) + '</span><span class="gcard-acts"><span class="go">Details ' + xsvg("arrow") + '</span><button type="button" class="v15-map-btn" data-show-on-map="' + id + '">Show on Map</button></span></div></div></article>';
   }
   function renderSections() {
     const host = $("guideSections");
-    host.innerHTML = (window.FC_SECTIONS || []).filter(sec => sec.id !== "datenight").map(sec =>
+    host.innerHTML = (window.FC_SECTIONS || []).filter(sec => sec.id !== "datenight" && sec.id !== "rainy" && sec.id !== "sunset").map(sec =>
       '<section class="gsec" id="sec-' + sec.id + '" aria-labelledby="t-' + sec.id + '">' +
       '<div class="gsec-head"><div class="gsec-kicker"><span class="k-ico">' + xsvg(sec.icon) + '</span>' + esc(sec.kicker) + '</div>' +
       '<h2 id="t-' + sec.id + '">' + esc(sec.title) + '</h2><p>' + esc(sec.intro) + '</p></div>' +
@@ -124,13 +124,13 @@
 
   /* ---------- happenings ---------- */
   function renderHaps() {
-    const el = $("sec-happenings");
-    el.innerHTML = '<div class="gsec-head"><div class="gsec-kicker"><span class="k-ico">' + xsvg("star") + '</span>Through the seasons</div>' +
-      '<h2 id="hapTitle">Seasonal Guide &amp; Winter Closures</h2><p>Plan around Lake Erie’s four seasons — what closes for the winter, when the steelhead run in Elk Creek, summer-only favorites, and fall wine harvest.</p></div>' +
+    const el = $("fcSeasonalDrawerBody") || $("sec-happenings");
+    if (!el) return;
+    el.innerHTML =
       '<div class="hap-note">' + xsvg("info") + '<span><b>Seasonal highlights — check local event calendars for exact current dates.</b> Dates shift from year to year, so confirm before planning around them.</span></div>' +
       '<div class="haps">' + (window.FC_HAPPENINGS || []).map(h =>
         '<article class="hap"><div class="h-ico">' + xsvg(h.icon) + '</div><div><h3>' + esc(h.title) + '</h3><span class="when">' + esc(h.when) + '</span><p>' + esc(h.text) + '</p>' +
-        (h.spot && byId[h.spot] ? '<button class="hlink" type="button" data-jump-spot="' + h.spot + '">See ' + esc(byId[h.spot].short || byId[h.spot].name) + ' on the map →</button>' : '') +
+        (h.spot && byId[h.spot] ? '<div class="hap-acts"><button class="hlink" type="button" data-jump-spot="' + h.spot + '">Details ›</button><button type="button" class="v15-map-btn" data-show-on-map="' + h.spot + '">Show on Map</button></div>' : '') +
         '</div></article>').join("") + '</div>';
   }
 
@@ -203,7 +203,7 @@
     const vis = FC.getVisited().filter(id => byId[id]);
     $("savedFavN").textContent = favs.length;
     $("savedVisN").textContent = vis.length;
-    $("qaFavCount").textContent = favs.length;
+    if ($("qaFavCount")) $("qaFavCount").textContent = favs.length;
     const ids = savedTab === "fav" ? favs : vis;
     const grid = $("savedGrid");
     if (!ids.length) {
@@ -265,7 +265,7 @@
     const el = $("sec-" + id.replace(/^sec-/, "")) || $(id);
     if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
   });
-  const navLinks = Array.from(nav.querySelectorAll("a[data-jump]"));
+  const navLinks = nav ? Array.from(nav.querySelectorAll("a[data-jump]")) : [];
   function spy() {
     const y = window.scrollY + 90;
     let cur = "explore";
@@ -299,5 +299,5 @@
   // map size may change because the stage is no longer full-screen
   setTimeout(() => { FC.map.invalidateSize(); FC.refreshMarkers(); }, 200);
 
-  window.FC2 = { surprise, jumpToSpot, renderPlan };
+  window.FC2 = { surprise, jumpToSpot, renderPlan, renderHaps };
 })();

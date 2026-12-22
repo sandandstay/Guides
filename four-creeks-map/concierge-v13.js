@@ -33,17 +33,19 @@
       const card = e.target.closest("[data-dest]");
       if (!card) return;
       const dest = card.dataset.dest;
-      if (dest === "explore") {
-        const target = $("calmFiltersWrap") || $("guideSections");
+      if (dest === "map") {
+        if (window.FC_CALM && window.FC_CALM.showMap) window.FC_CALM.showMap();
+        else { const target = $("app"); if (target) target.scrollIntoView({ behavior: "smooth", block: "start" }); }
+      } else if (dest === "steelhead") {
+        activeExp = "steelhead";
+        renderExperiences();
+        const target = $("sec-experiences");
         if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
-      } else if (dest === "family") {
-        const target = $("sec-passport-strip") || $("sec-beach");
+      } else if (dest === "dining") {
+        const target = $("sec-datenight") || $("sec-picks");
         if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
-      } else if (dest === "datenight") {
-        const target = $("sec-datenight");
-        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
-      } else if (dest === "events") {
-        const target = $("sec-events");
+      } else if (dest === "thisweek") {
+        const target = $("sec-events") || $("sec-trip-planning");
         if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
       }
     });
@@ -147,7 +149,8 @@
         (extraNote ? '<div class="v13-spot-note">' + esc(extraNote) + '</div>' : '') +
         '<div class="v13-spot-acts">' +
           '<a class="v13-btn primary" href="' + esc(dir) + '" target="_blank" rel="noopener">Directions ↗</a>' +
-          '<button type="button" class="v13-btn" data-v13-spot="' + esc(s.id) + '">Details &amp; Map</button>' +
+          '<button type="button" class="v13-btn" data-v13-spot="' + esc(s.id) + '">Details</button>' +
+          '<button type="button" class="v13-btn v15-map-btn" data-show-on-map="' + esc(s.id) + '">Show on Map</button>' +
         '</div>' +
       '</div>' +
     '</article>';
@@ -184,7 +187,7 @@
         '<p>Lake Erie faces west-northwest, giving our shoreline some of the most dramatic sunsets in the Northeast all four seasons. Arrive 20–30 minutes before sundown for golden hour over the bluffs and bay.</p>' +
       '</div>' +
       '<div class="v13-exp-grid">' +
-        renderSpotCard("lecpark", "7 Min · Closest Bluff", "Parking: Free paved bluff-top lot right off Route 5. Wide-open unobstructed western horizon over Lake Erie.") +
+        renderSpotCard("lecpark", "#1 Sunset Spot · Kim’s Pick", "Kim’s personal sunset pick — 7 min away with free paved bluff-top parking right off Route 5 and wide-open western horizon over Lake Erie.") +
         renderSpotCard("eriebluffs", "10 Min · Wild Shoreline", "Parking: Free state park trailhead lot off Route 5; short scenic trail to 90-foot bluffs overlooking the lake.") +
         renderSpotCard("walnut", "10 Min · Breakwall", "Parking: Free PFBC lot right beside the marina — walk out along the channel wall for water-level reflections.") +
         renderSpotCard("presque", "25 Min · Iconic Peninsula", "Parking: Free state park beach lots (Sunset Point & Beach 10 are classics) with panoramic open-lake views.") +
@@ -208,11 +211,14 @@
         renderSpotCard("maritime", "Bayfront Museum", "Explore Lake Erie’s War of 1812 naval history and the U.S. Brig Niagara exhibits indoors.") +
         renderSpotCard("hagen", "Historic Campus", "Beautifully restored 1890s Watson-Curtze Mansion and Erie County history galleries on Millionaire’s Row.") +
       '</div>' +
-      '<div class="v13-exp-subhead">Cozy Coffee, Craft Brews &amp; Dining</div>' +
+      '<div class="v13-exp-subhead">Cozy Coffee, Markets, Wine &amp; Dining</div>' +
       '<div class="v13-exp-grid">' +
         renderSpotCard("mamabears", "2-Min Walk · Coffee", "Warm up with espresso, pastries, and small-batch gelato just steps down Main Street.") +
-        renderSpotCard("twistedelk", "Local Craft Brewery", "Cozy Girard taproom with house-brewed beers, wood-fired flatbreads, and pub comfort food.") +
+        renderSpotCard("fullcircle", "2-Min Walk · Winery", "Cozy up with a family-owned winery tasting right on Main Street, a short stroll from the front door.") +
+        renderSpotCard("westside", "Indoor Market", "Year-round indoor marketplace with local vendors, specialty foods, and a fresh bakery.") +
+        renderSpotCard("twistedelk", "Local Craft Brewery", "House-brewed beers, wood-fired flatbreads, and Sunday brunch (11 AM–3 PM) in Lake City.") +
         renderSpotCard("cork", "Upscale Dining", "Wood-fired steaks, creative small plates, and craft cocktails in a warm, stylish Erie dining room.") +
+        renderSpotCard("mazza", "North East Winery", "Mediterranean-style tasting room in North East wine country (pair at most 1 winery per day).") +
       '</div>';
   }
 
