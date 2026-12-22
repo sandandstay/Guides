@@ -390,7 +390,7 @@
     if (searchQuery.trim() && !list.length) {
       html += '<div class="empty-fav search-empty"><b>No places match “' + esc(searchQuery.trim()) + '”</b><span>Try another name, cuisine, or keyword — or clear the search.</span><button type="button" class="search-reset" data-search-reset>Clear search</button></div>';
     }
-    html += '<div class="sheet-foot">Four Creeks Retreat · Hosted by <b>Michael &amp; Vittoria Bean</b> · Sand and Stay</div>';
+    html += '<div class="sheet-foot">Four Creeks Retreat · Hosted by <b>Sand and Stay</b></div>';
     listInner.innerHTML = html;
   }
   function winterHeadHtml() {
@@ -411,7 +411,7 @@
       if (!grp.length) return;
       html += '<div class="list-group emg-group" id="emg-' + g.id + '"><h3>' + esc(g.label) + '</h3>' + grp.map(cardHtml).join("") + '</div>';
     });
-    html += '<div class="sheet-foot">Four Creeks Retreat · Hosted by <b>Michael &amp; Vittoria Bean</b> · Sand and Stay</div>';
+    html += '<div class="sheet-foot">Four Creeks Retreat · Hosted by <b>Sand and Stay</b></div>';
     return html;
   }
   listInner.addEventListener("click", e => {
@@ -489,7 +489,7 @@
     }
     if (isHome) {
       h += '<div class="hosts">' +
-        '<div class="row"><span class="lbl">Fastest Support</span><span>Message Michael &amp; Vittoria directly through the booking platform you booked on (Airbnb, Vrbo, or Sand and Stay direct).</span></div>' +
+        '<div class="row"><span class="lbl">Fastest Support</span><span>Message your hosts directly through the booking platform you booked on (Airbnb, Vrbo, or Sand and Stay direct).</span></div>' +
         '<div class="row"><span class="lbl">Concierge Email</span><a href="mailto:hello@sandandstay.com">hello@sandandstay.com</a></div></div>';
     }
     
@@ -517,7 +517,7 @@
       h += '<div style="margin-top:10px"><a class="act outline full" style="display:flex" href="https://sandandstay.com/properties/four-creeks-retreat-girard-pa" target="_blank" rel="noopener">Planning a return trip? Book direct at sandandstay.com</a></div>';
     }
     if (!isHome) h += '<div class="gr-mount" id="grMount" data-spot="' + s.id + '"></div>';
-    h += '<div class="sheet-foot">Four Creeks Retreat · Hosted by <b>Michael &amp; Vittoria Bean</b> · Sand and Stay</div>';
+    h += '<div class="sheet-foot">Four Creeks Retreat · Hosted by <b>Sand and Stay</b></div>';
     h += '</div>';
     return h;
   }

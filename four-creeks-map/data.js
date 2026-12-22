@@ -9,7 +9,7 @@
   "lng": -80.3151152,
   "photo": "images/four-creeks-home.jpg",
   "desc": "Your spacious Lake Erie home base in historic Girard — in the heart of Steelhead Alley, steps from Main Street dining and Full Circle Winery, and minutes from Lake Erie parks and Presque Isle.",
-  "note": "Check-in 4:00 PM · Check-out 10:00 AM · Hosted by Michael & Vittoria Bean"
+  "note": "Check-in 4:00 PM · Check-out 10:00 AM · Hosted by Sand and Stay"
 };
   window.FC_CATEGORIES = [
   {
@@ -911,6 +911,101 @@
     "openMonths": [7, 8, 9],
     "bestSeasons": ["summer", "fall"],
     "closedLabel": "Closed Oct – June"
+  }
+,
+  {
+    "id": "brewhaha",
+    "name": "Brew Ha Ha at the Colony",
+    "short": "Brew Ha Ha",
+    "cats": [
+      "food",
+      "restaurants"
+    ],
+    "primary": "food",
+    "address": "2612 W 8th St, Erie, PA 16505",
+    "phone": "814-833-2739",
+    "lat": 42.1065234,
+    "lng": -80.1420011,
+    "time": "24-minute drive",
+    "mode": "drive",
+    "desc": "A welcoming neighborhood coffee shop in Erie’s Colony Plaza, serving espresso drinks, lattes, shaken espresso, chai, breakfast sandwiches, and house-made treats. Lake Erie Coffee Crawl stop #2.",
+    "photo": "images/brew-ha-ha-colony.jpg",
+    "website": "https://www.brewhahacolony.com/",
+    "yelp": "https://www.yelp.com/biz/brew-ha-ha-erie",
+    "season": "Open Year-Round",
+    "when": "Open year-round",
+    "hours": "Mon–Fri 7 AM–4 PM · Sat–Sun 8 AM–2 PM",
+    "coffeeCrawl": 2
+  },
+  {
+    "id": "pressed",
+    "name": "Pressed Books & Coffee",
+    "short": "Pressed",
+    "cats": [
+      "food",
+      "restaurants"
+    ],
+    "primary": "food",
+    "address": "1535 W 8th St, Erie, PA 16505",
+    "phone": "814-314-2827",
+    "lat": 42.1146405,
+    "lng": -80.1178108,
+    "time": "26-minute drive",
+    "mode": "drive",
+    "desc": "Erie’s locally owned book and gift store with a full-service coffee shop, across from Frontier Park in Greengarden Place — espresso drinks, tea, and monthly specialty drinks alongside shelves of books. Lake Erie Coffee Crawl stop #3.",
+    "photo": "images/pressed-books-coffee.jpg",
+    "website": "https://www.pressedbooks.com/",
+    "season": "Open Year-Round",
+    "when": "Open year-round",
+    "hours": "Coffee shop: Mon–Fri 8 AM–6 PM · Sat 9 AM–5 PM · Sun 9 AM–3 PM",
+    "coffeeCrawl": 3
+  },
+  {
+    "id": "emberforge",
+    "name": "Ember + Forge",
+    "short": "Ember + Forge",
+    "cats": [
+      "food",
+      "restaurants"
+    ],
+    "primary": "food",
+    "address": "401 State St, Erie, PA 16501",
+    "phone": "814-651-0718",
+    "lat": 42.1313847,
+    "lng": -80.0862383,
+    "time": "30-minute drive",
+    "mode": "drive",
+    "desc": "A downtown Erie coffee shop pouring locally roasted coffee from Happy Mug Coffee in Edinboro, plus single origins, loose-leaf teas, and house syrups like golden milk and rosemary brown sugar. Lake Erie Coffee Crawl stop #4.",
+    "photo": "images/ember-forge.jpg",
+    "website": "https://www.emberandforge.com",
+    "yelp": "https://www.yelp.com/biz/ember-forge-erie",
+    "season": "Open Year-Round",
+    "when": "Open year-round",
+    "hours": "Mon–Fri 7 AM–5 PM · Sat–Sun 8 AM–2 PM",
+    "coffeeCrawl": 4
+  },
+  {
+    "id": "tipsybean",
+    "name": "Tipsy Bean Café",
+    "short": "Tipsy Bean",
+    "cats": [
+      "food",
+      "restaurants"
+    ],
+    "primary": "food",
+    "address": "2425 Peach St, Erie, PA 16502",
+    "phone": "814-218-1819",
+    "lat": 42.1125169,
+    "lng": -80.0753387,
+    "time": "30-minute drive",
+    "mode": "drive",
+    "desc": "An Erie café that roasts its coffee on site, open every day of the week. Lake Erie Coffee Crawl stop #5.",
+    "photo": "images/tipsy-bean.jpg",
+    "website": "https://www.tipsybean.cafe",
+    "season": "Open Year-Round",
+    "when": "Open year-round",
+    "hours": "Daily 7 AM–4 PM",
+    "coffeeCrawl": 5
   }
 ];
 })();
