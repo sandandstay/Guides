@@ -1473,6 +1473,57 @@
     "hours": "Daily 7:00 AM–10:00 PM"
   },
   {
+    "id": "chevron",
+    "name": "Chevron · Hypoluxo Rd & High Ridge Rd",
+    "cat": "essentials",
+    "cats": [
+      "essentials"
+    ],
+    "lat": 26.571796,
+    "lng": -80.074199,
+    "mins": 4,
+    "time": "3–5 min walk",
+    "mode": "walk",
+    "price": "$",
+    "address": "1980 Hypoluxo Rd, Lantana, FL 33462",
+    "phone": "561-283-9354",
+    "yelp": "https://www.yelp.com/biz/hypoluxo-chevron-lake-worth",
+    "photo": "images/spots/chevron.jpg",
+    "desc": "The closest gas station — a Chevron just a 3–5 minute walk from Golden Mango Oasis at Hypoluxo Road and High Ridge Road, handy for fuel, ice, and road-trip snacks.",
+    "tags": [
+      "essentials",
+      "walkable"
+    ],
+    "primary": "essentials",
+    "hours": "Hours vary · call ahead"
+  },
+  {
+    "id": "winndixie",
+    "name": "Winn-Dixie · Lantana Village Shopping Ctr",
+    "cat": "essentials",
+    "cats": [
+      "essentials",
+      "emergency"
+    ],
+    "lat": 26.572764,
+    "lng": -80.055262,
+    "mins": 4,
+    "time": "3–5 min drive",
+    "mode": "drive",
+    "price": "$$",
+    "address": "1491 S Dixie Hwy, Lantana, FL 33462",
+    "phone": "561-586-5820",
+    "yelp": "https://www.yelp.com/biz/winn-dixie-lantana",
+    "website": "https://www.winndixie.com/storedetails/LANTANA/FL?search=271&zipcode=33462",
+    "photo": "images/spots/winndixie.jpg",
+    "desc": "A full-service Winn-Dixie grocery about 3–5 minutes east of Golden Mango Oasis — confirmed open on the official Winn-Dixie store page.",
+    "tags": [
+      "yearround"
+    ],
+    "primary": "essentials",
+    "hours": "Daily 7:00 AM–11:00 PM"
+  },
+  {
     "id": "publixgateway",
     "name": "Publix · Gateway Blvd",
     "cat": "essentials",
@@ -1635,6 +1686,317 @@
     ],
     "primary": "emergency",
     "hours": "Open 24 hours · Hospital Emergency Room"
+  },
+  {
+    "id": "nicholsonmuir",
+    "name": "Nicholson Muir",
+    "cat": "food",
+    "cats": [
+      "food",
+      "datenight"
+    ],
+    "lat": 26.526992,
+    "lng": -80.059563,
+    "mins": 8,
+    "time": "7–10 min drive",
+    "mode": "drive",
+    "price": "$$$$",
+    "address": "480 E Ocean Ave, Boynton Beach, FL 33435",
+    "phone": "561-336-3977",
+    "yelp": "https://www.yelp.com/biz/nicholson-muir-distinguished-meats-boynton-beach",
+    "website": "https://nicholsonmuir.com/",
+    "photo": "images/spots/nicholsonmuir.jpg",
+    "desc": "An owner pick — a Michelin Guide-recognized steakhouse and coastal kitchen in downtown Boynton Beach known for prime cuts, Wagyu, and fire-cooked seasonal dishes. Fine dining, perfect for a special night out.",
+    "tags": [
+      "datenight",
+      "local"
+    ],
+    "primary": "food",
+    "hours": "Tue–Sat · Dinner 4:00 PM–10:00 PM",
+    "keywords": "steakhouse fine dining owner pick owner recommendation boynton beach downtown dinner"
+  },
+  {
+    "id": "solemio",
+    "name": "Sole Mio Kitchen & Bar",
+    "cat": "food",
+    "cats": [
+      "food"
+    ],
+    "lat": 26.525996,
+    "lng": -80.186762,
+    "mins": 19,
+    "time": "17–22 min drive",
+    "mode": "drive",
+    "price": "$$",
+    "address": "8794 W Boynton Beach Blvd, Ste 108, Boynton Beach, FL 33472",
+    "phone": "561-740-4044",
+    "yelp": "https://www.yelp.com/biz/sole-mio-kitchen-and-bar-boynton-beach",
+    "website": "https://solemiokitchenbar.com/",
+    "photo": "images/spots/solemio.jpg",
+    "desc": "An owner pick — a family-friendly Italian kitchen and bar in Canyon Town Plaza (formerly Nicoletta’s) with NY-style hand-tossed pizza, pasta, and Italian comfort dishes.",
+    "tags": [
+      "family",
+      "local"
+    ],
+    "primary": "food",
+    "hours": "Tue–Thu & Sun 11:00 AM–9:00 PM · Fri–Sat 11:00 AM–10:00 PM · Closed Mon",
+    "keywords": "italian pizza pasta family owner pick owner recommendation west boynton"
+  },
+  {
+    "id": "bramers",
+    "name": "Bramer’s Brazilian Cuisine",
+    "cat": "food",
+    "cats": [
+      "food"
+    ],
+    "lat": 26.550734,
+    "lng": -80.075604,
+    "mins": 4,
+    "time": "3–6 min drive",
+    "mode": "drive",
+    "price": "$$",
+    "address": "1035 Gateway Blvd, Ste 201, Boynton Beach, FL 33426",
+    "phone": "561-316-9926",
+    "yelp": "https://www.yelp.com/biz/bramers-brazilian-cuisine-boynton-beach-2",
+    "website": "https://bramersbc.com/",
+    "photo": "images/spots/bramers.jpg",
+    "desc": "An owner pick — a casual Brazilian spot just down Gateway Boulevard serving classic Brazilian dishes, pizza, and açaí bowls, with weekday happy hour.",
+    "tags": [
+      "family",
+      "local"
+    ],
+    "primary": "food",
+    "hours": "Sun–Thu 11:00 AM–9:30 PM · Fri–Sat 11:00 AM–10:00 PM",
+    "keywords": "brazilian pizza casual owner pick owner recommendation gateway"
+  },
+  {
+    "id": "hive",
+    "name": "The Hive Waterfront Restaurant & Tiki Bar",
+    "cat": "food",
+    "cats": [
+      "food",
+      "waterfront"
+    ],
+    "lat": 26.57289,
+    "lng": -80.08061,
+    "mins": 2,
+    "time": "2–4 min drive",
+    "mode": "drive",
+    "price": "$$",
+    "address": "2412 Floral Rd, Lantana, FL 33462",
+    "phone": "561-513-9168",
+    "yelp": "https://www.yelp.com/biz/the-hive-waterfront-restaurant-and-tiki-lake-worth",
+    "photo": "images/spots/hive.jpg",
+    "desc": "A casual waterfront restaurant and tiki bar less than a mile from Golden Mango Oasis, with outdoor seating on the water, smoked fish dip, peel & eat shrimp, burgers, and daily happy hour 3–7 PM.",
+    "tags": [
+      "local",
+      "yearround"
+    ],
+    "primary": "food",
+    "hours": "Daily from 11:00 AM (late on Fri & Sat)",
+    "keywords": "hive tiki bar waterfront seafood american lantana burgers"
+  },
+  {
+    "id": "figbarrel",
+    "name": "The Fig & Barrel",
+    "cat": "food",
+    "cats": [
+      "food",
+      "datenight",
+      "secrets"
+    ],
+    "lat": 26.550758,
+    "lng": -80.075133,
+    "mins": 4,
+    "time": "3–6 min drive",
+    "mode": "drive",
+    "price": "$$",
+    "address": "1010 Gateway Blvd, Ste 101, Boynton Beach, FL 33426",
+    "phone": "561-877-2132",
+    "yelp": "https://www.yelp.com/biz/the-fig-and-barrel-boynton-beach",
+    "website": "https://thefigandbarrel.com/",
+    "photo": "images/spots/figbarrel.jpg",
+    "desc": "An owner pick — a hidden gem along Gateway Boulevard serving Spanish-style tapas, pintxos, charcuterie boards, and wine.",
+    "tags": [
+      "datenight",
+      "secrets",
+      "local"
+    ],
+    "primary": "food",
+    "hours": "Wed–Sat 5:30 PM–10:00 PM · Closed Sun–Tue",
+    "keywords": "tapas pintxos wine charcuterie hidden gem owner pick owner recommendation gateway"
+  },
+  {
+    "id": "secondrodeo",
+    "name": "Second Rodeo",
+    "cat": "drinks",
+    "cats": [
+      "drinks",
+      "food",
+      "datenight"
+    ],
+    "lat": 26.527048,
+    "lng": -80.056893,
+    "mins": 8,
+    "time": "7–10 min drive",
+    "mode": "drive",
+    "price": "$$",
+    "address": "640 E Ocean Ave, Ste 6, Boynton Beach, FL 33435",
+    "phone": "561-906-2950",
+    "yelp": "https://www.yelp.com/biz/second-rodeo-boynton-beach",
+    "website": "https://www.secondrodeolounge.com/",
+    "photo": "images/spots/secondrodeo.jpg",
+    "desc": "An owner pick — a cocktail kitchen in downtown Boynton Beach with refined Americana plates and creative cocktails, great for date night and late nights. A café next door serves espresso and brunch plates Wednesday–Sunday mornings.",
+    "tags": [
+      "datenight",
+      "local"
+    ],
+    "primary": "drinks",
+    "hours": "Wed–Sat 6:00 PM–2:00 AM · Sun 6:00 PM–10:00 PM · Closed Mon–Tue",
+    "keywords": "cocktails lounge cocktail kitchen date night late night owner pick owner recommendation"
+  },
+  {
+    "id": "lantanabeach",
+    "name": "Lantana Beach Park (Lantana Municipal Beach)",
+    "cat": "parks",
+    "cats": [
+      "parks",
+      "waterfront"
+    ],
+    "lat": 26.584598,
+    "lng": -80.038303,
+    "mins": 8,
+    "time": "7–10 min drive",
+    "mode": "drive",
+    "price": "Free (paid parking)",
+    "address": "100 N Ocean Blvd, Lantana, FL 33462",
+    "phone": "561-540-5754",
+    "yelp": "https://www.yelp.com/biz/lantana-municipal-beach-lantana",
+    "website": "https://lantana.org/232/Municipal-Beach-Park",
+    "photo": "images/spots/lantanabeach.jpg",
+    "desc": "An owner pick — about 750 feet of ocean beach with lifeguards, a playground and rock climbing wall for kids, a sand volleyball court, and first-come picnic grills and tables. Dune Deck Café sits right on the beach.",
+    "tags": [
+      "beach",
+      "family",
+      "sunset",
+      "yearround"
+    ],
+    "primary": "parks",
+    "hours": "Daily · Sunrise to sundown",
+    "keywords": "beach lantana dune deck cafe lifeguards playground volleyball grills owner pick owner recommendation"
+  },
+  {
+    "id": "boyntonmarina",
+    "name": "Boynton Harbor Marina",
+    "cat": "waterfront",
+    "cats": [
+      "waterfront",
+      "explore",
+      "parks"
+    ],
+    "lat": 26.528571,
+    "lng": -80.05457,
+    "mins": 9,
+    "time": "8–11 min drive",
+    "mode": "drive",
+    "price": "Free",
+    "address": "735 Casa Loma Blvd, Boynton Beach, FL 33435",
+    "phone": "561-735-7955",
+    "yelp": "https://www.yelp.com/biz/boynton-harbor-marina-boynton-beach",
+    "website": "https://www.boynton-beach.org/255/Marina-Waterfront",
+    "photo": "images/spots/boyntonmarina.jpg",
+    "desc": "An owner pick — Boynton’s downtown Intracoastal marina with drift fishing and scuba charters, boat and jet ski rentals, and waterfront dining. The Tiki Taxi water taxi leaves from the marina next to Two Georges.",
+    "tags": [
+      "family",
+      "yearround"
+    ],
+    "primary": "waterfront",
+    "hours": "Mon–Thu 8:00 AM–5:00 PM · Fri 8:00 AM–6:00 PM · Sat–Sun 7:00 AM–6:00 PM (marina office)",
+    "keywords": "marina intracoastal boat rental jet ski drift fishing scuba tiki taxi water taxi owner pick owner recommendation"
+  },
+  {
+    "id": "rapids",
+    "name": "Rapids Water Park",
+    "cat": "explore",
+    "cats": [
+      "explore",
+      "parks"
+    ],
+    "lat": 26.771323,
+    "lng": -80.106817,
+    "mins": 22,
+    "time": "20–26 min drive",
+    "mode": "drive",
+    "price": "$$$",
+    "address": "6566 N Military Trail, Riviera Beach, FL 33407",
+    "phone": "561-842-8756",
+    "yelp": "https://www.yelp.com/biz/rapids-waterpark-riviera-beach",
+    "website": "https://rapidswaterpark.com/",
+    "photo": "images/spots/rapids.jpg",
+    "desc": "An owner pick — South Florida’s largest water park, with thrill slides, family raft rides, a kids’ area, and cabanas. Open seasonally, so check the official park calendar before you go.",
+    "tags": [
+      "family",
+      "seasonal"
+    ],
+    "primary": "explore",
+    "hours": "Seasonal · Hours vary by date (see official park calendar)",
+    "keywords": "waterpark water park slides kids family owner pick owner recommendation rapids"
+  },
+  {
+    "id": "boyntontowncenter",
+    "name": "Boynton Town Center",
+    "cat": "explore",
+    "cats": [
+      "explore"
+    ],
+    "lat": 26.535357,
+    "lng": -80.089063,
+    "mins": 8,
+    "time": "7–10 min drive",
+    "mode": "drive",
+    "price": "$$",
+    "address": "1000 N Congress Ave, Boynton Beach, FL 33426",
+    "phone": "",
+    "yelp": "https://www.yelp.com/biz/boynton-town-center-boynton-beach-4",
+    "photo": "images/spots/boyntontowncenter.jpg",
+    "desc": "An owner pick — a shopping center in the heart of Boynton Beach with apparel, beauty, fitness, and food & drink shops.",
+    "tags": [
+      "shopping"
+    ],
+    "primary": "explore",
+    "hours": "Store hours vary",
+    "keywords": "shopping center shops owner pick owner recommendation"
+  },
+  {
+    "id": "pbnational",
+    "name": "Palm Beach National Golf & Country Club",
+    "cat": "golf",
+    "cats": [
+      "golf",
+      "explore"
+    ],
+    "lat": 26.628288,
+    "lng": -80.163846,
+    "mins": 19,
+    "time": "17–22 min drive",
+    "mode": "drive",
+    "price": "$$",
+    "address": "7500 Saint Andrews Rd, Lake Worth, FL 33467",
+    "phone": "561-965-3381",
+    "yelp": "",
+    "website": "https://www.palmbeachnational.com/",
+    "photo": "images/spots/pbnational.jpg",
+    "desc": "An owner pick — a public 18-hole championship course (Joe Lee design) with TifEagle greens, a state-of-the-art driving range, and a bar & grill. No private membership required.",
+    "tags": [
+      "golf",
+      "public-golf",
+      "yearround"
+    ],
+    "season": "Public · 18 holes",
+    "rateNote": "Public 18-hole course; rates vary by season and tee time — check online tee times for current pricing",
+    "primary": "golf",
+    "hours": "Daily · Sunrise–11:00 PM",
+    "keywords": "golf public golf owner pick owner recommendation palm beach national"
   }
 ];
 })();
