@@ -1,19 +1,6 @@
-/* Four Creeks Retreat · Digital Guidebook · Sand and Stay */
+/* four-creeks · Digital House Manual (home only) · Sand and Stay */
 (function () {
   "use strict";
-  const D = window.FOURCREEKS;
-  const CATS = Object.fromEntries(D.categories.map(c => [c.id, c]));
-  const BASE = Object.fromEntries(D.spots.filter(s => !s.ref).map(s => [s.id, s]));
-  const SPOTS = D.spots.map(s => s.ref ? Object.assign({}, BASE[s.ref], { id: s.id, cat: s.cat, ref: s.ref }) : s);
-  const BY_ID = Object.fromEntries(SPOTS.map(s => [s.id, s]));
-
-  const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
-  const telHref = p => "tel:" + String(p).replace(/[^\d+]/g, "");
-  const ORIGIN = "159 Main St E, Girard, PA 16417";
-  const enc = s => encodeURIComponent(s).replace(/%20/g, "+");
-  const gmaps = s => "https://www.google.com/maps/dir/?api=1&origin=" + enc(ORIGIN) + "&destination=" + enc(s.address);
-  const amaps = s => "https://maps.apple.com/?saddr=" + enc(ORIGIN) + "&daddr=" + enc(s.address) + "&dirflg=" + (/walk/i.test(s.time || "") ? "w" : "d");
-
   const I = {
     pin: '<svg viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>',
     phone: '<svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>',
@@ -31,6 +18,7 @@
     help: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.7.4-1.1.9-1.1 1.8"/><circle cx="12" cy="17" r=".6"/></svg>',
     map: '<svg viewBox="0 0 24 24"><path d="M4 6.5 9 4.5l6 2 5-2v13l-5 2-6-2-5 2z"/><path d="M9 4.5v13M15 6.5v13"/></svg>',
     home: '<svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7"/><path d="M6 9.5V20h12V9.5"/></svg>',
+    cross: '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
     sun: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3 7 7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7"/></svg>'
   };
   document.querySelectorAll("[data-ico]").forEach(el => { const k = el.getAttribute("data-ico"); if (I[k]) el.innerHTML = I[k]; });
@@ -58,162 +46,58 @@
     }).catch(() => { b.textContent = "Select & copy"; });
   });
 
-  /* ---------------- Explore list ---------------- */
-  const filtersEl = document.getElementById("filters");
-  const listEl = document.getElementById("spotList");
-  const countEl = document.getElementById("listCount");
-  const crawlBanner = document.getElementById("crawlBanner");
-  let current = "all";
-
-  filtersEl.innerHTML = [{ id: "all", label: "All", color: "#A68952" }].concat(D.categories).map(c =>
-    '<button class="pill" type="button" role="tab" data-cat="' + c.id + '" aria-selected="false"><i style="--c:' + c.color + '"></i>' + esc(c.label) + "</button>"
-  ).join("");
-
-  function cardHTML(s) {
-    const c = CATS[s.cat];
-    const badges = [];
-    if (s.badge) badges.push('<span class="badge gold">' + esc(s.badge) + "</span>");
-    if (s.tag) badges.push('<span class="badge sage">' + esc(s.tag) + "</span>");
-    return '<article class="spot' + (s.photo ? " has-photo" : "") + (s.badge ? " closest" : "") + '" id="spot-' + s.id + '" data-id="' + s.id + '" style="--c:' + c.color + '">' +
-      (s.photo ? '<div class="spot-photo"><img src="./img/spots/' + s.photo + '.jpg" alt="' + esc(s.name) + '" loading="lazy" decoding="async"></div>' : "") +
-      '<div class="spot-inner"' + (s.photo ? ' style="padding:0 16px 16px"' : "") + ">" +
-      '<div class="spot-top"><div class="spot-title"><h3>' + esc(s.name) + (s.price ? '<span class="price">' + esc(s.price) + "</span>" : "") + "</h3>" +
-        (badges.length ? '<div class="badges">' + badges.join("") + "</div>" : "") + "</div></div>" +
-      (s.season ? '<span class="spot-season' + (s.seasonal ? " seasonal" : "") + '">' + esc(s.season) + "</span>" : "") +
-      (s.desc ? '<p class="spot-desc">' + esc(s.desc) + "</p>" : "") +
-      '<div class="spot-meta">' +
-        '<div class="row">' + I.pin + "<span>" + esc(s.address) + "</span></div>" +
-        (s.phone ? '<div class="row">' + I.phone + '<span><a href="' + telHref(s.phone) + '">' + esc(s.phone) + "</a></span></div>" : "") +
-        (s.time ? '<div class="row">' + (/walk/i.test(s.time) ? I.pin : I.car) + "<span>" + esc(s.time) + " from Four Creeks Retreat</span></div>" : "") +
-      "</div>" +
-      (s.hours ? '<p class="spot-hours"><b>Hours:</b> ' + esc(s.hours) + "</p>" : "") +
-      '<div class="spot-actions">' +
-        (s.phone ? '<a class="primary" href="' + telHref(s.phone) + '">' + I.phone + "Call " + esc(s.phone) + "</a>" : "") +
-        '<a href="' + amaps(s) + '" target="_blank" rel="noopener">' + I.nav + "Apple Maps</a>" +
-        '<a href="' + gmaps(s) + '" target="_blank" rel="noopener">' + I.nav + "Google Maps Directions</a>" +
-      "</div></div>" +
-    "</article>";
-  }
-
-  function renderList(cat) {
-    let html = "";
-    let n = 0;
-    if (cat === "all") {
-      D.categories.forEach(c => {
-        const group = SPOTS.filter(s => s.cat === c.id);
-        if (!group.length) return;
-        html += '<h3 class="group-label">' + esc(c.label) + "</h3>";
-        group.forEach(s => { html += cardHTML(s); n++; });
-      });
-    } else {
-      SPOTS.filter(s => s.cat === cat).forEach(s => { html += cardHTML(s); n++; });
-    }
-    listEl.innerHTML = html;
-    countEl.textContent = n + " places · " + (cat === "all" ? "All favorites" : CATS[cat].label);
-    crawlBanner.hidden = cat !== "icecream";
-  }
-
-  function setFilter(cat, opts) {
-    opts = opts || {};
-    if (cat !== "all" && !CATS[cat]) cat = "all";
-    current = cat;
-    filtersEl.querySelectorAll(".pill").forEach(p => {
-      const on = p.dataset.cat === cat;
-      p.classList.toggle("active", on);
-      p.setAttribute("aria-selected", String(on));
-      if (on && opts.scrollPill !== false) p.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
-    });
-    renderList(cat);
-  }
-  filtersEl.addEventListener("click", e => { const b = e.target.closest(".pill"); if (b) setFilter(b.dataset.cat); });
-
-  function highlightCard(id) {
-    document.querySelectorAll(".spot.highlight").forEach(el => el.classList.remove("highlight"));
-    const card = document.getElementById("spot-" + id);
-    if (card) { card.classList.add("highlight"); card.scrollIntoView({ behavior: "smooth", block: "start" }); }
-  }
-  function focusSpot(id) {
-    const s = BY_ID[id];
-    if (!s) return;
-    if (current !== "all" && current !== s.cat) setFilter(s.cat);
-    setTimeout(() => highlightCard(id), 60);
-  }
-  document.addEventListener("click", e => {
-    const f = e.target.closest("[data-focus]");
-    if (f) { e.preventDefault(); focusSpot(f.getAttribute("data-focus")); }
-  });
-
-  /* ---------------- Plan My Day ---------------- */
-  const planList = document.getElementById("planList");
-  planList.innerHTML = D.plans.map(p =>
-    '<article class="plan ' + (p.tone || "") + '" id="plan-' + p.id + '">' +
-      '<div class="plan-head"><div class="plan-kicker">' + esc(p.kicker) + "</div><h3>" + esc(p.title) + '</h3><p class="plan-blurb">' + esc(p.blurb) + "</p></div>" +
-      '<ol class="plan-stops">' + p.stops.map(st => {
-        const s = st.spot ? BY_ID[st.spot] : null;
-        return '<li class="stop"><span class="stop-dot' + (st.home ? " home" : "") + '"></span><div>' +
-          '<div class="stop-time">' + esc(st.time) + "</div>" +
-          '<div class="stop-text">' + esc(st.text) + "</div>" +
-          (s ? '<a class="stop-link" href="#explore" data-focus="' + s.id + '">' + esc(s.name) + (s.time ? " · " + esc(s.time) : "") + "</a>" : (st.home ? '<span class="stop-link">Four Creeks Retreat</span>' : "")) +
-        "</div></li>";
-      }).join("") + "</ol>" +
-      (p.note ? '<p class="plan-note">' + esc(p.note) + "</p>" : "") +
-    "</article>"
-  ).join("");
 
   /* ---------------- Navigation ---------------- */
-  function topOffset() { return document.getElementById("topbar").getBoundingClientRect().height + 4; }
-  function scrollToEl(el, extra) {
+  function topOffset() {
+    const tb = document.getElementById("topbar");
+    return (tb ? tb.getBoundingClientRect().height : 0) + 4;
+  }
+  function scrollToEl(el) {
     if (!el) return;
-    const y = el.getBoundingClientRect().top + window.scrollY - topOffset() - (extra || 0);
+    const y = el.getBoundingClientRect().top + window.scrollY - topOffset();
     window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
   }
   document.querySelectorAll("[data-jump]").forEach(a => {
     a.addEventListener("click", e => {
-      e.preventDefault();
-      const target = a.getAttribute("data-jump");
-      const filter = a.getAttribute("data-filter");
-      if (target === "explore") {
-        setFilter(filter || "all");
-        scrollToEl(document.getElementById("explore"));
-      } else if (target === "contact") {
-        scrollToEl(document.getElementById("contact"));
-      } else {
-        scrollToEl(document.getElementById(target));
-      }
-      if (a.closest(".jump") && history.replaceState) history.replaceState(null, "", "#" + target);
-    });
-  });
-  document.querySelectorAll('a[href^="#"]:not([data-jump])').forEach(a => {
-    a.addEventListener("click", e => {
-      const id = a.getAttribute("href").slice(1);
-      const el = document.getElementById(id);
+      const el = document.getElementById(a.getAttribute("data-jump"));
       if (!el) return;
       e.preventDefault();
       scrollToEl(el);
     });
   });
+  const brand = document.querySelector(".brand[href='#top']");
+  if (brand) brand.addEventListener("click", e => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); });
 
+  // Active state highlighting on scroll
   const sections = [
-    { id: "map", key: "map" }, { id: "house", key: "house" }, { id: "explore", key: "explore" }, { id: "plans", key: "plans" }, { id: "contact", key: "contact" }
+    { id: "glance", key: "glance" }, { id: "house", key: "house" }, { id: "contact", key: "contact" },
+    { id: "local-guide", key: "local-guide" }, { id: "emergency", key: "emergency" }, { id: "book", key: "book" }
   ];
+  const bottomKey = k => (k === "contact" ? "contact" : (k === "emergency" || k === "local-guide" || k === "book") ? "emergency" : "house");
   function updateActive() {
     const y = window.scrollY + topOffset() + 40;
     let active = null, best = -1;
-    sections.forEach(s => { const el = document.getElementById(s.id); if (!el) return; const t = el.getBoundingClientRect().top + window.scrollY; if (t <= y && t >= best) { best = t; active = s.key; } });
-    document.querySelectorAll(".bottomnav a").forEach(a => a.classList.toggle("active", a.getAttribute("data-jump") === active || (active === "explore" && a.getAttribute("data-jump") === "map")));
-    const jumpKey = active === "contact" ? "house" : active;
-    document.querySelectorAll(".jump a").forEach(a => a.classList.toggle("active", !a.hasAttribute("data-filter") && a.getAttribute("data-jump") === jumpKey));
+    sections.forEach(s => {
+      const el = document.getElementById(s.id);
+      if (!el) return;
+      const t = el.getBoundingClientRect().top + window.scrollY;
+      if (t <= y && t >= best) { best = t; active = s.key; }
+    });
+    document.querySelectorAll(".bottomnav a[data-jump]").forEach(a => a.classList.toggle("active", a.getAttribute("data-jump") === bottomKey(active)));
+    const jumpKey = active === "contact" ? "contact" : active;
+    document.querySelectorAll(".jump a[data-jump]").forEach(a => a.classList.toggle("active", a.getAttribute("data-jump") === jumpKey));
   }
   window.addEventListener("scroll", updateActive, { passive: true });
 
+  // Measure topbar for sticky offsets
   function measure() {
-    const h = document.getElementById("topbar").getBoundingClientRect().height - (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--sat")) || 0);
+    const tb = document.getElementById("topbar");
+    if (!tb) return;
+    const h = tb.getBoundingClientRect().height - (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--sat")) || 0);
     document.documentElement.style.setProperty("--topbar-h", Math.round(h) + "px");
   }
   window.addEventListener("resize", measure);
 
   measure();
-  setFilter("all", { scrollPill: false });
   updateActive();
-  window.FOURCREEKS_APP = { setFilter, getFilter: () => current };
 })();

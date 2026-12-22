@@ -4,14 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1B2A3D">
-<meta name="description" content="Digital guest guidebook for Private Heated Pool Villa by Sand and Stay, 3206 Palm Drive, Delray Beach, FL: house guide, interactive local map, day plans, groceries and emergency info.">
+<meta name="description" content="Digital House Manual for Private Heated Pool Villa by Sand and Stay, 3206 Palm Drive, Delray Beach, FL: house guide with check-in, Wi-Fi, parking, amenities, house rules, and host and emergency contacts.">
 <meta name="robots" content="noindex">
-<title>Private Heated Pool Villa · Digital Guidebook · Sand and Stay</title>
+<title>Private Heated Pool Villa · House Manual · Sand and Stay</title>
 <link rel="icon" href="./img/emblem.png">
 <link rel="apple-touch-icon" href="./img/emblem.png">
 <link rel="preload" href="./img/cover-beach.jpg" as="image">
-<link rel="stylesheet" href="./vendor/leaflet.css">
-<link rel="stylesheet" href="./style.css?v=1">
+<link rel="stylesheet" href="./style.css?v=2">
 </head>
 <body>
 
@@ -22,12 +21,11 @@
     <span class="brand-txt"><b>Sand and Stay</b><small>Private Heated Pool Villa</small></span>
   </a>
   <nav class="jump" id="jump" aria-label="Quick jump">
-    <a href="#map" data-jump="map">Interactive Map</a>
+    <a href="#glance" data-jump="glance">At a Glance</a>
     <a href="#house" data-jump="house">House Guide</a>
-    <a href="#plans" data-jump="plans">Plan My Day</a>
-    <a href="#map" data-jump="map" data-filter="parks">Beaches &amp; Parks</a>
-    <a href="#map" data-jump="map" data-filter="groceries">Groceries</a>
-    <a href="#map" data-jump="map" data-filter="emergency">Emergency</a>
+    <a href="#contact" data-jump="contact">Contact</a>
+    <a href="#emergency" data-jump="emergency">Emergency</a>
+    <a class="jump-ext" href="https://sandandstay.github.io/Guides/palm-drive-map/" target="_blank" rel="noopener">Local Guide ↗</a>
   </nav>
 </header>
 
@@ -37,15 +35,15 @@
   <img class="hero-img" src="./img/cover-beach.jpg" alt="Turquoise Atlantic Ocean and a palm-lined sandy beach near Delray Beach" width="1080" height="1440" fetchpriority="high">
   <div class="hero-shade"></div>
   <div class="hero-body">
-    <div class="hero-eyebrow"><span></span>Sand and Stay · Guest Guidebook<span></span></div>
+    <div class="hero-eyebrow"><span></span>Sand and Stay · House Manual<span></span></div>
     <h1 id="heroTitle">Private Heated<br><em>Pool Villa</em></h1>
     <p class="hero-sub">Palm Drive · Delray Beach, FL<br>Private heated saltwater pool &amp; in-law suite</p>
     <div class="hero-chips" aria-label="The home">
       <span>5 bedrooms</span><span>Sleeps 14</span><span>Heated saltwater pool</span><span>In-law suite</span>
     </div>
     <div class="hero-cta">
-      <a class="btn btn-gold" href="#map">Explore the Map</a>
-      <a class="btn btn-ghost" href="#house">House Guide</a>
+      <a class="btn btn-gold" href="#house">House Guide</a>
+      <a class="btn btn-ghost" href="https://sandandstay.github.io/Guides/palm-drive-map/" target="_blank" rel="noopener">Local Guide ↗</a>
     </div>
   </div>
   <svg class="hero-wave" viewBox="0 0 400 14" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8c25-6 50-6 75 0s50 6 75 0 50-6 75 0 50 6 75 0 50-6 75 0 25 3 25 3V14H0z"/></svg>
@@ -58,14 +56,14 @@
   <p>We’re so happy to welcome you to Private Heated Pool Villa!</p>
   <p>Designed for families and groups to spread out and relax, this spacious home sits on a quiet residential street on the Delray Beach and Boynton Beach border, with a private heated saltwater pool, a tiki bar and oversized tiki lounge, and an upstairs in-law suite with its own entrance.</p>
   <p>Whether you’re starting your morning with coffee in the sunshine, enjoying a quiet afternoon by the pool, or winding down after a day at the beach, we hope this home gives you a place to slow down and feel right at home.</p>
-  <p>You’ll find the beach a short drive away and Atlantic Avenue under ten minutes away. We’ve put together this guidebook with everything you need to make the most of your stay, including home information, local favorites, and a few helpful tips.</p>
+  <p>We’ve put together this House Manual with everything you need to know about the home, including check-in, Wi-Fi, amenities, house rules, and a few helpful tips.</p>
   <p>Most importantly, we’re here if you need anything. We personally host and take pride in making sure our guests have a wonderful experience.</p>
   <p>Enjoy your stay!</p>
   <div class="signoff">Warmly,<br><b>Michael &amp; Vittoria Bean</b><small>Your hosts · Sand and Stay</small></div>
 </section>
 
 <!-- ============ At a glance ============ -->
-<section class="glance wrap" aria-label="At a glance">
+<section class="glance wrap" id="glance" aria-label="At a glance">
   <div class="glance-grid">
     <div class="g-card">
       <div class="g-ico" data-ico="pin"></div>
@@ -85,51 +83,6 @@
       <div class="g-ico" data-ico="wifi"></div>
       <div><small>Wi-Fi</small><b>Network: Delray Home</b><p class="wifi-pw">Password: <b>Delrayhome2025</b></p><p>Your personal door code is in the arrival message we sent before your stay.</p></div>
     </div>
-  </div>
-</section>
-
-<!-- ============ Map ============ -->
-<section class="sec" id="map" aria-labelledby="mapTitle">
-  <div class="wrap sec-head">
-    <div class="kicker">Local favorites</div>
-    <h2 id="mapTitle">Interactive Map</h2>
-    <p>Welcome to Delray Beach! Tap a category to filter the map and list, or tap a pin to see the details and get directions from the villa.</p>
-  </div>
-  <div class="wrap">
-    <div class="map-shell">
-      <div id="leaflet" role="region" aria-label="Map of places near Private Heated Pool Villa"></div>
-      <button class="map-reset" id="mapReset" type="button" aria-label="Fit all visible pins">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Fit pins</span>
-      </button>
-    </div>
-  </div>
-  <div class="filters-wrap" id="filtersWrap">
-    <div class="filters" id="filters" role="tablist" aria-label="Filter places by category"></div>
-  </div>
-  <div class="wrap">
-    <div class="list-meta"><span id="listCount"></span><span class="legend"><i class="lg-home"></i> Your villa</span></div>
-    <div id="emergencyPanel" class="emergency-panel" hidden>
-      <div class="emg-banner">
-        <div class="emg-911">IN AN EMERGENCY, CALL <a href="tel:911">911</a>.</div>
-        <p>For police, fire, or medical emergencies, call 911.</p>
-      </div>
-      <div class="emg-calls">
-        <a class="emg-call" href="tel:18002221222"><small>Poison Control</small><b>1-800-222-1222</b></a>
-        <a class="emg-call" href="tel:5612437800"><small>Police, non-emergency · Delray Beach Police Department</small><b>561-243-7800</b></a>
-      </div>
-      <p class="emg-safety"><b>Safety in the home:</b> A fire extinguisher and a first aid kit are provided in the home. If there is a water leak or an electrical problem, please call us right away and we’ll help.</p>
-    </div>
-    <div id="spotList" class="spot-list" aria-live="polite"></div>
-    <aside class="advice">
-      <div class="kicker">A little local advice</div>
-      <ul>
-        <li>Atlantic Avenue and downtown Delray Beach get busy on weekend evenings, especially in season, so allow extra time for parking and consider dinner reservations.</li>
-        <li>Weekend breakfast spots can get busy. Arriving early is always a good idea.</li>
-        <li>If you’re planning a beach day, bring sunscreen, water, and beach towels. Beach essentials are provided at the home.</li>
-        <li>Check restaurant hours and event schedules before heading out, as seasonal hours can change.</li>
-        <li>Don’t hesitate to ask us if you need a recommendation. We are always happy to help!</li>
-      </ul>
-    </aside>
   </div>
 </section>
 
@@ -275,14 +228,39 @@
   </div>
 </section>
 
-<!-- ============ Plan My Day ============ -->
-<section class="sec" id="plans" aria-labelledby="plansTitle">
-  <div class="wrap sec-head">
-    <div class="kicker">Curated itineraries</div>
-    <h2 id="plansTitle">Plan My Day</h2>
-    <p>Four relaxed days around the villa, the beach, Atlantic Avenue, and local nature. Tap any stop to see it on the map.</p>
+<!-- ============ Local Guide callout ============ -->
+<section class="sec local-guide" id="local-guide" aria-labelledby="lgTitle">
+  <div class="wrap">
+    <div class="lg-card">
+      <div class="kicker">Beyond the home</div>
+      <h2 id="lgTitle">Explore the Area</h2>
+      <p>Looking for restaurants, beaches, coffee, groceries, or things to do nearby? Our interactive local guide and map has our favorite spots, with photos, directions, and drive times from the home.</p>
+      <a class="btn btn-gold" href="https://sandandstay.github.io/Guides/palm-drive-map/" target="_blank" rel="noopener">Open Interactive Local Guide &amp; Map&nbsp;→</a>
+    </div>
   </div>
-  <div class="wrap plans" id="planList"></div>
+</section>
+
+<!-- ============ Emergency ============ -->
+<section class="sec" id="emergency" aria-labelledby="emgTitle">
+  <div class="wrap sec-head">
+    <div class="kicker">In case of emergency</div>
+    <h2 id="emgTitle">Emergency Contacts &amp; Home Safety</h2>
+  </div>
+  <div class="wrap emg-block">
+      <div class="emg-banner">
+    <div class="emg-911">IN AN EMERGENCY, CALL <a href="tel:911">911</a>.</div>
+    <p>For police, fire, or medical emergencies, call 911.</p>
+  </div>
+  <div class="emg-calls">
+    <a class="emg-call" href="tel:18002221222"><small>Poison Control</small><b>1-800-222-1222</b></a>
+    <a class="emg-call" href="tel:5612437800"><small>Police, non-emergency · Delray Beach Police Department</small><b>561-243-7800</b></a>
+  </div>
+    <div class="emg-grid">
+      <div class="emg-item"><small>Hospitals &amp; emergency rooms · about 4–6 min</small><b>Bethesda Hospital East ER (Baptist Health)</b><p>2815 S Seacrest Blvd, Boynton Beach, FL 33435 · <a href="tel:5617377733">561-737-7733</a><br>Hospital emergency room, open 24 hours.</p></div>
+      <div class="emg-item"><small>Urgent care · about 3–5 min</small><b>MD Now Urgent Care – East Boynton Beach</b><p>1625 S Federal Hwy, Boynton Beach, FL 33435 · <a href="tel:5619450544">561-945-0544</a><br>Urgent care on South Federal Highway.</p></div>
+    </div>
+    <p class="emg-safety"><b>Safety in the home:</b> A fire extinguisher and a first aid kit are provided in the home. If there is a water leak or an electrical problem, please call us right away and we’ll help.</p>
+  </div>
 </section>
 
 <!-- ============ Book Direct ============ -->
@@ -306,18 +284,15 @@
   <p><b>Private Heated Pool Villa</b> · 3206 Palm Drive, Delray Beach, FL 33483</p>
   <p>Hosted by <b>Michael &amp; Vittoria Bean</b></p>
   <p class="foot-brand">Sand and Stay · <a href="https://sandandstay.com" target="_blank" rel="noopener">sandandstay.com</a></p>
-  <p class="foot-note">Drive times are approximate. Seasonal businesses and attractions change hours through the year, so please check before you go.</p>
 </footer>
 
-<nav class="bottomnav" aria-label="Guidebook sections">
-  <a href="#map" data-jump="map"><span data-ico="map"></span>Map</a>
+<nav class="bottomnav" aria-label="House Manual sections">
   <a href="#house" data-jump="house"><span data-ico="home"></span>House</a>
-  <a href="#plans" data-jump="plans"><span data-ico="sun"></span>Plan</a>
   <a href="#contact" data-jump="contact"><span data-ico="phone"></span>Contact</a>
+  <a href="#emergency" data-jump="emergency"><span data-ico="cross"></span>Emergency</a>
+  <a href="https://sandandstay.github.io/Guides/palm-drive-map/" target="_blank" rel="noopener"><span data-ico="map"></span>Local Guide ↗</a>
 </nav>
 
-<script src="./vendor/leaflet.js"></script>
-<script src="./data.js?v=1"></script>
-<script src="./app.js?v=1"></script>
+<script src="./app.js?v=2"></script>
 </body>
 </html>
