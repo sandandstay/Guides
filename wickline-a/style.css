@@ -321,3 +321,26 @@ button { font: inherit; }
 .home-photo img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
 .copy-toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translate(-50%,12px);background:#1B2A3D;color:#fff;padding:10px 18px;border-radius:999px;font:600 13px/1.2 Montserrat,system-ui,sans-serif;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:2000;box-shadow:0 8px 22px rgba(0,0,0,.25)}
 .copy-toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- House Manual: home-only additions ---------- */
+.local-guide { padding-top: 30px; }
+.lg-card { background: #fff; border: 1px solid var(--line); border-radius: 24px; padding: 28px 22px; text-align: center; box-shadow: var(--shadow-sm, 0 6px 18px rgba(27,42,61,.08)); }
+.lg-card h2 { font-size: 28px; }
+.lg-card p { margin: 10px auto 16px; font-size: 14.5px; max-width: 520px; }
+.lg-card .btn { display: inline-block; }
+.jump a.jump-ext { border-color: var(--gold); color: var(--gold-soft, #E8D9B5); }
+.emg-block { margin-top: 6px; }
+.emg-grid { display: grid; gap: 10px; margin-top: 10px; }
+.emg-item { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; box-shadow: var(--shadow-sm, 0 4px 12px rgba(27,42,61,.06)); }
+.emg-item small { display: block; font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); font-weight: 700; }
+.emg-item b { display: block; font-family: var(--serif); font-size: 18px; color: var(--navy); font-weight: 600; margin-top: 2px; }
+.emg-item p { margin: 3px 0 0; font-size: 12.5px; color: var(--muted); }
+.emg-item a { color: var(--navy); font-weight: 600; }
+.emg-block .emg-safety { margin-top: 12px; }
+/* Keep every House Manual nav chip, including Local Guide, visible on phones */
+@media (max-width: 600px) {
+  .jump { flex-wrap: wrap; overflow-x: visible; row-gap: 6px; padding: 6px 12px 9px; }
+  .jump a { padding: 6px 11px; font-size: 11.5px; }
+}
+
+.lg-card .btn { white-space: nowrap; padding-left: 16px; padding-right: 16px; }

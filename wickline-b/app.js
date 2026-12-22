@@ -1,17 +1,6 @@
-/* Wickline B · Digital Guidebook · Sand and Stay */
+/* wickline-b · Digital House Manual (home only) · Sand and Stay */
 (function () {
   "use strict";
-  const D = window.GUIDE;
-  const CATS = Object.fromEntries(D.categories.map(c => [c.id, c]));
-  const SPOTS = Object.fromEntries(D.spots.map(s => [s.id, s]));
-
-  const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
-  const telHref = p => "tel:" + String(p).replace(/[^\d+]/g, "");
-  const dest = s => encodeURIComponent((s.name ? s.name + ", " : "") + s.address).replace(/%20/g, "+");
-  const ORIGIN = "323 Wickline Blvd, Unit B, Lantana, FL 33462";
-  const gmaps = s => "https://www.google.com/maps/dir/?api=1&origin=" + encodeURIComponent(ORIGIN).replace(/%20/g, "+") + "&destination=" + encodeURIComponent(s.address);
-  const amaps = s => "https://maps.apple.com/?saddr=" + encodeURIComponent(ORIGIN).replace(/%20/g, "+") + "&daddr=" + encodeURIComponent(s.address).replace(/%20/g, "+") + "&dirflg=d";
-
   const I = {
     pin: '<svg viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>',
     phone: '<svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>',
@@ -36,199 +25,6 @@
     cross: '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>'
   };
   document.querySelectorAll("[data-ico]").forEach(el => { const k = el.getAttribute("data-ico"); if (I[k]) el.innerHTML = I[k]; });
-
-  /* ---------------- Map ---------------- */
-  const map = L.map("leaflet", { zoomControl: false, attributionControl: true, scrollWheelZoom: false, tap: true });
-  const esri = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}", {
-    attribution: 'Tiles &copy; Esri &mdash; Esri, HERE, Garmin, USGS', maxZoom: 19
-  });
-  const osm = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors', maxZoom: 19
-  });
-  esri.addTo(map);
-  L.control.zoom({ position: "bottomleft" }).addTo(map);
-  let tileErr = 0;
-  esri.on("tileerror", () => { if (++tileErr > 3 && map.hasLayer(esri)) { map.removeLayer(esri); osm.addTo(map); } });
-
-  const homeIcon = L.divIcon({
-    className: "", iconSize: [40, 40], iconAnchor: [20, 20], popupAnchor: [0, -22],
-    html: '<div class="home-pin" title="Private Heated Pool Villa"><svg viewBox="0 0 24 24"><path d="M12 3 3 10.5h2.2V20h5.3v-5.5h3V20h5.3v-9.5H21z"/></svg></div>'
-  });
-  const homeMarker = L.marker([D.home.lat, D.home.lng], { icon: homeIcon, zIndexOffset: -500, title: "Private Heated Pool Villa" }).addTo(map);
-  homeMarker.bindPopup('<div class="pop-cat">Your home</div><div class="pop-name">Private Heated Pool Villa</div><div class="pop-sub">' + esc(D.home.address) + '</div>');
-
-  const CAT_GLYPH = {
-    things: I.flag, emergency: I.cross
-  };
-  function pinIcon(s, selected) {
-    const c = CATS[s.cat];
-    let inner;
-    if (s.cat === "groceries") inner = "<span>" + s.order + "</span>";
-    else if (CAT_GLYPH[s.cat]) inner = CAT_GLYPH[s.cat];
-    else inner = "<span></span>";
-    return L.divIcon({
-      className: "", iconSize: [30, 30], iconAnchor: [15, 30], popupAnchor: [0, -30],
-      html: '<div class="pin' + (selected ? " sel" : "") + '" style="--c:' + c.color + '">' + inner + "</div>"
-    });
-  }
-  const markers = {};
-  const layer = L.layerGroup().addTo(map);
-  D.spots.forEach(s => {
-    const m = L.marker([s.lat, s.lng], { icon: pinIcon(s, false), title: s.name });
-    m.bindPopup(() => '<div style="--c:' + CATS[s.cat].color + '"><div class="pop-cat">' + esc(CATS[s.cat].label) + '</div><div class="pop-name">' + esc(s.name) + (s.price ? ' <small>' + esc(s.price) + "</small>" : "") + '</div><div class="pop-sub">' + esc(s.drive ? "Drive: " + s.drive : s.address) + '</div>' + (s.feesShort ? '<div class="pop-fees">' + esc(s.feesShort) + "</div>" : "") + '<div class="pop-actions"><a class="pop-btn" href="#spot-' + s.id + '" data-goto="' + s.id + '">View details</a><a class="pop-btn pop-dir" href="' + gmaps(s) + '" target="_blank" rel="noopener">Google Maps Directions</a><a class="pop-btn pop-dir" href="' + amaps(s) + '" target="_blank" rel="noopener">Apple Maps</a></div></div>', { autoPanPaddingTopLeft: [8, 8], autoPanPaddingBottomRight: [8, 8] });
-    m.on("click", () => highlightCard(s.id, false));
-    markers[s.id] = m;
-  });
-
-  /* ---------------- Filters + list ---------------- */
-  const filtersEl = document.getElementById("filters");
-  const listEl = document.getElementById("spotList");
-  const countEl = document.getElementById("listCount");
-  const emgPanel = document.getElementById("emergencyPanel");
-  let current = "all";
-
-  const allPill = [{ id: "all", label: "All", color: "#A68952" }].concat(D.categories);
-  filtersEl.innerHTML = allPill.map(c => '<button class="pill' + (c.id === "all" ? " active" : "") + '" role="tab" type="button" data-cat="' + c.id + '" aria-selected="' + (c.id === "all") + '" style="--c:' + c.color + '"><i></i>' + esc(c.label) + "</button>").join("");
-
-  function visibleSpots(cat) {
-    let arr = cat === "all" ? D.spots.slice() : D.spots.filter(s => s.cat === cat);
-    return arr;
-  }
-
-  function cardHTML(s, showCat) {
-    const c = CATS[s.cat];
-    const badges = [];
-    if (s.badge) badges.push('<span class="badge gold">' + esc(s.badge) + "</span>");
-    if (s.tag) badges.push('<span class="badge sage">' + esc(s.tag) + "</span>");
-    if (showCat) badges.push('<span class="badge cat" style="--c:' + c.color + '">' + esc(c.short) + "</span>");
-    return '<article class="spot' + (s.badge ? " closest" : "") + '" id="spot-' + s.id + '" data-id="' + s.id + '" style="--c:' + c.color + '">' +
-      '<div class="spot-top">' +
-        (s.cat === "groceries" ? '<span class="spot-num" aria-hidden="true">' + s.order + "</span>" : "") +
-        '<div class="spot-title"><h3>' + esc(s.name) + (s.price ? '<span class="price">' + esc(s.price) + "</span>" : "") + "</h3>" +
-        (badges.length ? '<div class="badges">' + badges.join("") + "</div>" : "") + "</div>" +
-      "</div>" +
-      (s.desc ? '<p class="spot-desc">' + esc(s.desc) + "</p>" : "") +
-      (s.fees ? '<div class="spot-fees"><div class="fees-title">' + esc(s.fees.title) + "</div>" + s.fees.lines.map(l => "<p>" + esc(l) + "</p>").join("") + (s.fees.note ? '<p class="fees-note">' + esc(s.fees.note) + (s.fees.link ? ' <a href="' + esc(s.fees.link) + '" target="_blank" rel="noopener">' + esc(s.fees.linkLabel || "Booking") + "</a>" : "") + "</p>" : "") + "</div>" : "") +
-      '<div class="spot-meta">' +
-        '<div class="row">' + I.pin + "<span>" + esc(s.address) + "</span></div>" +
-        (s.phone ? '<div class="row">' + I.phone + '<span>' + (s.phoneLabel ? '<span class="lbl">' + esc(s.phoneLabel) + ": </span>" : "") + '<a href="' + telHref(s.phone) + '">' + esc(s.phone) + "</a></span></div>" : "") +
-        (s.drive ? '<div class="row">' + I.car + '<span><span class="lbl">Drive: </span>' + esc(s.drive) + "</span></div>" : "") +
-        (s.walk ? '<div class="row">' + I.walk + '<span><span class="lbl">Walk: </span>' + esc(s.walk) + "</span></div>" : "") +
-      "</div>" +
-      '<div class="spot-actions">' +
-        (s.phone ? '<a class="primary" href="' + telHref(s.phone) + '">' + I.phone + "Call " + esc(s.phone) + "</a>" : "") +
-        '<a href="' + amaps(s) + '" target="_blank" rel="noopener">' + I.nav + "Apple Maps</a>" +
-        '<a href="' + gmaps(s) + '" target="_blank" rel="noopener">' + I.nav + "Google Maps Directions</a>" +
-      "</div>" +
-    "</article>";
-  }
-
-  function renderList(cat) {
-    const spots = visibleSpots(cat);
-    let html = "";
-    if (cat === "all") {
-      D.categories.forEach(c => {
-        const group = spots.filter(s => s.cat === c.id);
-        if (!group.length) return;
-        html += '<h3 class="group-label">' + esc(c.label) + "</h3>";
-        let lastGroup = null;
-        group.forEach(s => {
-          if (s.group && s.group !== lastGroup && c.id !== "groceries") { html += '<div class="subgroup" style="font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#66707C;font-weight:700;margin:12px 4px 8px">' + esc(s.group) + "</div>"; lastGroup = s.group; }
-          html += cardHTML(s, false);
-        });
-      });
-    } else {
-      let lastGroup = null;
-      spots.forEach(s => {
-        if (s.group && s.group !== lastGroup) { html += '<h3 class="group-label">' + esc(s.group) + "</h3>"; lastGroup = s.group; }
-        html += cardHTML(s, false);
-      });
-    }
-    if (cat === "coffee") {
-      html += '<p class="spot-desc" style="margin:4px 4px 12px;font-style:italic">Weekend mornings can get busy at popular cafés, so arriving early is always a good idea.</p>';
-    }
-    listEl.innerHTML = html;
-    const label = cat === "all" ? "All places" : CATS[cat].label;
-    countEl.textContent = spots.length + " places · " + label;
-    emgPanel.hidden = cat !== "emergency";
-  }
-
-  function fitVisible() {
-    const pts = [[D.home.lat, D.home.lng]].concat(visibleSpots(current).map(s => [s.lat, s.lng]));
-    map.fitBounds(L.latLngBounds(pts), { padding: [34, 34], maxZoom: 15, animate: false });
-  }
-
-  function showMarkers() {
-    layer.clearLayers();
-    visibleSpots(current).forEach(s => layer.addLayer(markers[s.id]));
-  }
-
-  function setFilter(cat, opts) {
-    opts = opts || {};
-    current = cat;
-    filtersEl.querySelectorAll(".pill").forEach(p => {
-      const on = p.dataset.cat === cat;
-      p.classList.toggle("active", on);
-      p.setAttribute("aria-selected", String(on));
-      if (on && opts.scrollPill !== false) p.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
-    });
-    renderList(cat);
-    showMarkers();
-    map.invalidateSize();
-    fitVisible();
-  }
-
-  filtersEl.addEventListener("click", e => {
-    const b = e.target.closest(".pill");
-    if (b) setFilter(b.dataset.cat);
-  });
-  document.getElementById("mapReset").addEventListener("click", fitVisible);
-
-  function highlightCard(id, scroll) {
-    document.querySelectorAll(".spot.highlight").forEach(el => el.classList.remove("highlight"));
-    const card = document.getElementById("spot-" + id);
-    if (card) {
-      card.classList.add("highlight");
-      if (scroll) card.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  }
-
-  function focusSpot(id) {
-    const s = SPOTS[id];
-    if (!s) return;
-    if (current !== "all" && current !== s.cat) setFilter(s.cat);
-    else if (!document.getElementById("spot-" + id)) setFilter(current);
-    scrollToEl(document.getElementById("map"));
-    setTimeout(() => {
-      map.setView([s.lat, s.lng], 15, { animate: true });
-      markers[s.id].openPopup();
-      highlightCard(id, true);
-    }, 350);
-  }
-
-  document.addEventListener("click", e => {
-    const g = e.target.closest("[data-goto]");
-    if (g) { e.preventDefault(); highlightCard(g.getAttribute("data-goto"), true); map.closePopup(); return; }
-    const f = e.target.closest("[data-focus]");
-    if (f) { e.preventDefault(); focusSpot(f.getAttribute("data-focus")); }
-  });
-
-  /* ---------------- Plan My Day ---------------- */
-  const planList = document.getElementById("planList");
-  planList.innerHTML = D.plans.map(p =>
-    '<article class="plan ' + p.tone + '" id="plan-' + p.id + '">' +
-      '<div class="plan-head"><div class="plan-kicker">' + esc(p.kicker) + "</div><h3>" + esc(p.title) + '</h3><p class="plan-blurb">' + esc(p.blurb) + "</p></div>" +
-      '<ol class="plan-stops">' + p.stops.map(st => {
-        const s = st.spot ? SPOTS[st.spot] : null;
-        return '<li class="stop"><span class="stop-dot' + (st.home ? " home" : "") + '"></span><div>' +
-          '<div class="stop-time">' + esc(st.time) + "</div>" +
-          '<div class="stop-text">' + esc(st.text) + "</div>" +
-          (s ? '<a class="stop-link" href="#map" data-focus="' + s.id + '">' + I.pin.replace("<svg", '<svg style="width:13px;height:13px;fill:none;stroke:#A68952;stroke-width:1.8"') + esc(s.name) + (s.drive ? " · " + esc(s.drive) : "") + "</a>" : (st.home ? '<span class="stop-link">' + esc(D.home.name) + '</span>' : "")) +
-        "</div></li>";
-      }).join("") + "</ol>" +
-      (p.note ? '<p class="plan-note">' + esc(p.note) + "</p>" : "") +
-    "</article>"
-  ).join("");
 
   /* ---------------- Copy buttons ---------------- */
   const toast = document.getElementById("copyToast");
@@ -263,10 +59,11 @@
     else done(fallbackCopy(text));
   });
 
+
   /* ---------------- Navigation ---------------- */
   function topOffset() {
     const tb = document.getElementById("topbar");
-    return tb.getBoundingClientRect().height + 4;
+    return (tb ? tb.getBoundingClientRect().height : 0) + 4;
   }
   function scrollToEl(el) {
     if (!el) return;
@@ -275,45 +72,45 @@
   }
   document.querySelectorAll("[data-jump]").forEach(a => {
     a.addEventListener("click", e => {
+      const el = document.getElementById(a.getAttribute("data-jump"));
+      if (!el) return;
       e.preventDefault();
-      const target = a.getAttribute("data-jump");
-      const filter = a.getAttribute("data-filter");
-      if (target === "map") {
-        setFilter(filter || (a.closest(".bottomnav") ? current : "all"), { scrollPill: true });
-        if (filter) scrollToEl(document.getElementById("map"));
-        else scrollToEl(document.getElementById("map"));
-      } else if (target === "contact") {
-        scrollToEl(document.getElementById("contact"));
-      } else {
-        scrollToEl(document.getElementById(target));
-      }
+      scrollToEl(el);
     });
   });
+  const brand = document.querySelector(".brand[href='#top']");
+  if (brand) brand.addEventListener("click", e => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); });
 
   // Active state highlighting on scroll
   const sections = [
-    { id: "map", key: "map" }, { id: "house", key: "house" }, { id: "plans", key: "plans" }, { id: "contact", key: "contact" }
+    { id: "glance", key: "glance" }, { id: "house", key: "house" }, { id: "contact", key: "contact" },
+    { id: "local-guide", key: "local-guide" }, { id: "emergency", key: "emergency" }, { id: "book", key: "book" }
   ];
+  const bottomKey = k => (k === "contact" ? "contact" : (k === "emergency" || k === "local-guide" || k === "book") ? "emergency" : "house");
   function updateActive() {
     const y = window.scrollY + topOffset() + 40;
     let active = null, best = -1;
-    sections.forEach(s => { const el = document.getElementById(s.id); if (!el) return; const t = el.getBoundingClientRect().top + window.scrollY; if (t <= y && t >= best) { best = t; active = s.key; } });
-    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) active = "plans";
-    document.querySelectorAll(".bottomnav a").forEach(a => a.classList.toggle("active", a.getAttribute("data-jump") === active));
-    const jumpKey = active === "contact" ? "house" : active;
-    document.querySelectorAll(".jump a").forEach(a => a.classList.toggle("active", !a.hasAttribute("data-filter") && a.getAttribute("data-jump") === jumpKey));
+    sections.forEach(s => {
+      const el = document.getElementById(s.id);
+      if (!el) return;
+      const t = el.getBoundingClientRect().top + window.scrollY;
+      if (t <= y && t >= best) { best = t; active = s.key; }
+    });
+    document.querySelectorAll(".bottomnav a[data-jump]").forEach(a => a.classList.toggle("active", a.getAttribute("data-jump") === bottomKey(active)));
+    const jumpKey = active === "contact" ? "contact" : active;
+    document.querySelectorAll(".jump a[data-jump]").forEach(a => a.classList.toggle("active", a.getAttribute("data-jump") === jumpKey));
   }
   window.addEventListener("scroll", updateActive, { passive: true });
 
   // Measure topbar for sticky offsets
   function measure() {
-    const h = document.getElementById("topbar").getBoundingClientRect().height - (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--sat")) || 0);
+    const tb = document.getElementById("topbar");
+    if (!tb) return;
+    const h = tb.getBoundingClientRect().height - (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--sat")) || 0);
     document.documentElement.style.setProperty("--topbar-h", Math.round(h) + "px");
   }
-  window.addEventListener("resize", () => { measure(); map.invalidateSize(); });
+  window.addEventListener("resize", measure);
 
   measure();
-  setFilter("all", { scrollPill: false });
   updateActive();
-  window.GUIDE_APP = { map, markers, setFilter, getFilter: () => current };
 })();

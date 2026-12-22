@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1B2A3D">
-<meta name="description" content="Digital guest guidebook for Four Creeks Retreat by Sand and Stay, 159 Main St E, Girard, PA: house guide, interactive local map, Ice Cream Crawl, fishing, day plans and emergency info.">
+<meta name="description" content="Digital House Manual for Four Creeks Retreat by Sand and Stay, 159 Main St E, Girard, PA: house guide with check-in, Wi-Fi, parking, amenities, house rules, and host and emergency contacts.">
 <meta name="robots" content="noindex">
-<title>Four Creeks Retreat · Digital Guidebook · Sand and Stay</title>
+<title>Four Creeks Retreat · House Manual · Sand and Stay</title>
 <link rel="icon" href="./img/emblem.png">
 <link rel="apple-touch-icon" href="./img/emblem.png">
 <link rel="preload" href="./img/cover-front.jpg" as="image">
-<link rel="stylesheet" href="./style.css?v=1">
+<link rel="stylesheet" href="./style.css?v=2">
 </head>
 <body>
 
@@ -21,13 +21,11 @@
     <span class="brand-txt"><b>Sand and Stay</b><small>Four Creeks Retreat</small></span>
   </a>
   <nav class="jump" id="jump" aria-label="Quick jump">
-    <a href="#map" data-jump="map">Interactive Map</a>
+    <a href="#glance" data-jump="glance">At a Glance</a>
     <a href="#house" data-jump="house">House Guide</a>
-    <a href="#explore" data-jump="explore">Explore</a>
-    <a href="#explore" data-jump="explore" data-filter="icecream">Ice Cream Crawl</a>
-    <a href="#explore" data-jump="explore" data-filter="fishing">Fishing</a>
-    <a href="#plans" data-jump="plans">Plan My Day</a>
+    <a href="#contact" data-jump="contact">Contact</a>
     <a href="#emergency" data-jump="emergency">Emergency</a>
+    <a class="jump-ext" href="https://sandandstay.github.io/Guides/four-creeks-map/" target="_blank" rel="noopener">Local Guide ↗</a>
   </nav>
 </header>
 
@@ -37,15 +35,15 @@
   <img class="hero-img" src="./img/cover-front.jpg" alt="The blue front exterior and garden of Four Creeks Retreat in Girard, Pennsylvania" width="1000" height="665" fetchpriority="high">
   <div class="hero-shade"></div>
   <div class="hero-body">
-    <div class="hero-eyebrow"><span></span>Sand and Stay · Guest Guidebook<span></span></div>
+    <div class="hero-eyebrow"><span></span>Sand and Stay · House Manual<span></span></div>
     <h1 id="heroTitle">Four Creeks<br><em>Retreat</em></h1>
     <p class="hero-sub">159 Main St E · Girard, PA<br>Walking distance to Elk Creek · Steelhead Alley · Lake Erie</p>
     <div class="hero-chips" aria-label="The home">
       <span>6 bedrooms</span><span>Sleeps 14</span><span>Hot tub · Adults only</span><span>Koi pond</span><span>Fish-cleaning station</span>
     </div>
     <div class="hero-cta">
-      <a class="btn btn-gold" href="https://four-creeks-map.netlify.app" target="_blank" rel="noopener">Explore the Map</a>
-      <a class="btn btn-ghost" href="#house">House Guide</a>
+      <a class="btn btn-gold" href="#house">House Guide</a>
+      <a class="btn btn-ghost" href="https://sandandstay.github.io/Guides/four-creeks-map/" target="_blank" rel="noopener">Local Guide ↗</a>
     </div>
   </div>
   <svg class="hero-wave" viewBox="0 0 400 14" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8c25-6 50-6 75 0s50 6 75 0 50-6 75 0 50 6 75 0 50-6 75 0 50-6 75 0 25 3 25 3V14H0z"/></svg>
@@ -60,6 +58,7 @@
   <p>For Kim and Gary, Four Creeks was always about more than restoring a beautiful home. They envisioned a place where families could reunite, friends could gather, organizations could retreat and guests could find a little rest and restoration.</p>
   <p>We’re Michael and Vittoria, your co-hosts, and we’re grateful to be part of helping Kim and Gary share this special home with you. Funny enough, we all happened to be in Italy at the exact same time and got to share a little time together there!</p>
   <p>Whether you’re here for a fishing getaway, a family reunion, a retreat or simply some time away, we hope Four Creeks becomes a place where you can slow down, reconnect and make memories. As Kim and Gary envisioned, this is a home for reunion, retreat and restoration.</p>
+  <p>We’ve put together this House Manual with everything you need to know about the home, including check-in, Wi-Fi, amenities, house rules, and a few helpful tips.</p>
   <p>We’re so glad you’re here. Welcome to Four Creeks!</p>
   <div class="owners">
     <img src="./img/owners-hosts-italy.jpg" alt="Kim &amp; Gary Nishizaki with Michael &amp; Vittoria Bean in Italy" width="1500" height="1125" loading="lazy">
@@ -69,7 +68,7 @@
 </section>
 
 <!-- ============ At a glance ============ -->
-<section class="glance wrap" aria-label="At a glance">
+<section class="glance wrap" id="glance" aria-label="At a glance">
   <div class="glance-grid">
     <div class="g-card">
       <div class="g-ico" data-ico="pin"></div>
@@ -93,23 +92,6 @@
       </div>
     </div>
   </div>
-</section>
-
-<!-- ============ Interactive map promo (near top) ============ -->
-<section class="wrap map-promo-top" id="map" aria-labelledby="mapPromoTitle">
-  <a class="mapcard" href="https://four-creeks-map.netlify.app" target="_blank" rel="noopener">
-    <div class="mapcard-img">
-      <img src="./img/creek-bridge.jpg" alt="A creek and bridge near Four Creeks Retreat" width="1000" height="665" loading="lazy">
-      <span class="mapcard-badge">57 local spots · Audited Dec 2026</span>
-    </div>
-    <div class="mapcard-body">
-      <div class="kicker">Your interactive guest map</div>
-      <h3 id="mapPromoTitle">Explore the Four Creeks Local Map</h3>
-      <p>Tap any pin for directions, real photos, hours, and seasonal notes — plus the interactive Ice Cream Crawl checklist.</p>
-      <ul class="mapcard-feats"><li>Walkable spots</li><li>Food &amp; coffee</li><li>Ice Cream Crawl</li><li>Wineries &amp; brews</li><li>Fishing &amp; creeks</li><li>Seasonal hours</li></ul>
-      <span class="btn btn-gold">Open the Interactive Map</span>
-    </div>
-  </a>
 </section>
 
 <!-- ============ House Guide ============ -->
@@ -265,47 +247,16 @@
   </div>
 </section>
 
-<!-- ============ Explore ============ -->
-<section class="sec" id="explore" aria-labelledby="exploreTitle">
-  <div class="wrap sec-head">
-    <div class="kicker">Local favorites</div>
-    <h2 id="exploreTitle">Explore Girard, Elk Creek &amp; Lake Erie</h2>
-    <p>Welcome! We’re so happy to have you staying with us in historic Girard, in the heart of Steelhead Alley. Here are some of our favorite places, with directions from Four Creeks Retreat. For all 57 spots, open the interactive map.</p>
-    <p><a class="btn btn-gold" href="https://four-creeks-map.netlify.app" target="_blank" rel="noopener">Open the Interactive Map · four-creeks-map.netlify.app</a></p>
-  </div>
-  <div class="filters-wrap" id="filtersWrap">
-    <div class="filters" id="filters" role="tablist" aria-label="Filter places by category"></div>
-  </div>
+<!-- ============ Local Guide callout ============ -->
+<section class="sec local-guide" id="local-guide" aria-labelledby="lgTitle">
   <div class="wrap">
-    <div class="list-meta"><span id="listCount"></span><span class="legend"><i class="lg-home"></i> From Four Creeks Retreat</span></div>
-    <div id="crawlBanner" class="crawl-banner" hidden>
-      <div class="cb-k">A Four Creeks signature</div>
-      <h3>The Four Creeks Ice Cream Crawl</h3>
-      <p><b>Seasonal · May through end of September only.</b> Build your own tasting tour through five of our favorite local ice cream spots, from house gelato on Main Street to a 1950s drive-in across the Ohio line. Check off stops with the interactive checklist on the <a href="https://four-creeks-map.netlify.app" target="_blank" rel="noopener">interactive map</a>.</p>
-      <p><b>Winter guests:</b> when the stands close, try Mama Bears Coffee &amp; Gelato (weekdays, year-round), Godfrey Run Farm Market (through New Year’s), or Niagara Creamery in Erie.</p>
+    <div class="lg-card">
+      <div class="kicker">Beyond the home</div>
+      <h2 id="lgTitle">Explore the Area</h2>
+      <p>Looking for restaurants, beaches, coffee, groceries, or things to do nearby? Our interactive local guide and map has our favorite spots, with photos, directions, and drive times from the home.</p>
+      <a class="btn btn-gold" href="https://sandandstay.github.io/Guides/four-creeks-map/" target="_blank" rel="noopener">Open Interactive Local Guide &amp; Map&nbsp;→</a>
     </div>
-    <div id="spotList" class="spot-list" aria-live="polite"></div>
-    <aside class="advice">
-      <div class="kicker">A little local advice</div>
-      <ul>
-        <li>Full Circle Winery, just a few doors down, is open Thursday and Friday evenings, 4–9 PM.</li>
-        <li>Steelhead typically run up the Lake Erie tributaries from October through April. Respect posted boundaries and private property along the creeks.</li>
-        <li>Seasonal businesses and attractions change hours through the year, so please check before you go.</li>
-        <li>Pharmacy hours can differ from store hours, so please call before making a special trip.</li>
-        <li>Don’t hesitate to ask us if you need a recommendation. We are always happy to help!</li>
-      </ul>
-    </aside>
   </div>
-</section>
-
-<!-- ============ Plan My Day ============ -->
-<section class="sec sec-alt" id="plans" aria-labelledby="plansTitle">
-  <div class="wrap sec-head">
-    <div class="kicker">Curated itineraries</div>
-    <h2 id="plansTitle">Plan My Day</h2>
-    <p>Relaxed days around Girard, Elk Creek, and the Lake Erie shoreline. Tap any stop to see it in the list above.</p>
-  </div>
-  <div class="wrap plans" id="planList"></div>
 </section>
 
 <!-- ============ Emergency ============ -->
@@ -352,17 +303,15 @@
   <p><b>Four Creeks Retreat</b> · 159 Main St E, Girard, PA 16417</p>
   <p>Owned by Kim &amp; Gary Nishizaki · Hosted by <b>Michael &amp; Vittoria Bean</b></p>
   <p class="foot-brand">Sand and Stay · <a href="https://sandandstay.com" target="_blank" rel="noopener">sandandstay.com</a></p>
-  <p class="foot-note">Travel times are approximate. Seasonal businesses and attractions change hours through the year, so please check before you go.</p>
 </footer>
 
-<nav class="bottomnav" aria-label="Guidebook sections">
-  <a href="#map" data-jump="map"><span data-ico="map"></span>Map</a>
+<nav class="bottomnav" aria-label="House Manual sections">
   <a href="#house" data-jump="house"><span data-ico="home"></span>House</a>
-  <a href="#plans" data-jump="plans"><span data-ico="sun"></span>Plan</a>
   <a href="#contact" data-jump="contact"><span data-ico="phone"></span>Contact</a>
+  <a href="#emergency" data-jump="emergency"><span data-ico="cross"></span>Emergency</a>
+  <a href="https://sandandstay.github.io/Guides/four-creeks-map/" target="_blank" rel="noopener"><span data-ico="map"></span>Local Guide ↗</a>
 </nav>
 
-<script src="./data.js?v=1"></script>
-<script src="./app.js?v=1"></script>
+<script src="./app.js?v=2"></script>
 </body>
 </html>
