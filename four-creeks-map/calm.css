@@ -1014,3 +1014,36 @@ body.calm-map #map {
   flex-wrap: wrap;
   gap: 6px;
 }
+
+/* ================= Sticky/overlap guard (BA sticky-fix) =================
+   The welcome/title header and the search + filter block are normal document flow.
+   Exactly zero sticky/fixed elements at the top of the Guide screen, so nothing can
+   pin over the search bar on iOS Safari. The House Manual pill lives in its own
+   flex row above the eyebrow/title and can never overlap the <h1>. */
+body.calm-guide #calmHead,
+body.calm-guide #calmHead .calm-top,
+body.calm-guide #calmHead .calm-top-row,
+body.calm-guide #calmFiltersWrap,
+body.calm-guide #calmFiltersWrap .calm-head-inner,
+body.calm-guide .calm-stuck{
+  position: static !important;
+  top: auto !important;
+}
+body.calm-guide #calmHead .calm-top-row{
+  display: flex !important;
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  align-items: center;
+}
+body.calm-guide #calmHead .calm-top-manual,
+body.calm-guide #calmHead .calm-top-right{
+  position: static !important;
+  float: none !important;
+  transform: none;
+  flex: 0 0 auto;
+}
+body.calm-guide #calmHead .calm-eyebrow,
+body.calm-guide #calmHead .calm-title{
+  position: static !important;
+  clear: both;
+}
