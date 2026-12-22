@@ -468,7 +468,7 @@
     if (!isHome && (s.when || s.season || s.hours)) {
       const sk = window.FC_SEASON_KIND ? window.FC_SEASON_KIND(s) : "";
       h += '<div class="openbox' + (sk ? ' is-' + sk : '') + '">' +
-        ((s.when || s.season) ? '<div class="openbox-r"><span>Seasonality</span><b>' + esc(s.when || s.season) + '</b></div>' : '') +
+        (s.closedLabel ? '<div class="openbox-r"><span>Seasonality</span><b>' + esc(s.closedLabel + (s.when ? ' · ' + s.when : '')) + '</b></div>' : '') +
         (s.hours ? '<div class="openbox-r"><span>Hours</span><b>' + esc(s.hours) + '</b></div>' : '') +
         '</div>';
     }

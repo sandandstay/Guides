@@ -80,7 +80,7 @@
   function gcard(id, why, badge) {
     if (id === "passport") {
       return '<button class="gcard" type="button" data-jump-spot="passport"><div class="gimg"><img loading="lazy" src="images/castle-zims.jpg" alt="Ice Cream Crawl Passport">' + '<span class="gtag">Seasonal · May–Sept</span></div>' +
-        '<div class="gbody"><div class="gnm">Ice Cream Crawl Passport</div><div class="gseason"><span class="season-pill is-seasonal">⚠ Seasonal · Closes for Winter (May–Sept)</span></div><div class="gwhy">' + esc(why) + '</div><div class="gmeta"><span>5 stands + Sara’s</span><span class="go">Open passport ' + xsvg("arrow") + '</span></div></div></button>';
+        '<div class="gbody"><div class="gnm">Ice Cream Crawl Passport</div><div class="gseason"><span class="season-pill is-seasonal fc-closed-pill">◷ Closed Oct – April</span></div><div class="gwhy">' + esc(why) + '</div><div class="gmeta"><span>5 stands + Sara’s</span><span class="go">Open passport ' + xsvg("arrow") + '</span></div></div></button>';
     }
     const s = byId[id]; if (!s) return "";
     const m = META[s.primary] || META.parks;

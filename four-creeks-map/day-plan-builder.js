@@ -450,7 +450,7 @@
   /* ---------- spot picker ---------- */
   const PICK_CATS = [
     { id: "all", label: "All" }, { id: "restaurants", label: "Restaurants" }, { id: "essentials", label: "Essentials" },
-    { id: "parks", label: "Parks & Lake" }, { id: "fishing", label: "Fishing & Creeks" }, { id: "winter", label: "❄️ Winter & Year-Round" }, { id: "icecream", label: "Ice Cream" }, { id: "wine", label: "Wineries & Brews" },
+    { id: "parks", label: "Parks & Lake" }, { id: "fishing", label: "Fishing & Creeks" }, { id: "icecream", label: "Ice Cream" }, { id: "wine", label: "Wineries & Brews" },
     { id: "kids", label: "Kid Fun" }, { id: "drinks", label: "Bars & Breweries" }
   ];
   const KID_IDS = (window.FC_SURPRISE_KID || []).map(x => x.id);

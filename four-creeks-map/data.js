@@ -888,6 +888,29 @@
     "season": "Open Year-Round · 24 Hours",
     "when": "Open year-round · 24-hour Emergency Department",
     "hours": "Emergency Room open 24 hours · In an emergency call 911"
+  },
+  {
+    "id": "sunflowers",
+    "name": "Sunflowers on Walnut",
+    "short": "Sunflowers on Walnut",
+    "cats": [
+      "parks"
+    ],
+    "walkable": true,
+    "primary": "parks",
+    "address": "Walnut St, Girard, PA 16417",
+    "lat": 42.0003947,
+    "lng": -80.3148486,
+    "time": "2-minute walk",
+    "mode": "walk",
+    "desc": "Kim’s local tip: a cheerful patch of sunflowers just one block down from Four Creeks Retreat, on Walnut Street. A lovely little stroll for photos on a summer evening.",
+    "note": "Seasonal — typically in bloom from late July to early September.",
+    "photo": "img/sunflowers.jpg",
+    "season": "Seasonal · In bloom late July – early Sept",
+    "when": "In bloom late July – early Sept · Closed Oct–June",
+    "openMonths": [7, 8, 9],
+    "bestSeasons": ["summer", "fall"],
+    "closedLabel": "Closed Oct – June"
   }
 ];
 })();

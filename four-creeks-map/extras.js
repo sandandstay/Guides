@@ -160,8 +160,7 @@
         { id: "fullcircle", why: "A historic-building wine bar hiding in plain sight on Main Street." },
         { id: "godfrey", why: "A country farm market with Penn State Berkey Creamery ice cream." },
         { id: "dinor", why: "Old-school diner charm dating to 1913." },
-        { tip: true, title: "Sunflowers on Walnut", badge: "Seasonal · Late July – early Sept", meta: "Just one block down · Walnut St",
-          why: "Just one block down from Four Creeks Retreat, on Walnut Street. Seasonal — typically in bloom from late July to early September." }
+        { id: "sunflowers", why: "Kim’s local tip: sunflowers just one block down on Walnut Street, in bloom late July to early September.", badge: "Kim’s local tip" }
       ] },
     { id: "family", kicker: "For all ages", title: "Family Activities", icon: "family",
       intro: "Easy wins for kids and grown-ups, from a pool two minutes away to beaches, coasters, and ice cream.",
