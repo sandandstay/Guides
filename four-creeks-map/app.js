@@ -45,9 +45,9 @@
   const CRAWL_KEY = "sandandstay_four_creeks_passport_v1";
   let crawl = loadCrawl();
   function loadCrawl() { try { const v = JSON.parse(localStorage.getItem(CRAWL_KEY) || "[]"); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
-  const NATURE_IDS = SPOTS.filter(s => s.crawl).map(s => s.id);
+  const CRAWL_IDS = SPOTS.filter(s => s.crawl || s.bonus).map(s => s.id);
   function pruneCrawl() {
-    const next = crawl.filter(id => NATURE_IDS.includes(id));
+    const next = crawl.filter(id => CRAWL_IDS.includes(id));
     if (next.length !== crawl.length) { crawl = next; saveCrawl(); }
   }
   function saveCrawl() { try { localStorage.setItem(CRAWL_KEY, JSON.stringify(crawl)); } catch (e) {} }
@@ -632,25 +632,19 @@
   const bonusStops = SPOTS.filter(s => s.bonus);
   /* Unique hand-drawn-style passport stamps, one per stop */
   const STAMPS = {
-    oceanfront: { c: "#2C6E8F", art: '<circle cx="30" cy="22" r="6"/><path d="M16 36c4-3 8-3 12 0s8 3 12 0"/><path d="M16 43c4-3 8-3 12 0s8 3 12 0"/>' },
-    wakodahatchee: { c: "#3E6650", art: '<path d="M18 42c8-14 16-14 24 0"/><path d="M22 42V30M30 42V26M38 42V30"/><path d="M16 45h28"/>' },
-    morikami: { c: "#8B5E3C", art: '<path d="M18 40h24"/><path d="M21 40c0-10 4-16 9-18 5 2 9 8 9 18"/><path d="M30 22v18"/>' },
-    gumbolimbo: { c: "#2F6B60", art: '<path d="M20 38c2-10 8-16 10-16s8 6 10 16"/><path d="M18 40h24"/><circle cx="30" cy="30" r="3"/>' },
-    greencay: { c: "#3E7A55", art: '<path d="M16 42h28"/><path d="M20 42c2-8 6-14 10-16 4 2 8 8 10 16"/><path d="M30 26v16"/>' },
-    mixer: { c: "#8B5E3C", art: '<path d="M19 26h18v11a8 8 0 0 1-8 8h-2a8 8 0 0 1-8-8V26z"/><path d="M37 28h3a4 4 0 0 1 0 8h-3"/><path d="M24 21c0-2 2-2 2-4M30 21c0-2 2-2 2-4"/>' },
-    pence: { c: "#3E6650", art: '<path d="M20 40c-6-2-7-10-3-14 1-6 9-8 12-4 4-3 11 0 10 6 4 3 2 11-4 12z"/><path d="M30 40V28M30 33l-4-3M30 31l4-3"/><path d="M18 46h24"/>' },
-    centennial: { c: "#B59150", art: '<path d="M18 38h24l-3-6H21z"/><path d="M22 32v-8h16v8"/><path d="M20 38v6M40 38v6"/><path d="M30 24v-7l6 2-6 2"/>' },
-    boardwalk: { c: "#C2557A", art: '<path d="M22 30h16l-8 16z"/><path d="M21 30a9 6 0 0 1 18 0"/><circle cx="30" cy="21" r="3"/>' },
-    bananaboat: { c: "#2C6E8F", art: '<path d="M17 36c6 8 20 8 26 0z"/><path d="M30 36V20l9 12h-9"/><path d="M17 45c3-2 5-2 8 0s5 2 8 0 4-1 6-1"/>' },
-    promenade: { c: "#285473", art: '<circle cx="30" cy="24" r="7"/><path d="M30 13v-3M30 38v-3M19 24h-3M44 24h-3"/><path d="M17 43c3-2 5-2 8 0s5 2 8 0 5-2 8 0"/>' },
-    marina: { c: "#A68952", art: '<circle cx="30" cy="22" r="3"/><path d="M30 25v17M22 32h16"/><path d="M20 34c0 7 5 10 10 10s10-3 10-10"/>' }
+    mamabears: { c: "#8C5A3C", art: '<path d="M20 30h20v9a10 10 0 0 1-20 0z"/><path d="M40 32h4a4 4 0 0 1 0 8h-4"/><path d="M25 26c-2-3 2-4 0-7M31 26c-2-3 2-4 0-7M36 26c-2-3 2-4 0-7"/><path d="M17 46h26"/>' },
+    godfrey: { c: "#3E6650", art: '<path d="M22 40c-6-2-7-10-3-14 1-6 9-8 12-4 4-3 11 0 10 6 4 3 2 11-4 12z"/><path d="M30 40V28M30 33l-4-3M30 31l4-3"/><path d="M18 46h24"/>' },
+    castle: { c: "#285473", art: '<path d="M19 44V26l4 3 3-5 4 5 4-5 3 5 4-3v18z"/><path d="M27 44v-7a3 3 0 0 1 6 0v7"/><path d="M30 24v-6l6 2-6 2"/>' },
+    creamland: { c: "#B5564A", art: '<path d="M20 27h22l-3 17H23z"/><path d="M18 27h26"/><path d="M31 27c0-6 4-9 9-8"/><circle cx="27" cy="34" r="1.4"/><circle cx="34" cy="37" r="1.4"/>' },
+    whiteturkey: { c: "#6B4E37", art: '<path d="M24 40c-5-8 1-17 8-15 5 1 7 7 4 12l4 3h-5"/><path d="M22 40h18"/><path d="M26 40v4M36 40v4"/><circle cx="33" cy="29" r=".9"/>' },
+    saras: { c: "#B59150", art: '<circle cx="30" cy="25" r="8"/><path d="M22 25a8 8 0 0 1 16 0"/><path d="M21 41c3-2 5-2 8 0s5 2 8 0 4-1 5-1"/><path d="M30 17V12M30 12l5 1.5-5 1.5"/>' }
   };
   function stampSvg(id, on) {
-    const st = STAMPS[id] || STAMPS.marina;
+    const st = STAMPS[id] || STAMPS.saras;
     return '<svg class="pstamp' + (on ? ' on' : '') + '" viewBox="0 0 60 60" style="--sc:' + st.c + '" aria-hidden="true">' +
       '<circle cx="30" cy="30" r="27" class="ring"/><circle cx="30" cy="30" r="22.5" class="ring2"/>' +
       '<g class="art">' + st.art + '</g>' +
-      '<text x="30" y="15.5" class="t1">NATURE</text><text x="30" y="55" class="t2">PASSPORT</text></svg>';
+      '<text x="30" y="15.5" class="t1">ICE CREAM</text><text x="30" y="55" class="t2">CRAWL</text></svg>';
   }
   function renderPassport() {
     const row = (s, i) => {

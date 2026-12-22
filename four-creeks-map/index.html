@@ -17,10 +17,10 @@
 <link rel="stylesheet" href="vendor/leaflet.css">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="v2.css">
-<link rel="stylesheet" href="v3.css">
-<link rel="stylesheet" href="calm.css?v=8">
-<link rel="stylesheet" href="journal.css?v=8">
-<link rel="stylesheet" href="day-plan-builder.css?v=8">
+<link rel="stylesheet" href="v3.css?v=9">
+<link rel="stylesheet" href="calm.css?v=9">
+<link rel="stylesheet" href="journal.css?v=9">
+<link rel="stylesheet" href="day-plan-builder.css?v=9">
 </head>
 <body class="calm-guide">
 <!-- Calm Guide-first header · Four Creeks Retreat (Girard, PA · Lake Erie) -->
@@ -31,8 +31,10 @@
       <span class="calm-top-right"><a class="calm-top-manual" href="https://sandandstay.github.io/Guides/four-creeks/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16"/><path d="M8 7.5h8M8 11h6"/></svg>House Manual</a></span>
     </div>
     <div class="calm-eyebrow">Girard, PA · Lake Erie &amp; Steelhead Alley</div>
-    <h1 class="calm-title">Four Creeks Retreat <span>· Lake Erie</span></h1>
-    <p class="calm-sub">Thoughtfully curated by <b>Sand and Stay</b></p>
+    <h1 class="calm-title">Welcome to Four Creeks Retreat.</h1>
+    <p class="calm-tagline">Your Lake Erie getaway starts here.</p>
+    <p class="calm-welcome-body">Explore our favorite local restaurants, hidden gems, beaches, fishing spots, and experiences. We’ve personally curated this guide to help you experience the area like a local.</p>
+    <p class="calm-sub">Thoughtfully curated by <b>Michael &amp; Vittoria Bean</b> · <b>Sand and Stay</b></p>
     <div class="calm-toggle" role="tablist" aria-label="Guide or Map" hidden>
       <button type="button" class="calm-tog active" id="calmTogGuide" role="tab" aria-selected="true" data-calm-view="guide">Guide</button>
       <button type="button" class="calm-tog" id="calmTogMap" role="tab" aria-selected="false" data-calm-view="map">Map</button>
@@ -46,8 +48,8 @@
     <div class="welcome-copy">
       <div class="concierge-pill"><span class="cp-dot"></span>Sand and Stay · Private Digital Concierge</div>
       <div class="welcome-eyebrow"><span class="eyebrow-rule"></span>Four Creeks Retreat · Girard, PA · Lake Erie<span class="eyebrow-rule"></span></div>
-      <h1 class="welcome-title">Welcome to Lake Erie.<br><em>Your local concierge awaits.</em></h1>
-      <p class="welcome-sub">Curated personally by <b>Michael &amp; Vittoria Bean</b> for your stay at Four Creeks Retreat — four-season local tips, winter closures &amp; adventures, Steelhead Alley creeks, Presque Isle, and Girard favorites.</p>
+      <h1 class="welcome-title">Welcome to Four Creeks Retreat.<br><em>Your Lake Erie getaway starts here.</em></h1>
+      <p class="welcome-sub">Explore our favorite local restaurants, hidden gems, beaches, fishing spots, and experiences. We’ve personally curated this guide to help you experience the area like a local — <b>Michael &amp; Vittoria Bean · Sand and Stay</b>.</p>
     </div>
 
     <div class="hero-actions-col"><div class="quick-actions concierge-qa hero-primary-qa" role="group" aria-label="Primary concierge actions">
@@ -142,6 +144,17 @@
       <button type="button" class="calm-search-clear" id="calmSearchClear" aria-label="Clear search" hidden>&times;</button>
     </div>
     <div class="calm-cats" id="calmCats" role="tablist" aria-label="Categories"></div>
+    <nav class="fc-six-nav" id="fcSixNav" aria-label="Browse by category">
+      <div class="fc-six-tabs" id="fcSixTabs" role="tablist" aria-label="Main guide categories">
+        <button type="button" class="fc-six-tab active" role="tab" aria-selected="true" data-six-group="explore">Explore</button>
+        <button type="button" class="fc-six-tab" role="tab" aria-selected="false" data-six-group="outdoors">Outdoors</button>
+        <button type="button" class="fc-six-tab" role="tab" aria-selected="false" data-six-group="family">Family</button>
+        <button type="button" class="fc-six-tab" role="tab" aria-selected="false" data-six-group="experiences">Experiences</button>
+        <button type="button" class="fc-six-tab" role="tab" aria-selected="false" data-six-group="seasonal">Seasonal</button>
+        <button type="button" class="fc-six-tab" role="tab" aria-selected="false" data-six-group="essentials">Essentials</button>
+      </div>
+      <div class="fc-six-tray" id="fcSixTray" role="tabpanel" aria-label="Category links"></div>
+    </nav>
   </div>
 </div>
 
@@ -172,32 +185,56 @@
       <div class="passport-id">
         <svg class="pp-compass" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="26"/><circle cx="30" cy="30" r="20"/><path d="m30 12 5 18-5 18-5-18z"/><path d="m12 30 18-5 18 5-18 5z" class="lt"/></svg>
         <div>
-          <div class="pp-holder">Passport holder: <b>Guest of Four Creeks Retreat</b></div>
-          <p class="passport-intro">Five coastal nature destinations near Four Creeks Retreat: Oceanfront Park Beach, Wakodahatchee Wetlands, Morikami Museum &amp; Japanese Gardens, Gumbo Limbo Nature Center, and Green Cay Nature Center &amp; Wetlands.</p>
+          <div class="pp-holder">Passport holder: <b>Guest of Four Creeks Retreat</b> · <span class="pp-season-tag">May–September Seasonal</span></div>
+          <p class="passport-intro">Five beloved local Girard &amp; Lake Erie ice cream stops — Mama Bears Coffee &amp; Gelato, Godfrey Run Farm Market, Castle Ice Cream, Creamland, and White Turkey Drive-In — plus <b>Sara’s</b> at the Presque Isle gateway as your bonus stop.</p>
         </div>
       </div>
       <div class="progress">
         <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
         <div class="progress-label" id="progressLabel">0 of 5</div>
       </div>
-      <div class="progress-sub"><span>nature stops stamped</span></div>
+      <div class="progress-sub"><span>ice cream stops stamped · May–September seasonal</span><span class="bonus-badge" id="bonusBadge" hidden>★ Bonus stop stamped</span></div>
       <div class="pp-dots" id="ppDots" aria-label="Five Ice Cream Crawl progress indicators"><i></i><i></i><i></i><i></i><i></i></div>
       <div class="celebrate" id="celebrate" hidden>
         <div class="cel-badge">
           <svg class="cel-seal" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27"/><circle cx="30" cy="30" r="22"/><path d="M30 16l3.4 7 7.7 1.1-5.6 5.4 1.3 7.7L30 33.6l-6.8 3.6 1.3-7.7-5.6-5.4 7.7-1.1z"/></svg>
-          <span class="cel-kicker">Nature Explorer Unlocked!</span>
+          <span class="cel-kicker">Ice Cream Crawl Champion!</span>
         </div>
         <div class="cel-body">
           <b>Ice Cream Crawl Complete!</b>
-          <p>You collected all five Ice Cream Crawl stamps — thank you for exploring Girard &amp; Lake Erie like a local during your stay at Four Creeks Retreat.</p>
+          <p>You collected all five local Ice Cream Crawl stamps — thank you for exploring Girard &amp; Lake Erie like a local during your stay at Four Creeks Retreat.</p>
+          <div class="cel-bonus" id="celBonus" hidden>★ Plus you hit the bonus stop at Sara’s!</div>
           <div class="cel-sign">— Michael &amp; Vittoria Bean · Sand and Stay</div>
           <button type="button" class="cel-replay" id="celReplay">Celebrate again ✨</button>
         </div>
       </div>
       <ol class="stops" id="stops"></ol>
+      <div class="pp-winter-alts" aria-label="Winter-friendly ice cream alternatives">
+        <div class="pp-wa-head">❄️ Visiting in Fall or Winter?</div>
+        <p class="pp-wa-note">Seasonal stands (Godfrey Run, Castle Ice Cream, Creamland, White Turkey, and Sara’s) typically run <b>May–September</b> and close for the winter. Try these cold-weather favorites instead:</p>
+        <div class="pp-wa-list">
+          <div class="pp-wa-item">
+            <div>
+              <strong>Mama Bears Coffee &amp; Gelato</strong>
+              <span>2-min walk · 257 Main St W, Girard · Open year-round on weekends (Sat–Sun 8 AM–1 PM)</span>
+            </div>
+            <button type="button" class="pp-wa-btn" data-open="mamabears">Details</button>
+          </div>
+          <div class="pp-wa-item">
+            <div>
+              <strong>Niagara Creamery</strong>
+              <span>About 30-min drive · 804 E 38th St, Erie · Small-batch hard-packed ice cream open through fall &amp; winter (Mon 5–8 PM, Wed 3–8 PM, Thu–Sat 3–8:30 PM, Sun 2–8 PM; Tue closed)</span>
+            </div>
+            <div class="pp-wa-links">
+              <a class="pp-wa-btn" href="https://www.google.com/maps/dir/?api=1&destination=42.1089313,-80.0493450" target="_blank" rel="noopener">Directions ↗</a>
+              <a class="pp-wa-btn ghost" href="https://niagaracreamery.com/" target="_blank" rel="noopener">Website ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
       <div class="season-callout">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M4 6l16 12M20 6 4 18"/></svg>
-        <span><b>Good to know:</b> Hours vary by day and season, so please check before you go. Drive times are approximate.</span>
+        <span><b>Good to know:</b> Seasonal stands typically run May through late September. Hours vary by weather and season, so check before you go.</span>
       </div>
       <div class="passport-foot">
         <span>Stamps are just for fun — no purchase required.</span>
@@ -253,7 +290,7 @@
       <div>
         <div class="ps-kicker">Seasonal · May – Late September</div>
         <div class="ps-title">Four Creeks Ice Cream Crawl Passport</div>
-        <div class="ps-sub">Collect 5 local stand stamps + Sara’s bonus stop (seasonal — most stands close for winter; visit Mama Bears year-round).</div>
+        <div class="ps-sub">Collect 5 local Girard &amp; Lake Erie ice cream stamps + Sara’s bonus stop (May–Sept seasonal; winter picks: Mama Bears &amp; Niagara Creamery).</div>
       </div>
     </div>
     <div class="ps-right">
@@ -383,13 +420,13 @@
         <div>
           <span class="upg-tag">Guesty App · Subject to Turnover</span>
           <h3>Early Check-In &amp; Late Check-Out</h3>
-          <p>Want a few extra hours by the heated pool? Request optional stay upgrades like late check-out directly through the Guesty guest app, or message us to check turnover availability.</p>
+          <p>Want a few extra hours to unwind before heading home? Request optional stay upgrades like late check-out directly through the Guesty guest app, or message us to check turnover availability.</p>
         </div>
       </article>
     </div>
     <div class="upg-cta">
       <p><b>How to inquire:</b> Message <b>Michael &amp; Vittoria Bean</b> directly through the platform you booked on (Airbnb, Vrbo, or direct) for the fastest coordination, or email us with your stay dates and request.</p>
-      <a href="mailto:hello@sandandstay.com?subject=Palm%20Drive%20Concierge%20Upgrade%20Inquiry">Inquire via Email ↗</a>
+      <a href="mailto:hello@sandandstay.com?subject=Four%20Creeks%20Retreat%20Concierge%20Upgrade%20Inquiry">Inquire via Email ↗</a>
     </div>
   </section>
 
@@ -525,34 +562,35 @@
 </nav>
 
 <script src="vendor/leaflet.js"></script>
-<script src="data.js?v=8"></script>
-<script src="extras.js?v=8"></script>
-<script src="winter-essentials.js?v=8"></script>
-<script src="app.js?v=8"></script>
-<script src="v2.js?v=8"></script>
-<script src="v3.js?v=8"></script>
-<script src="concierge.js?v=8"></script>
-<script src="concierge-v2.js?v=8"></script>
+<script src="data.js?v=9"></script>
+<script src="extras.js?v=9"></script>
+<script src="winter-essentials.js?v=9"></script>
+<script src="app.js?v=9"></script>
+<script src="v2.js?v=9"></script>
+<script src="v3.js?v=9"></script>
+<script src="concierge.js?v=9"></script>
+<script src="concierge-v2.js?v=9"></script>
 <!-- Calm v3: Surprise Me vibe picker (bottom sheet) -->
 <div class="csp" id="calmSurprisePicker" hidden>
   <div class="csp-backdrop" data-csp-close></div>
   <div class="csp-sheet" role="dialog" aria-modal="true" aria-labelledby="cspTitle">
     <div class="csp-handle" aria-hidden="true"></div>
     <button type="button" class="csp-close" data-csp-close aria-label="Close surprise picker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-    <div class="csp-head">
-      <div class="csp-kicker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="2.6"/></svg>Sand and Stay Concierge</div>
+    <div class="csp-head" id="cspHead">
+      <div class="csp-kicker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="2.6"/></svg>Sand and Stay Concierge · Surprise Me</div>
       <h2 class="csp-title" id="cspTitle">What kind of surprise?</h2>
-      <p class="csp-lead">Pick a vibe and we’ll reveal a local favorite near Four Creeks Retreat.</p>
+      <p class="csp-lead">Choose a category and we’ll pick a verified local favorite near Four Creeks Retreat at random.</p>
     </div>
     <div class="csp-grid" id="cspGrid"></div>
-    <div class="csp-foot">Every pick comes with directions, Yelp, and a one-tap <b>Show on Map</b>.</div>
+    <div class="csp-result" id="cspResult" hidden aria-live="polite"></div>
+    <div class="csp-foot" id="cspFoot">Every pick includes a photo, driving time, directions, and full details.</div>
 
   </div>
 </div>
 <!-- My Lake Erie Experience: personal vacation journal (Sand and Stay) -->
-<script src="journal.js?v=8"></script>
-<script src="calm.js?v=8"></script>
+<script src="journal.js?v=9"></script>
+<script src="calm.js?v=9"></script>
 <!-- Create Your Own Day Plan builder (Sand and Stay) -->
-<script src="day-plan-builder.js?v=8"></script>
+<script src="day-plan-builder.js?v=9"></script>
 </body>
 </html>

@@ -784,7 +784,7 @@
     "lng": -80.3073277,
     "time": "2-minute drive",
     "mode": "drive",
-    "desc": "The closest gas station to Four Creeks Home, just east on Main Street.",
+    "desc": "The closest gas station to Four Creeks Retreat, just east on Main Street.",
     "note": "0.5 miles away",
     "highlight": "Closest gas station",
     "season": "Open Year-Round · 24 Hours",

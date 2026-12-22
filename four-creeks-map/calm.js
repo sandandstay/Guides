@@ -17,12 +17,14 @@
   let pendingFocus = null;
 
   const normQ = t => String(t == null ? "" : t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const GROCERY_IDS = ["gianteagle", "walmart", "westside", "godfrey", "dollargeneral", "countryfair", "dollartree"];
   function inCat(s, c) {
     const tags = s.tags || [];
     if (c === "all") return true;
     if (c === "restaurants") return (s.cats || []).includes("food");
     if (c === "favorites") return FC.isFav(s.id);
     if (c === "essentials") return (s.cats || []).includes("essentials") || (s.cats || []).includes("emergency") || tags.includes("essentials");
+    if (c === "grocery") return GROCERY_IDS.includes(s.id);
     if (c === "winter") return window.FC_IS_OPEN_WINTER ? window.FC_IS_OPEN_WINTER(s) : tags.includes("winter");
     if (c === "walkable") return s.mode === "walk" || tags.includes("walkable");
     if (c === "kids") return isKidSpot(s);
@@ -51,12 +53,14 @@
     { id: "walkable", label: "Walkable" },
     { id: "favorites", label: "Favorites" }
   ];
-  // same pool as Surprise Me → Kid-Friendly
+  // Verified kid-friendly & family spots around Four Creeks Retreat
   function isKidSpot(s) {
-
     const tags = s.tags || [];
-    return (KID_IDS.includes(s.id) || KID_EXTRA_IDS.includes(s.id)) && tags.includes("family") && !isAdultBar(s);
+    const cats = s.cats || [];
+    if (cats.includes("wine") || isAdultBar(s)) return false;
+    return tags.includes("family") || KID_IDS.includes(s.id) || KID_EXTRA_IDS.includes(s.id);
   }
+  const EXTRA_CAT_LABELS = { grocery: "Grocery Stores & Markets", kids: "Kid-Friendly Activities" };
   function renderCats() {
     catsEl.innerHTML = CHIP_CATS.map(c => {
       const n = SPOTS.filter(s => inCat(s, c.id)).length;
@@ -99,7 +103,7 @@
     // v6: in Restaurants, spots with a verified Book a Reservation link come first (stable within each group)
     if (cat === "restaurants") list = list.filter(s => RESERVATIONS[s.id]).concat(list.filter(s => !RESERVATIONS[s.id]));
     if (cat === "winter") list = list.filter(s => (s.tags || []).includes("winter")).concat(list.filter(s => !(s.tags || []).includes("winter")));
-    const label = cat === "all" ? "Search results" : ((CHIP_CATS.find(c => c.id === cat) || CATS.find(c => c.id === cat) || {}).label || cat);
+    const label = cat === "all" ? "Search results" : (EXTRA_CAT_LABELS[cat] || (CHIP_CATS.find(c => c.id === cat) || CATS.find(c => c.id === cat) || {}).label || cat);
     let h = '<div class="calm-results-head"><h2>' + esc(label.replace(/^⛳\s*/, "")) + "</h2><span>" + list.length + (list.length === 1 ? " place" : " places") +
       (query.trim() ? " matching “" + esc(query.trim()) + "”" : "") + '</span></div>';
     if (!list.length) {
@@ -282,61 +286,172 @@
     }
   });
 
-  /* ---------- Surprise Me (bottom bar) · v3 vibe picker ---------- */
+  /* ---------- 6-Category Guide Navigation (#fcSixNav) ---------- */
+  function filterToCat(c) {
+    if (mode !== "guide") showGuide();
+    cat = c;
+    renderCats();
+    renderResults();
+    const res = $("calmResults");
+    if (res && !res.hidden) res.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  function jumpToSection(secId) {
+    if (filtering()) resetFilters();
+    if (mode !== "guide") { showGuide(secId); return; }
+    const el = $(secId);
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  const SIX_NAV = {
+    explore: [
+      { label: "Restaurants", action: () => filterToCat("restaurants") },
+      { label: "Local’s Picks", action: () => jumpToSection("sec-picks") },
+      { label: "Hidden Gems", action: () => jumpToSection("sec-gems") },
+      { label: "Interactive Map", action: () => showMap() }
+    ],
+    outdoors: [
+      { label: "Beaches", action: () => jumpToSection("sec-beach") },
+      { label: "Fishing & Creeks", action: () => filterToCat("fishing") },
+      { label: "Sunsets", action: () => jumpToSection("sec-sunset") },
+      { label: "Scenic Routes", action: () => jumpToSection("sec-drives") }
+    ],
+    family: [
+      { label: "Family Activities", action: () => jumpToSection("sec-family") },
+      { label: "Ice Cream Crawl", action: () => FC.openPassport() },
+      { label: "Kid-Friendly Activities", action: () => filterToCat("kids") }
+    ],
+    experiences: [
+      { label: "Date Night", action: () => jumpToSection("sec-datenight") },
+      { label: "Half-Day Adventures", action: () => jumpToSection("sec-adventures") },
+      { label: "Plan My Day", action: () => jumpToSection("plan") },
+      { label: "Surprise Me", action: () => openPicker() }
+    ],
+    seasonal: [
+      { label: "Winter Activities", action: () => jumpToSection("sec-winter") },
+      { label: "Rainy Day", action: () => jumpToSection("sec-rainy") },
+      { label: "Local Events", action: () => jumpToSection("sec-happening") }
+    ],
+    essentials: [
+      { label: "Emergency Information", action: () => jumpToSection("sec-emergency") },
+      { label: "Grocery Stores", action: () => filterToCat("grocery") },
+      { label: "Vacation Upgrades", action: () => jumpToSection("sec-upgrades") },
+      { label: "House Manual ↗", href: "https://sandandstay.github.io/Guides/four-creeks/" }
+    ]
+  };
+  let activeSixGroup = "explore";
+  const sixTabs = $("fcSixTabs");
+  const sixTray = $("fcSixTray");
+  function renderSixTray() {
+    if (!sixTray) return;
+    const items = SIX_NAV[activeSixGroup] || [];
+    sixTray.innerHTML = items.map((it, idx) => {
+      if (it.href) {
+        return '<a class="fc-six-pill ext" href="' + it.href + '" target="_blank" rel="noopener noreferrer">' + esc(it.label) + '</a>';
+      }
+      return '<button type="button" class="fc-six-pill" data-six-idx="' + idx + '">' + esc(it.label) + '</button>';
+    }).join("");
+  }
+  if (sixTabs) {
+    sixTabs.addEventListener("click", e => {
+      const btn = e.target.closest("[data-six-group]"); if (!btn) return;
+      activeSixGroup = btn.dataset.sixGroup;
+      sixTabs.querySelectorAll("[data-six-group]").forEach(b => {
+        const on = b.dataset.sixGroup === activeSixGroup;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-selected", String(on));
+      });
+      renderSixTray();
+    });
+  }
+  if (sixTray) {
+    sixTray.addEventListener("click", e => {
+      const btn = e.target.closest("[data-six-idx]"); if (!btn) return;
+      const items = SIX_NAV[activeSixGroup] || [];
+      const item = items[Number(btn.dataset.sixIdx)];
+      if (item && item.action) item.action();
+    });
+  }
+  renderSixTray();
+
+  /* Handle winter-friendly ice cream "Details" button inside Passport modal */
+  const passportModalEl = $("passport");
+  if (passportModalEl) {
+    passportModalEl.addEventListener("click", e => {
+      const btn = e.target.closest(".pp-winter-alts [data-open]");
+      if (!btn) return;
+      const id = btn.dataset.open;
+      if (!byId[id]) return;
+      const closeBtn = $("passportClose");
+      if (closeBtn) closeBtn.click();
+      setTimeout(() => FC.openSheet(id), 180);
+    });
+  }
+
+  /* ---------- Surprise Me · 6-Category Random Recommender ---------- */
   const lastPickByVibe = {};
   const hasCat = (s, c) => (s.cats || []).includes(c);
   const hasTag = (s, t) => (s.tags || []).includes(t);
   const idsOf = list => (list || []).map(x => x.id);
   const DATE_IDS = idsOf(window.FC_SURPRISE_DATE);
   const KID_IDS = idsOf(window.FC_SURPRISE_KID);
-  // Scenic sunset spots (tagged "sunset" in data.js) that round out a romantic evening
   const SUNSET_IDS = ["lecpark", "presque", "eriebluffs", "olivers"];
-  // Extra kid-friendly spots beyond the curated Surprise Kid Fun list (all tagged "family")
-  const KID_EXTRA_IDS = ["pool", "waldameer", "castle", "saras", "mamabears", "elkbridge", "presque"];
+  const KID_EXTRA_IDS = ["pool", "waldameer", "castle", "saras", "mamabears", "waterworks", "presque", "splash", "pleasant", "avalanche", "flo", "westway", "otters"];
+  const ATTRACTION_IDS = ["waldameer", "maritime", "hagen", "presque", "eriebluffs", "niagara", "westside", "splash", "otters", "peak", "avalanche", "fullcircle", "mazza", "southshore", "saras"];
+  const RAINY_IDS = ["fullcircle", "mamabears", "westside", "twistedelk", "hagen", "maritime", "mazza", "splash", "westway", "flo", "otters"];
+  const DATE_EXTRA_IDS = ["olivers", "cork", "fullcircle", "twistedelk", "mazza", "southshore", "lecpark", "eriebluffs", "presque", "peak", "mike"];
   const isAdultBar = s => hasCat(s, "drinks") && !hasTag(s, "family");
 
   const VIBES = [
-    { id: "general", label: "General Surprise Pick", short: "General", roll: "general", desc: "Anything and everything around Four Creeks Retreat", tone: "featured",
-      icon: '<path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="2.6"/>',
-      pool: () => SPOTS.slice() },
-    { id: "date", label: "Surprise Date Night", short: "Date Night", roll: "Date Night", desc: "Romantic dinners, wine & cocktails, sunset spots", tone: "coral",
-      icon: '<path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 7.8 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.3 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/>',
-      pool: () => SPOTS.filter(s => DATE_IDS.includes(s.id) || SUNSET_IDS.includes(s.id)) },
-    { id: "kids", label: "Surprise Kid-Friendly Spot", short: "Kid-Friendly", roll: "Kid-Friendly", desc: "Beaches, playgrounds, nature, arcades & sweet treats", tone: "teal",
-      icon: '<circle cx="12" cy="12" r="8.5"/><path d="M8.8 13.5a3.6 3.6 0 0 0 6.4 0"/><circle cx="9.3" cy="10" r=".9"/><circle cx="14.7" cy="10" r=".9"/><path d="M12 3.5c.3-1 1.2-1.6 2.2-1.4"/>',
-      pool: () => SPOTS.filter(s => (KID_IDS.includes(s.id) || KID_EXTRA_IDS.includes(s.id)) && hasTag(s, "family") && !isAdultBar(s)) },
-    { id: "dinner", label: "Surprise Dinner & Eats", short: "Dinner & Eats", roll: "Dinner", desc: "Girard diners, Italian comfort food & Lake Erie waterfront", tone: "teal",
+    { id: "restaurant", label: "Restaurant", short: "Restaurant", roll: "Restaurant", desc: "Girard diners, Italian comfort food, coffee & Erie waterfront", tone: "teal",
       icon: '<path d="M7 3v7a2 2 0 0 0 4 0V3M9 10v11"/><path d="M16.5 3c-1.4 1.2-2 3-2 5.5 0 1.7.7 2.7 2 3V21"/>',
       pool: () => SPOTS.filter(s => hasCat(s, "food")) },
-    { id: "beach", label: "Surprise Lake, Creeks & Trails", short: "Outdoors", roll: "Outdoors", desc: "Presque Isle, Lake Erie bluffs, Elk Creek & winter trails", tone: "teal",
-      icon: '<circle cx="12" cy="8" r="3.2"/><path d="M12 2.2v1.3M12 12.5v1.3M6.2 8H4.9M19.1 8h-1.3M7.9 3.9l.9.9M16.1 3.9l-.9.9"/><path d="M3 17.5c2-1.4 4-1.4 6 0s4 1.4 6 0 4-1.4 6 0M3 21c2-1.4 4-1.4 6 0s4 1.4 6 0 4-1.4 6 0"/>',
-      pool: () => SPOTS.filter(s => hasCat(s, "parks") || hasCat(s, "fishing") || hasTag(s, "winter")) },
-    { id: "treats", label: "Surprise Coffee & Treats", short: "Coffee & Treats", roll: "Coffee & Treats", desc: "Cafés, bakeries, ice cream & Italian ice", tone: "coral",
-      icon: '<path d="M4.5 9h12v5.5a4.5 4.5 0 0 1-4.5 4.5H9a4.5 4.5 0 0 1-4.5-4.5z"/><path d="M16.5 10.5H18a2.25 2.25 0 0 1 0 4.5h-1.5"/><path d="M8 3.5v2.5M11 3v3M14 3.5v2.5"/>',
-      pool: () => SPOTS.filter(s => hasCat(s, "icecream") || ["mamabears", "timhortons", "cakery"].includes(s.id)) }
+    { id: "family", label: "Family Activity", short: "Family Activity", roll: "Family", desc: "Beaches, pool, coasters, ice cream, tubing & kid favorites", tone: "teal",
+      icon: '<circle cx="12" cy="12" r="8.5"/><path d="M8.8 13.5a3.6 3.6 0 0 0 6.4 0"/><circle cx="9.3" cy="10" r=".9"/><circle cx="14.7" cy="10" r=".9"/>',
+      pool: () => SPOTS.filter(s => isKidSpot(s)) },
+    { id: "outdoors", label: "Outdoor Adventure", short: "Outdoor Adventure", roll: "Outdoor", desc: "Presque Isle, Lake Erie bluffs, Steelhead creeks & winter trails", tone: "teal",
+      icon: '<circle cx="12" cy="8" r="3.2"/><path d="M3 17.5c2-1.4 4-1.4 6 0s4 1.4 6 0 4-1.4 6 0M3 21c2-1.4 4-1.4 6 0s4 1.4 6 0 4-1.4 6 0"/>',
+      pool: () => SPOTS.filter(s => (hasCat(s, "parks") || hasCat(s, "fishing") || hasTag(s, "outdoors") || hasTag(s, "w-hike") || hasTag(s, "w-tubing") || hasTag(s, "w-sled")) && !hasCat(s, "emergency")) },
+    { id: "attraction", label: "Nearby Attraction", short: "Nearby Attraction", roll: "Attraction", desc: "Museums, wineries, Waldameer, Erie Otters & iconic Erie stops", tone: "coral",
+      icon: '<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',
+      pool: () => SPOTS.filter(s => ATTRACTION_IDS.includes(s.id)) },
+    { id: "rainy", label: "Rainy Day Activity", short: "Rainy Day", roll: "Rainy Day", desc: "Cozy indoor spots, museums, markets, bowling & tasting rooms", tone: "teal",
+      icon: '<path d="M7 16a4 4 0 0 1-.8-7.9A5.5 5.5 0 0 1 17 9a3.5 3.5 0 0 1 .5 7H7z"/><path d="M9 19l-1 2M13 19l-1 2M17 19l-1 2"/>',
+      pool: () => SPOTS.filter(s => hasTag(s, "rainy") || hasTag(s, "w-indoor") || RAINY_IDS.includes(s.id)) },
+    { id: "date", label: "Date Night", short: "Date Night", roll: "Date Night", desc: "Rooftop dining, Lake Erie sunsets, wineries & cozy evenings", tone: "coral",
+      icon: '<path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 7.8 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.3 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/>',
+      pool: () => SPOTS.filter(s => DATE_IDS.includes(s.id) || DATE_EXTRA_IDS.includes(s.id) || SUNSET_IDS.includes(s.id) || hasTag(s, "w-date")) }
   ];
   const vibeById = id => VIBES.find(v => v.id === id);
 
   const picker = $("calmSurprisePicker");
   const pickerGrid = $("cspGrid");
-  let pickerReturnFocus = null;
+  const pickerResult = $("cspResult");
+  const pickerHead = $("cspHead");
+  const pickerFoot = $("cspFoot");
+
+  function showPickerCategories() {
+    if (pickerHead) pickerHead.hidden = false;
+    if (pickerGrid) pickerGrid.hidden = false;
+    if (pickerFoot) pickerFoot.hidden = false;
+    if (pickerResult) { pickerResult.hidden = true; pickerResult.innerHTML = ""; }
+  }
 
   function renderPicker() {
     if (!pickerGrid) return;
     pickerGrid.innerHTML = VIBES.map(v => {
       const n = v.pool().length;
-      return '<button type="button" class="csp-tile tone-' + v.tone + (v.id === "general" ? " featured" : "") + '" data-csp-vibe="' + v.id + '">' +
+      return '<button type="button" class="csp-tile tone-' + v.tone + '" data-csp-vibe="' + v.id + '">' +
         '<span class="csp-ico" aria-hidden="true"><svg viewBox="0 0 24 24">' + v.icon + "</svg></span>" +
         '<span class="csp-txt"><span class="csp-label">' + esc(v.label) + '</span><span class="csp-desc">' + esc(v.desc) + "</span></span>" +
         '<span class="csp-count">' + n + (n === 1 ? " spot" : " spots") + "</span>" +
-        (v.id === "general" ? '<span class="csp-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>' : "") +
         "</button>";
     }).join("");
+    showPickerCategories();
   }
+
   function openPicker() {
     if (!picker) return;
     renderPicker();
-    pickerReturnFocus = document.activeElement;
     picker.hidden = false;
     requestAnimationFrame(() => picker.classList.add("open"));
     body.classList.add("csp-lock");
@@ -349,18 +464,7 @@
     body.classList.remove("csp-lock");
     setTimeout(() => { picker.hidden = true; }, 280);
   }
-  if (picker) {
-    picker.addEventListener("click", e => {
-      if (e.target.closest("[data-csp-close]")) { closePicker(); return; }
-      const t = e.target.closest("[data-csp-vibe]"); if (!t) return;
-      closePicker();
-      rollVibe(t.dataset.cspVibe);
-    });
-  }
-  document.addEventListener("keydown", e => { if (e.key === "Escape") closePicker(); });
 
-  /* pick + reveal */
-  let surpriseSession = null; // { vibe, spotId } while the detail sheet was opened by Surprise Me
   function pickFrom(vibe) {
     const pool = vibe.pool();
     if (!pool.length) return null;
@@ -371,67 +475,72 @@
     lastPickByVibe[vibe.id] = pick.id;
     return pick;
   }
-  let rolling = false;
-  function rollVibe(vibeId) {
-    const vibe = vibeById(vibeId); if (!vibe || rolling) return;
-    const pick = pickFrom(vibe); if (!pick) return;
-    if (mode === "map") { /* stay on the Map screen; the detail sheet opens above it */ }
-    const pool = vibe.pool();
-    const ov = $("surprise"), nm = $("surpriseName");
-    const reveal = () => {
-      surpriseSession = { vibe: vibe.id, spotId: pick.id };
-      FC.openSheet(pick.id);
-      addSurpriseBar();
-    };
-    if (!ov || !nm) { reveal(); return; }
-    rolling = true;
-    const kick = ov.querySelector(".surprise-kicker");
-    if (kick) kick.textContent = "✦ " + vibe.label + " ✦";
-    ov.classList.add("calm-surprise-ov");
-    ov.hidden = false;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const shuffle = reduce ? null : setInterval(() => { const c = pool[Math.floor(Math.random() * pool.length)]; nm.textContent = c.short || c.name; }, 90);
-    setTimeout(() => {
-      if (shuffle) clearInterval(shuffle);
-      nm.textContent = pick.short || pick.name;
-      setTimeout(() => { ov.hidden = true; rolling = false; reveal(); }, reduce ? 500 : 900);
-    }, reduce ? 100 : 1000);
+
+  function renderSurpriseResult(vibe, s) {
+    if (!pickerResult) return;
+    const gUrl = "https://www.google.com/maps/dir/?api=1&destination=" + s.lat + "," + s.lng;
+    const aUrl = "https://maps.apple.com/?daddr=" + s.lat + "," + s.lng + "&dirflg=d";
+    const seasonPill = (window.FC_SEASON_PILL && s.season) ? window.FC_SEASON_PILL(s, "in-csp") : "";
+    pickerResult.innerHTML =
+      '<div class="cspr-top">' +
+        '<button type="button" class="cspr-back" data-csp-back>← All categories</button>' +
+        '<span class="cspr-cat-tag">' + esc(vibe.label) + '</span>' +
+      '</div>' +
+      '<div class="cspr-card">' +
+        '<div class="cspr-photo">' +
+          '<img src="' + esc(s.photo) + '" alt="' + esc(s.name) + '">' +
+          '<span class="cspr-time-badge">' + esc(s.time) + ' from Four Creeks</span>' +
+        '</div>' +
+        '<div class="cspr-body">' +
+          '<h3 class="cspr-name">' + esc(s.name) + '</h3>' +
+          (seasonPill ? '<div class="cspr-season">' + seasonPill + '</div>' : '') +
+          '<p class="cspr-desc">' + esc(s.desc) + '</p>' +
+          '<div class="cspr-meta">' +
+            '<div class="cspr-meta-row"><strong>Address:</strong> ' + esc(s.address) + '</div>' +
+            '<div class="cspr-meta-row"><strong>Drive / Walk Time:</strong> ' + esc(s.time) + ' from Four Creeks Retreat</div>' +
+            (s.hours ? '<div class="cspr-meta-row"><strong>Hours:</strong> ' + esc(s.hours) + '</div>' : '') +
+          '</div>' +
+          '<div class="cspr-dirs">' +
+            '<a class="cspr-btn primary" href="' + gUrl + '" target="_blank" rel="noopener noreferrer">Google Maps ↗</a>' +
+            '<a class="cspr-btn secondary" href="' + aUrl + '" target="_blank" rel="noopener noreferrer">Apple Maps ↗</a>' +
+          '</div>' +
+          '<div class="cspr-more">' +
+            (s.website ? '<a class="cspr-link" href="' + esc(s.website) + '" target="_blank" rel="noopener noreferrer">Official Website ↗</a>' : '') +
+            '<button type="button" class="cspr-link" data-csp-details="' + s.id + '">Full Details</button>' +
+            '<button type="button" class="cspr-link" data-csp-map="' + s.id + '">Show on Map</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="cspr-foot">' +
+        '<button type="button" class="cspr-spin" data-csp-again="' + vibe.id + '">🎲 Another ' + esc(vibe.roll) + ' Pick</button>' +
+      '</div>';
+    if (pickerHead) pickerHead.hidden = true;
+    if (pickerGrid) pickerGrid.hidden = true;
+    if (pickerFoot) pickerFoot.hidden = true;
+    pickerResult.hidden = false;
   }
 
-  /* surprise banner inside the detail sheet (only when opened via Surprise Me) */
-  function addSurpriseBar() {
-    if (!sheetScroll) return;
-    const existing = sheetScroll.querySelector(".csp-bar");
-    if (!surpriseSession) { if (existing) existing.remove(); return; }
-    const title = (sheetScroll.querySelector("#sheetTitle") || {}).textContent || "";
-    const s = byId[surpriseSession.spotId];
-    if (!s || s.name !== title) { if (existing) existing.remove(); return; }
-    if (existing) return;
-    const vibe = vibeById(surpriseSession.vibe);
-    const bar = document.createElement("div");
-    bar.className = "csp-bar";
-    bar.innerHTML = '<div class="csp-bar-top"><span class="csp-bar-kicker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="2.6"/></svg>Your ' + esc(vibe.short) + ' surprise</span></div>' +
-      '<div class="csp-bar-actions">' +
-      '<button type="button" class="csp-bar-btn roll" data-csp-again="' + vibe.id + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/></svg>Roll another ' + esc(vibe.roll) + ' pick</button>' +
-      '<button type="button" class="csp-bar-btn change" data-csp-change>Change vibe</button>' +
-      "</div>";
-    const mount = sheetScroll.querySelector(".sheet-body");
-    if (mount) mount.insertBefore(bar, mount.firstChild); else sheetScroll.appendChild(bar);
+  function rollVibe(vibeId) {
+    const vibe = vibeById(vibeId); if (!vibe) return;
+    const pick = pickFrom(vibe); if (!pick) return;
+    renderSurpriseResult(vibe, pick);
   }
-  if (sheetScroll) new MutationObserver(() => {
-    // a newly rendered sheet that is not the current surprise pick ends the surprise session
-    if (surpriseSession) {
-      const title = (sheetScroll.querySelector("#sheetTitle") || {}).textContent || "";
-      const s = byId[surpriseSession.spotId];
-      if (!s || s.name !== title) surpriseSession = null;
-    }
-    addSurpriseBar();
-  }).observe(sheetScroll, { childList: true });
-  document.addEventListener("click", e => {
-    const again = e.target.closest("[data-csp-again]");
-    if (again) { rollVibe(again.dataset.cspAgain); return; }
-    if (e.target.closest("[data-csp-change]")) { FC.closeSheet(); surpriseSession = null; setTimeout(openPicker, 260); }
-  });
+
+  if (picker) {
+    picker.addEventListener("click", e => {
+      if (e.target.closest("[data-csp-close]")) { closePicker(); return; }
+      if (e.target.closest("[data-csp-back]")) { showPickerCategories(); return; }
+      const again = e.target.closest("[data-csp-again]");
+      if (again) { rollVibe(again.dataset.cspAgain); return; }
+      const det = e.target.closest("[data-csp-details]");
+      if (det) { const id = det.dataset.cspDetails; closePicker(); setTimeout(() => FC.openSheet(id), 200); return; }
+      const mp = e.target.closest("[data-csp-map]");
+      if (mp) { const id = mp.dataset.cspMap; closePicker(); setTimeout(() => showMap(id), 200); return; }
+      const t = e.target.closest("[data-csp-vibe]");
+      if (t) { rollVibe(t.dataset.cspVibe); return; }
+    });
+  }
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closePicker(); });
 
   /* ---------- Bottom bar ---------- */
   function updateBadge() {
@@ -698,5 +807,5 @@
     const el = $(location.hash.slice(1));
     if (el) setTimeout(() => el.scrollIntoView({ block: "start" }), 300);
   }
-  window.CALM = { showMap, showGuide, getMode: () => mode, framePreview, isLocked: () => !FC.map.dragging.enabled() };
+  window.CALM = { showMap, showGuide, getMode: () => mode, framePreview, isLocked: () => !FC.map.dragging.enabled(), openSurprise: openPicker, filterToCat, jumpToSection };
 })();

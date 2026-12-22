@@ -112,7 +112,7 @@
   function renderDrives() {
     const el = $("sec-drives");
     el.innerHTML = '<div class="gsec-head"><div class="gsec-kicker"><span class="k-ico">' + xsvg("compass") + '</span>Day trips worth the drive</div>' +
-      '<h2 id="drivesTitle">Take the Scenic Route</h2><p>Three scenic drives from Four Creeks Retreat, each with verified stops along the way. Tap a stop to see its card.</p></div>' +
+      '<h2 id="drivesTitle">Scenic Routes</h2><p>Three scenic drives from Four Creeks Retreat, each with verified stops along the way. Tap a stop to see its card.</p></div>' +
       '<div class="drives">' + (window.FC_DRIVES || []).map(d =>
         '<article class="drive"><div class="drive-art">' + sceneSvg(d.icon) + '<span class="d-ico">' + xsvg(d.icon) + '</span></div>' +
         '<div class="drive-body"><h3>' + esc(d.title) + '</h3><div class="dsub">' + esc(d.sub) + '</div><p>' + esc(d.text) + '</p>' +

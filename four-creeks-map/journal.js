@@ -393,7 +393,7 @@
       '<h2 id="jrModalTitle">' + (custom && !e ? "A place you discovered" : esc(name)) + "</h2>" +
       (!custom ? '<div class="jr-edit-cat">' + esc(cat) + " · From the Sand and Stay guide</div>" : '<div class="jr-edit-cat">Tagged as My Discovery in your journal</div>') + "</div></div>";
     if (custom) {
-      h += '<label class="jr-field"><span>Place name</span><input type="text" id="jrCustomName" maxlength="120" placeholder="e.g. The little taco stand on Atlantic" value="' + esc(name) + '" autocomplete="off"></label>';
+      h += '<label class="jr-field"><span>Place name</span><input type="text" id="jrCustomName" maxlength="120" placeholder="e.g. A little farm stand on Route 5" value="' + esc(name) + '" autocomplete="off"></label>';
       h += '<div class="jr-field"><span>Category</span><div class="jr-cats" id="jrCustomCats" data-value="' + esc(cat) + '">' +
         CUSTOM_CATS.map(c => '<button type="button" class="jr-cat' + (c === cat ? " on" : "") + '" data-jr-cat="' + esc(c) + '" aria-pressed="' + (c === cat) + '">' + esc(c) + "</button>").join("") + "</div></div>";
     }
@@ -475,10 +475,10 @@
     const st = stats();
     const list = sortRecent(entries);
     let h = '<div class="jr-card' + (forFile ? " file" : "") + '">' +
-      '<div class="jr-card-stamp">Girard, PA<br>Pennsylvania</div>' +
+      '<div class="jr-card-stamp">Girard, PA<br>Lake Erie</div>' +
       '<div class="jr-kicker">Vacation Summary · Sand and Stay</div>' +
       '<h2 ' + (forFile ? "" : 'id="jrModalTitle"') + ' class="jr-card-title">My Lake Erie Experience</h2>' +
-      '<div class="jr-card-place">Four Creeks Retreat · Girard, PA</div>' +
+      '<div class="jr-card-place">Four Creeks Retreat · Girard, PA · Lake Erie</div>' +
       '<div class="jr-card-stats"><div><b>' + st.total + '</b><span>Places Visited</span></div><div><b>' + st.avgText + (st.rated ? " ★" : "") + '</b><span>Average Rating</span></div><div><b>' + st.favs.length + '</b><span>Top Favorites</span></div></div>';
     if (st.favs.length) {
       h += '<div class="jr-card-sec">Top Favorite Experiences</div><ol class="jr-card-favs">' + st.favs.map(e => "<li><b>" + esc(e.name) + "</b> " + starsHtml(e.rating, "sm") + "</li>").join("") + "</ol>";
@@ -745,7 +745,7 @@
   addSheetPill();
   if (location.hash === "#journal") setTimeout(() => openJournal(), 400);
 
-  window.PalmDriveJournal = {
+  window.FourCreeksJournal = {
     JournalStorage: JournalStorage,
     entries: () => Journal.all(),
     open: openJournal,
