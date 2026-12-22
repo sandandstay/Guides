@@ -41,7 +41,26 @@
     avalanche: [11, 12, 1, 2, 3],
     flo: [11, 12, 1, 2],
     peak: [12, 1, 2, 3],
-    otters: [9, 10, 11, 12, 1, 2, 3]
+    otters: [9, 10, 11, 12, 1, 2, 3],
+    sunflowers: [7, 8, 9],
+    /* Girard Borough Pool: summer season early June – late August (the spot is pitched as the
+       pool, so it is hidden outside summer so winter guests aren't pitched the outdoor pool). */
+    pool: [6, 7, 8]
+  };
+  /* Concise "closed" labels — shown ONLY on spots that actually close seasonally. */
+  var CLOSED_LABEL = {
+    godfrey: "Closed Jan – Memorial Day",
+    castle: "Closed Nov – April",
+    creamland: "Closed Nov – Feb",
+    whiteturkey: "Closed Oct – April",
+    saras: "Closed Oct – March",
+    waldameer: "Closed Oct – April",
+    avalanche: "Closed Apr – Oct",
+    flo: "Closed Mar – Oct",
+    peak: "Closed Apr – Nov",
+    otters: "Closed Apr – Aug",
+    sunflowers: "Closed Oct – June",
+    pool: "Pool closed Sep – May"
   };
   var BEST = {
     godfrey: ["summer", "fall"], castle: ["summer"], creamland: ["spring", "summer"], whiteturkey: ["summer"],
@@ -63,6 +82,18 @@
       return SEASONS[k].months.some(function (m) { return s.openMonths.indexOf(m) >= 0; });
     })).slice();
   });
+
+  /* Winter spots live in their natural categories (Parks & Lake / Family / Beaches & Outdoors);
+     the redundant "Winter & Year-Round" category is removed — the visit picker handles seasonality. */
+  SPOTS.forEach(function (s) {
+    if (s.primary === "winter") s.primary = "parks";
+    if (s.scope === "winter") delete s.scope;
+    if (s.id === "sunflowers") { var tg = s.tags = s.tags || []; ["outdoors", "family"].forEach(function (x) { if (tg.indexOf(x) < 0) tg.push(x); }); }
+  });
+  (function () {
+    var C = window.FC_CATEGORIES || [];
+    for (var i = C.length - 1; i >= 0; i--) if (C[i].id === "winter") C.splice(i, 1);
+  })();
   var byId = {};
   SPOTS.forEach(function (s) { byId[s.id] = s; });
 
@@ -102,6 +133,16 @@
   function label() { return state.month ? MONTHS[state.month - 1] : (SEASONS[state.season] ? SEASONS[state.season].label : "All Year"); }
   function closedList() { return active() ? SPOTS.filter(function (s) { return !isOpenFor(s); }) : []; }
 
+  /* Only spots that actually close get a pill; year-round spots show no season label. */
+  function cleanSeasonPills() {
+    SPOTS.forEach(function (s) { s.seasonalClosure = !!CLOSED_LABEL[s.id]; if (CLOSED_LABEL[s.id]) s.closedLabel = CLOSED_LABEL[s.id]; });
+    window.FC_SEASON_PILL = function (s, extraClass) {
+      if (!s || !CLOSED_LABEL[s.id]) return "";
+      return '<span class="season-pill is-seasonal fc-closed-pill' + (extraClass ? " " + extraClass : "") + '">\u25f7 ' + esc(CLOSED_LABEL[s.id]) + '</span>';
+    };
+  }
+  cleanSeasonPills();
+
   window.FC_VISIT = {
     isOpenFor: isOpenFor, visible: visible, visibleId: visibleId, active: active,
     get: function () { return { season: state.season, month: state.month, showClosed: state.showClosed }; },
@@ -111,63 +152,75 @@
   /* ---------- Curated top picks ---------- */
   var PICKS = {
     all: [
-      ["elkbridge", "Steelhead Alley creeks, a short walk away"],
-      ["presque", "Lake Erie beaches, trails & sunsets"],
-      ["mamabears", "Coffee & gelato on Main Street"],
-      ["lecpark", "Kim’s favorite Lake Erie sunset spot"],
+      ["mamabears", "Espresso & house gelato on Main Street"],
+      ["dinor", "Classic Girard diner dating to 1913"],
+      ["twistedelk", "Craft beer, cocktails & a full menu"],
       ["fullcircle", "Wine bar just a few doors down"],
-      ["splash", "Indoor water park, open year-round"]
+      ["presque", "Lake Erie beaches, trails & sunsets"],
+      ["elkbridge", "Steelhead Alley creek, a short walk away"]
     ],
     winter: [
-      ["peak", "Skiing & snow tubing just over the NY line"],
-      ["avalanche", "Snow tubing with night sessions"],
-      ["splash", "Heated indoor water park for cold days"],
-      ["otters", "Junior hockey at Erie Insurance Arena"],
-      ["lowerelk", "Watch winter steelhead in the riffles"],
-      ["mamabears", "Warm coffee & gelato when stands close"]
+      ["mamabears", "Cozy coffee & gelato on Main Street"],
+      ["mike", "Mom-and-pop Italian comfort food, steps away"],
+      ["twistedelk", "Craft brewery with a warm, full menu"],
+      ["mazza", "North East winery tasting room"],
+      ["flo", "Public ice skating at the Erie Zoo rink"],
+      ["lowerelk", "Watch winter steelhead in the riffles"]
     ],
     spring: [
-      ["lowerelk", "Late steelhead runs in clear water"],
+      ["mamabears", "Coffee & gelato, a 5-minute walk"],
+      ["cork", "Relaxed dinner & drinks in downtown Girard"],
+      ["twistedelk", "Craft brewery & Sunday brunch in Lake City"],
       ["presque", "Spring trails, birding & bay views"],
-      ["eriebluffs", "Quiet bluff trails above Lake Erie"],
-      ["saras", "Erie soft-serve classic reopens April 1"],
-      ["fullcircle", "Cozy tasting a short walk from home"],
-      ["waterworks", "Creekside trail & kids’ fishing pond"]
+      ["lowerelk", "Late steelhead runs in clear water"],
+      ["eriebluffs", "Quiet bluff trails above Lake Erie"]
     ],
     summer: [
+      ["sunflowers", "Sunflowers in bloom one block down on Walnut St"],
       ["presque", "Sandy Lake Erie beaches & sunsets"],
-      ["waldameer", "Coasters & the Water World water park"],
       ["passport", "All 5 Ice Cream Crawl stops are open"],
-      ["walnut", "Lake Erie boat launch & summer charters"],
-      ["pool", "Borough pool, a 2-minute walk away"],
-      ["lecpark", "Golden-hour sunsets over Lake Erie"]
+      ["waldameer", "Coasters & the Water World water park"],
+      ["twistedelk", "Patio-worthy craft brewery in Lake City"],
+      ["fullcircle", "Wine bar just a few doors down"]
     ],
     fall: [
+      ["sunflowers", "Last of the sunflower blooms, one block away"],
       ["elkbridge", "Peak steelhead season in Steelhead Alley"],
-      ["waterworks", "Fall steelhead & creekside walks"],
-      ["mazza", "Wine country harvest in North East"],
-      ["eriebluffs", "Fall foliage along the bluff trails"],
-      ["godfrey", "Farm market & Berkey Creamery ice cream"],
-      ["lecpark", "Crisp autumn sunsets over the lake"]
+      ["mazza", "Lake Erie wine country harvest in North East"],
+      ["twistedelk", "Cozy craft brewery & full menu"],
+      ["mamabears", "Warm coffee & gelato on Main Street"],
+      ["eriebluffs", "Fall foliage along the bluff trails"]
     ]
   };
   var MONTH_PICKS = {
-    1: ["peak", "avalanche", "flo", "splash", "elkbridge", "mamabears"],
-    2: ["peak", "avalanche", "flo", "otters", "splash", "lowerelk"],
-    3: ["lowerelk", "elkbridge", "splash", "hagen", "westway", "fullcircle"],
-    4: ["lowerelk", "presque", "eriebluffs", "saras", "waterworks", "creamland"],
-    5: ["saras", "presque", "castle", "eriebluffs", "waldameer", "lecpark"],
-    6: ["presque", "waldameer", "passport", "pool", "walnut", "lecpark"],
-    7: ["presque", "pool", "waldameer", "passport", "walnut", "saras"],
-    8: ["presque", "waldameer", "passport", "pool", "lecpark", "walnut"],
-    9: ["elkbridge", "godfrey", "eriebluffs", "lecpark", "presque", "otters"],
-    10: ["elkbridge", "lowerelk", "waterworks", "mazza", "eriebluffs", "godfrey"],
-    11: ["elkbridge", "waterworks", "avalanche", "flo", "southshore", "splash"],
-    12: ["peak", "avalanche", "flo", "otters", "splash", "mamabears"]
+    1:  ["mamabears", "dinor", "twistedelk", "fullcircle", "flo", "peak"],
+    2:  ["mamabears", "mike", "twistedelk", "mazza", "flo", "otters"],
+    3:  ["mamabears", "cork", "twistedelk", "southshore", "lowerelk", "splash"],
+    4:  ["mamabears", "cork", "twistedelk", "presque", "lowerelk", "eriebluffs"],
+    5:  ["mamabears", "dinor", "fullcircle", "presque", "saras", "eriebluffs"],
+    6:  ["presque", "waldameer", "passport", "pool", "twistedelk", "fullcircle"],
+    7:  ["sunflowers", "presque", "pool", "passport", "saras", "twistedelk"],
+    8:  ["sunflowers", "presque", "waldameer", "passport", "lecpark", "mazza"],
+    9:  ["sunflowers", "elkbridge", "eriebluffs", "godfrey", "twistedelk", "mamabears"],
+    10: ["elkbridge", "lowerelk", "mazza", "eriebluffs", "twistedelk", "mamabears"],
+    11: ["elkbridge", "waterworks", "southshore", "twistedelk", "dinor", "avalanche"],
+    12: ["mamabears", "mike", "twistedelk", "fullcircle", "flo", "otters"]
   };
-  var MONTH_WHY = { peak: "Skiing & snow tubing just over the NY line", avalanche: "Snow tubing, ice skating & lights", flo: "Public ice skating at the Erie Zoo rink",
-    splash: "Heated indoor water park for cold days", hagen: "History & Millionaire’s Row indoors", westway: "Indoor bowling for a snowy day",
-    castle: "Ice cream & mini golf opens in May", creamland: "Classic Erie twist cones & sundaes", southshore: "Lakeside wine tasting in North East" };
+  var WHY = {
+    mamabears: "Coffee & gelato on Main Street", dinor: "Classic Girard diner dating to 1913",
+    mike: "Mom-and-pop Italian comfort food, steps away", cork: "Relaxed dinner & drinks in downtown Girard",
+    twistedelk: "Craft brewery with a full menu in Lake City", fullcircle: "Wine bar just a few doors down",
+    mazza: "North East winery tasting room", southshore: "Lakeside wine tasting in North East",
+    flo: "Public ice skating at the Erie Zoo rink", peak: "Skiing & snow tubing just over the NY line",
+    otters: "Junior hockey at Erie Insurance Arena", splash: "Heated indoor water park for cold days",
+    avalanche: "Snow tubing with night sessions & lights",
+    presque: "Lake Erie beaches, trails & sunsets", eriebluffs: "Bluff trails & overlooks above Lake Erie",
+    lecpark: "Kim’s favorite Lake Erie sunset spot", lowerelk: "Watch steelhead move through the riffles",
+    elkbridge: "Steelhead Alley creek, a short walk away", waterworks: "Creekside trail & steelhead water",
+    sunflowers: "Sunflowers in bloom one block down on Walnut St", passport: "All 5 Ice Cream Crawl stops are open",
+    waldameer: "Coasters & the Water World water park", pool: "Borough pool, a 2-minute walk away",
+    saras: "Erie soft-serve classic by Presque Isle", godfrey: "Farm market & Berkey Creamery ice cream"
+  };
 
   /* ---------- UI ---------- */
   var esc = function (v) { return String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); };
@@ -247,24 +300,22 @@
 
     var st = document.getElementById("fcVisitStatus");
     var closed = closedList();
-    var openN = SPOTS.length - closed.length;
     if (!active()) {
-      st.innerHTML = '<span>Showing all <b>' + SPOTS.length + '</b> places · choose a season to hide spots that are closed then</span>';
+      st.innerHTML = '<span>Pick a season or month and we’ll tailor the guide to what’s open and best then</span>';
     } else {
-      var when = state.month ? label() : label() + " (" + SEASONS[state.season].range + ")";
       var txt = state.showClosed
-        ? 'Showing all <b>' + SPOTS.length + '</b> places for ' + esc(when) + ' · <b>' + closed.length + '</b> closed seasonal ' + (closed.length === 1 ? 'spot' : 'spots') + ' marked'
-        : 'Showing <b>' + openN + '</b> open ' + (openN === 1 ? 'spot' : 'spots') + ' for ' + esc(when) + ' · <b>' + closed.length + '</b> closed seasonal ' + (closed.length === 1 ? 'spot' : 'spots') + ' hidden';
+        ? 'Tailored for <b>' + esc(label()) + '</b> · showing ' + closed.length + ' seasonal ' + (closed.length === 1 ? 'spot' : 'spots') + ' that ' + (closed.length === 1 ? 'is' : 'are') + ' closed then'
+        : 'Tailored for <b>' + esc(label()) + '</b> · ' + closed.length + ' seasonal ' + (closed.length === 1 ? 'spot' : 'spots') + ' hidden';
+      if (!closed.length) txt = 'Tailored for <b>' + esc(label()) + '</b> · everything in the guide is open then';
       st.innerHTML = '<span>' + txt + '</span>' + (closed.length ? '<button type="button" class="fc-visit-toggle" data-visit-toggle>' + (state.showClosed ? 'Hide closed spots' : 'Show closed anyway') + '</button>' : '');
     }
   }
 
   function pickWhy(id, key) {
-    if (id === "passport") return "All 5 Ice Cream Crawl stops are open";
     var list = PICKS[key] || [];
     for (var i = 0; i < list.length; i++) if (list[i][0] === id) return list[i][1];
-    for (var k in PICKS) for (var j = 0; j < PICKS[k].length; j++) if (PICKS[k][j][0] === id) return PICKS[k][j][1];
-    return MONTH_WHY[id] || (byId[id] ? byId[id].time + " from home" : "");
+    if (WHY[id]) return WHY[id];
+    return byId[id] ? byId[id].time + " from home" : "";
   }
 
   function renderPicks() {

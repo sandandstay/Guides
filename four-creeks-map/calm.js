@@ -44,7 +44,6 @@
   /* v5: the chip row under Search shows exactly these 9 buttons, in this order (guide sections below are untouched) */
   const CHIP_CATS = [
     { id: "all", label: "All" },
-    { id: "winter", label: "❄️ Winter & Year-Round" },
     { id: "restaurants", label: "Restaurants" },
     { id: "essentials", label: "Essentials" },
     { id: "parks", label: "Parks & Lake" },
@@ -328,7 +327,6 @@
       { label: "Surprise Me", action: () => openPicker() }
     ],
     seasonal: [
-      { label: "Winter Activities", action: () => jumpToSection("sec-winter") },
       { label: "Rainy Day", action: () => jumpToSection("sec-rainy") },
       { label: "Local Events", action: () => jumpToSection("sec-happening") }
     ],
