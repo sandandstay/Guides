@@ -229,9 +229,7 @@
   /* Categories */
   var C = window.FC_CATEGORIES || [];
   var fi = C.findIndex(function (c) { return c.id === "favorites"; });
-  if (!C.some(function (c) { return c.id === "winter"; })) {
-    C.splice(fi < 0 ? C.length : fi, 0, { id: "winter", label: "❄️ Winter Adventures" });
-  }
+  // Winter & Year-Round category removed per v12/v13 refinement (winter spots live in Parks & Lake and Family Activities)
   if (!C.some(function (c) { return c.id === "emergency"; })) {
     var fi2 = C.findIndex(function (c) { return c.id === "favorites"; });
     C.splice(fi2 < 0 ? C.length : fi2, 0, { id: "emergency", label: "Emergency & Essentials" });
