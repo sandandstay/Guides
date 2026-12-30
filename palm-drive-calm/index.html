@@ -18,9 +18,9 @@
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="v2.css">
 <link rel="stylesheet" href="v3.css">
-<link rel="stylesheet" href="calm.css?v=9">
-<link rel="stylesheet" href="journal.css?v=9">
-<link rel="stylesheet" href="day-plan-builder.css?v=9">
+<link rel="stylesheet" href="calm.css?v=10">
+<link rel="stylesheet" href="journal.css?v=10">
+<link rel="stylesheet" href="day-plan-builder.css?v=10">
 </head>
 <body class="calm-guide">
 <!-- Calm preview: airy Guide-first header (prototype, does not replace palm-drive-map) -->
@@ -320,7 +320,7 @@
     <div class="gsec-head">
       <div class="gsec-kicker"><span class="k-ico">✦</span>Live Local Calendar</div>
       <h2 id="happeningTitle">What’s Happening This Week</h2>
-      <p>Verified Delray Beach events and weekly staples near Palm Drive — dated events automatically expire once they pass, with direct links to official local calendars.</p>
+      <p>Verified events near Palm Drive for the next two weeks — past dates hide automatically in Eastern time, with direct links to official local calendars.</p>
     </div>
     <div class="ev-grid" id="happeningGrid"></div>
     <div class="ev-cals">
@@ -388,6 +388,11 @@
     </div>
     <div class="vibes" id="vibes" role="tablist" aria-label="Choose a vibe"></div>
     <div class="plan-out" id="planOut" aria-live="polite"></div>
+    <button type="button" class="plan-surprise" id="planSurpriseMe" data-open-surprise>
+      <span class="plan-surprise-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="2.6"/></svg></span>
+      <span class="plan-surprise-txt"><b>Surprise Me</b><small>Pick a vibe and we’ll reveal a local favorite near Palm Drive.</small></span>
+      <span class="plan-surprise-go" aria-hidden="true">›</span>
+    </button>
   </section>
 
   <section class="gsec" id="sec-drives" aria-labelledby="drivesTitle"></section>
@@ -507,20 +512,38 @@
 <nav class="calm-bottom" id="calmBottom" aria-label="Concierge shortcuts">
   <button type="button" class="cb-item active" data-cb="guide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16"/><path d="M8 7.5h8M8 11h6"/></svg><span>Guide</span></button>
   <button type="button" class="cb-item" data-cb="plans"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/><path d="m8.5 15 2.2 2.2 4.3-4.4"/></svg><span>Day Plans</span></button>
-  <button type="button" class="cb-item" data-cb="surprise"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="2.6"/></svg><span>Surprise Me</span></button>
+  <button type="button" class="cb-item" data-cb="happenings" aria-label="What’s Happening This Week"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><span>Happenings</span></button>
   <button type="button" class="cb-item" data-cb="saved"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 7.8 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.3 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg><span>Saved</span><b class="cb-badge" id="calmSavedBadge" hidden>0</b></button>
   <a class="cb-item" data-cb="book" href="https://sandandstay.com/properties/delray-beach-pool-in-law-suite" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Book Direct</span></a>
 </nav>
 
 <script src="vendor/leaflet.js"></script>
-<script src="data.js?v=8"></script>
-<script src="extras.js"></script>
-<script src="winter-essentials.js"></script>
-<script src="app.js?v=8"></script>
-<script src="v2.js"></script>
-<script src="v3.js"></script>
-<script src="concierge.js"></script>
-<script src="concierge-v2.js"></script>
+<script src="data.js?v=10"></script>
+<script src="extras.js?v=10"></script>
+<script src="winter-essentials.js?v=10"></script>
+<script src="app.js?v=10"></script>
+<script src="v2.js?v=10"></script>
+<script src="v3.js?v=10"></script>
+<!-- What’s Happening This Week sheet (Sand and Stay) -->
+<div class="hap-sheet" id="happeningsSheet" hidden>
+  <div class="hap-sheet-backdrop" data-hap-close></div>
+  <div class="hap-sheet-card" role="dialog" aria-modal="true" aria-labelledby="happeningsSheetTitle">
+    <div class="hap-sheet-handle" aria-hidden="true"></div>
+    <button type="button" class="hap-sheet-close" data-hap-close aria-label="Close what’s happening"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="hap-sheet-head">
+      <div class="hap-sheet-kicker">Live Local Calendar · Sand and Stay</div>
+      <h2 class="hap-sheet-title" id="happeningsSheetTitle">What’s Happening This Week</h2>
+      <p class="hap-sheet-lead">Real events near Palm Drive for the next two weeks. Past dates hide automatically.</p>
+    </div>
+    <div class="ev-grid hap-sheet-grid" id="happeningsSheetGrid"></div>
+    <div class="ev-cals">
+      <span class="ev-cals-lbl">Official Calendars:</span>
+      <div id="happeningsSheetCals" style="display:contents"></div>
+    </div>
+  </div>
+</div>
+<script src="concierge.js?v=10"></script>
+<script src="concierge-v2.js?v=10"></script>
 <!-- Calm v3: Surprise Me vibe picker (bottom sheet) -->
 <div class="csp" id="calmSurprisePicker" hidden>
   <div class="csp-backdrop" data-csp-close></div>
@@ -538,9 +561,9 @@
   </div>
 </div>
 <!-- My Delray Experience: personal vacation journal (Sand and Stay) -->
-<script src="journal.js?v=8"></script>
-<script src="calm.js?v=8"></script>
+<script src="journal.js?v=10"></script>
+<script src="calm.js?v=10"></script>
 <!-- Create Your Own Day Plan builder (Sand and Stay) -->
-<script src="day-plan-builder.js?v=8"></script>
+<script src="day-plan-builder.js?v=10"></script>
 </body>
 </html>

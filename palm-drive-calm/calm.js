@@ -277,7 +277,7 @@
     }
   });
 
-  /* ---------- Surprise Me (bottom bar) · v3 vibe picker ---------- */
+  /* ---------- Surprise Me (Day Plans) · v3 vibe picker ---------- */
   const lastPickByVibe = {};
   const hasCat = (s, c) => (s.cats || []).includes(c);
   const hasTag = (s, t) => (s.tags || []).includes(t);
@@ -442,7 +442,18 @@
     if (k === "guide") { if (filtering()) resetFilters(); showGuide(); window.scrollTo({ top: 0, behavior: "smooth" }); }
     if (k === "plans") { if (filtering()) resetFilters(); showGuide("plan"); }
     if (k === "saved") { if (filtering()) resetFilters(); showGuide("saved"); }
-    if (k === "surprise") openPicker();
+    if (k === "happenings") {
+      if (filtering()) resetFilters();
+      if (mode !== "guide") showGuide();
+      if (window.FC_V2_CONCIERGE && FC_V2_CONCIERGE.openHappenings) FC_V2_CONCIERGE.openHappenings();
+      else {
+        const el = $("sec-happening");
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+  });
+  document.addEventListener("click", e => {
+    if (e.target.closest("[data-open-surprise]")) openPicker();
   });
 
   /* ---------- Card labels: tapping a card opens its details, so say "Details" instead of "View on map" ---------- */
@@ -479,10 +490,11 @@
   const bottomItems = Array.from(document.querySelectorAll(".cb-item[data-cb]"));
   function syncBottom() {
     if (mode !== "guide") return;
-    const plan = $("plan"), saved = $("saved");
+    const plan = $("plan"), saved = $("saved"), happen = $("sec-happening");
     const mid = window.scrollY + window.innerHeight * 0.45;
     let cur = "guide";
     if (saved && saved.offsetTop <= mid && !saved.closest("[hidden]")) cur = "saved";
+    else if (happen && !happen.closest("[hidden]") && happen.getBoundingClientRect().top + window.scrollY <= mid && happen.getBoundingClientRect().bottom + window.scrollY > mid) cur = "happenings";
     else if (plan && plan.offsetTop <= mid && !plan.closest("[hidden]")) cur = "plans";
     bottomItems.forEach(b => b.classList.toggle("active", b.dataset.cb === cur));
   }
@@ -758,5 +770,5 @@
     const el = $(location.hash.slice(1));
     if (el) setTimeout(() => el.scrollIntoView({ block: "start" }), 300);
   }
-  window.CALM = { showMap, showGuide, getMode: () => mode, framePreview, isLocked: () => !FC.map.dragging.enabled() };
+  window.CALM = { showMap, showGuide, getMode: () => mode, framePreview, isLocked: () => !FC.map.dragging.enabled(), openSurprise: openPicker };
 })();

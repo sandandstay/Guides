@@ -299,59 +299,200 @@
      ========================================================================= */
   const DATED_EVENTS = [
     {
-      title: "Delray’s 100-Foot Christmas Tree & Holiday Village",
-      when: "Dec 19–27, 2026 · 1 PM–9 PM (Dec 24–25: 5 PM–9 PM Tree & Carousel)",
-      where: "Old School Square · 51 N Swinton Ave, Delray Beach",
-      desc: "Walk inside Delray’s iconic 100-foot illuminated tree, ride the carousel, and explore the holiday village in the heart of downtown.",
-      url: "https://downtowndelraybeach.com/do/delrays-100-ft-christmas-tree-lighting",
+      title: "Liberace & Liza: A Tribute",
+      when: "Wed, Dec 30, 2026 – Sun, Jan 3, 2027 · 2:00 PM matinees; NYE also 7:30 PM",
+      start: "2026-12-30",
+      expires: "2027-01-03",
+      where: "Delray Beach Playhouse · 950 NW 9th St, Delray Beach",
+      desc: "David Saffert and Jillian Snow share a sequined cabaret stage of piano, vocals, and comedy through New Year’s weekend.",
+      url: "https://delraybeachplayhouse.com/series/liberace-liza-a-tribute/",
+      source: "Delray Beach Playhouse",
+      tag: "Theater"
+    },
+    {
+      title: "Waterfront New Year’s Eve at Deck 84",
+      when: "Thu, Dec 31, 2026 · Live music 9:30 PM–12:30 AM",
+      start: "2026-12-31",
+      expires: "2026-12-31",
+      where: "Deck 84 · 840 E Atlantic Ave, Delray Beach",
+      desc: "Free waterfront New Year’s Eve with the Gin & Tonics Trio on the deck and a complimentary midnight champagne toast.",
+      url: "https://www.deck84.com/event/waterfront-nye-live-music/",
+      source: "Deck 84",
+      tag: "Food · NYE"
+    },
+    {
+      title: "First Friday Art Walk",
+      when: "Fri, Jan 1, 2027 · 6:00–9:00 PM",
+      start: "2027-01-01",
+      expires: "2027-01-01",
+      where: "Downtown Delray Beach galleries · start at Cornell Art Museum, 51 N Swinton Ave",
+      desc: "A self-guided evening stroll through downtown galleries and studios, with artist meet-and-greets and pop-up live music.",
+      url: "https://downtowndelraybeach.com/events/signature-events/first-friday-art-walk",
       source: "Downtown Delray Beach DDA",
-      expires: "2026-12-27"
+      tag: "Arts · Outdoor"
     },
     {
-      title: "Artist Market at Creative Arts School",
-      when: "Saturday, Dec 19, 2026 · 10:30 AM–1:30 PM",
+      title: "Delray Winter GreenMarket",
+      when: "Sat, Jan 2, 2027 · 9:00 AM–2:00 PM",
+      start: "2027-01-02",
+      expires: "2027-01-02",
       where: "Old School Square · 51 N Swinton Ave, Delray Beach",
-      desc: "Browse original works by local Palm Beach artists and makers right beside the Old School Square lawn.",
-      url: "https://downtowndelraybeach.com/do/artist-market",
-      source: "Downtown Delray Beach DDA",
-      expires: "2026-12-19"
-    },
-    {
-      title: "Live Music: Gwen Hughes & The Retro Kats",
-      when: "Saturday, Dec 19, 2026 · 8:00 PM",
-      where: "Arts Garage · 94 NE 2nd Ave, Delray Beach",
-      desc: "Intimate cabaret-style live jazz, swing, and soul in Pineapple Grove’s signature listening room.",
-      url: "https://artsgarage.org/events/2026-12-19/",
-      source: "Arts Garage Official",
-      expires: "2026-12-19"
-    },
-    {
-      title: "Double Vision: The Music of Al Jarreau & David Sanborn",
-      when: "Sunday, Dec 20, 2026 · Evening Performance",
-      where: "Arts Garage · 94 NE 2nd Ave, Delray Beach",
-      desc: "Live tribute performance celebrating the jazz and R&B classics of Al Jarreau and David Sanborn.",
-      url: "https://artsgarage.org/",
-      source: "Arts Garage Official",
-      expires: "2026-12-20"
-    }
-  ];
-
-  const RECURRING_EVENTS = [
-    {
-      title: "Delray Beach Winter GreenMarket",
-      when: "Every Saturday · 9:00 AM–2:00 PM (Winter Season, Oct–May)",
-      where: "Old School Square Lawn · 51 N Swinton Ave",
-      desc: "Over 50 local vendors offering fresh Florida produce, baked breads, flowers, iced coffee, and live music.",
+      desc: "Saturday farmers market with local produce, citrus, baked goods, flowers, and prepared foods on the Old School Square campus.",
       url: "https://delraycra.org/green-market/",
-      source: "Delray Beach CRA"
+      source: "Delray Beach CRA",
+      tag: "Market · Food"
+    },
+    {
+      title: "Gumbo Limbo Aglow: Luna New Year",
+      when: "Sat, Jan 2, 2027 · 6:00–8:00 PM",
+      start: "2027-01-02",
+      expires: "2027-01-02",
+      where: "Gumbo Limbo Nature Center · 1801 N Ocean Blvd, Boca Raton",
+      desc: "After-hours family visit to the glowing outdoor aquariums, with crafts, yard games, and a New Year toast; advance registration required.",
+      url: "https://flbocaratonweb.myvscloud.com/webtrac/web/iteminfo.html?FMID=172414793&Module=AR",
+      source: "City of Boca Raton",
+      tag: "Family · Outdoor"
+    },
+    {
+      title: "Coco Market Wellness Festival",
+      when: "Sun, Jan 3, 2027 · 9:00 AM–3:00 PM",
+      start: "2027-01-03",
+      expires: "2027-01-03",
+      where: "Delray Beach Amphitheatre at Old School Square · 51 N Swinton Ave",
+      desc: "Free monthly market with yoga, meditation, a sound bath, wellness vendors, and healthy gourmet food under the banyans.",
+      url: "https://www.thepalmbeaches.com/event/coco-market-delray",
+      source: "Discover The Palm Beaches",
+      tag: "Market · Outdoor"
+    },
+    {
+      title: "WEF Premiere Week",
+      when: "Wed, Jan 6 – Sun, Jan 10, 2027 · Daytime from 8:00 AM; Saturday Night Lights 7:00 PM",
+      start: "2027-01-06",
+      expires: "2027-01-10",
+      where: "Wellington International · 3400 Equestrian Club Dr, Wellington",
+      desc: "Opening week of the Winter Equestrian Festival, with free daytime general admission and Saturday’s Battle of the Sexes under the lights.",
+      url: "https://www.wellingtoninternational.com/event/wef-premiere-week-usef-premier-aa/",
+      source: "Wellington International",
+      tag: "Outdoor · Family"
+    },
+    {
+      title: "Oshogatsu: A New Year’s Celebration",
+      when: "Sat, Jan 9, 2027 · 10:00 AM–5:00 PM",
+      start: "2027-01-09",
+      expires: "2027-01-09",
+      where: "Morikami Museum and Japanese Gardens · 4000 Morikami Park Rd, Delray Beach",
+      desc: "Family Japanese New Year day with mochi pounding, lion dance, kite flying, koto music, and kyudo archery in the gardens.",
+      url: "https://morikami.org/event/oshogatsu/",
+      source: "Morikami Museum and Japanese Gardens",
+      tag: "Family · Outdoor"
+    },
+    {
+      title: "Delray Winter GreenMarket",
+      when: "Sat, Jan 9, 2027 · 9:00 AM–2:00 PM",
+      start: "2027-01-09",
+      expires: "2027-01-09",
+      where: "Old School Square · 51 N Swinton Ave, Delray Beach",
+      desc: "Saturday farmers market with local produce, citrus, baked goods, flowers, and prepared foods on the Old School Square campus.",
+      url: "https://delraycra.org/green-market/",
+      source: "Delray Beach CRA",
+      tag: "Market · Food"
+    },
+    {
+      title: "WEF Week 1",
+      when: "Wed, Jan 13 – Sun, Jan 17, 2027 · Daytime from 8:00 AM; Saturday Night Lights 7:00 PM",
+      start: "2027-01-13",
+      expires: "2027-01-17",
+      where: "Wellington International · 3400 Equestrian Club Dr, Wellington",
+      desc: "CSI5* show-jumping week with free daytime admission and Saturday’s $500,000 Modon Grand Prix, plus kids’ activities.",
+      url: "https://www.wellingtoninternational.com/event/wef-week-1-csi5-csi3-usef-premier-aa/",
+      source: "Wellington International",
+      tag: "Outdoor · Family"
+    },
+    {
+      title: "South Florida Fair",
+      when: "Fri, Jan 15 – Sun, Jan 31, 2027 · Opens noon weekdays; 10:00 AM weekends and MLK Day",
+      start: "2027-01-15",
+      expires: "2027-01-31",
+      where: "South Florida Fairgrounds · 9067 Southern Blvd, West Palm Beach",
+      desc: "County fair with rides, daily parades, agriculture exhibits, and fair food; children 10 and under enter free.",
+      url: "https://www.southfloridafair.com/p/south-florida-fair/visit/faqs",
+      source: "South Florida Fair",
+      tag: "Family"
+    },
+    {
+      title: "Delray Winter GreenMarket",
+      when: "Sat, Jan 16, 2027 · 9:00 AM–2:00 PM",
+      start: "2027-01-16",
+      expires: "2027-01-16",
+      where: "Old School Square · 51 N Swinton Ave, Delray Beach",
+      desc: "Saturday farmers market with local produce, citrus, baked goods, flowers, and prepared foods on the Old School Square campus.",
+      url: "https://delraycra.org/green-market/",
+      source: "Delray Beach CRA",
+      tag: "Market · Food"
+    },
+    {
+      title: "Downtown Delray Beach Festival of the Arts",
+      when: "Sat–Sun, Jan 16–17, 2027 · 10:00 AM–5:00 PM",
+      start: "2027-01-16",
+      expires: "2027-01-17",
+      where: "West Atlantic Avenue · Delray Beach",
+      desc: "Free outdoor juried art festival along West Atlantic Avenue, from Swinton Avenue west toward NW 5th Avenue.",
+      url: "https://www.artfestival.com/festivals/downtown-delray-beach-festival-arts",
+      source: "Howard Alan Events / ArtFestival.com",
+      tag: "Arts · Outdoor"
+    },
+    {
+      title: "WEF Week 2",
+      when: "Wed, Jan 20 – Sun, Jan 24, 2027 · Daytime from 8:00 AM; Saturday Night Lights 7:00 PM",
+      start: "2027-01-20",
+      expires: "2027-01-24",
+      where: "Wellington International · 3400 Equestrian Club Dr, Wellington",
+      desc: "CSI3* competition week with free daytime admission and Saturday’s country-western Grand Prix night.",
+      url: "https://www.wellingtoninternational.com/event/wef-week-2-csi3-u25-usef-premier-aa/",
+      source: "Wellington International",
+      tag: "Outdoor · Family"
+    },
+    {
+      title: "Delray Winter GreenMarket",
+      when: "Sat, Jan 23, 2027 · 9:00 AM–2:00 PM",
+      start: "2027-01-23",
+      expires: "2027-01-23",
+      where: "Old School Square · 51 N Swinton Ave, Delray Beach",
+      desc: "Saturday farmers market with local produce, citrus, baked goods, flowers, and prepared foods on the Old School Square campus.",
+      url: "https://delraycra.org/green-market/",
+      source: "Delray Beach CRA",
+      tag: "Market · Food"
+    },
+    {
+      title: "WEF Week 3",
+      when: "Wed, Jan 27 – Sun, Jan 31, 2027 · Daytime from 8:00 AM; Saturday Night Lights 7:00 PM",
+      start: "2027-01-27",
+      expires: "2027-01-31",
+      where: "Wellington International · 3400 Equestrian Club Dr, Wellington",
+      desc: "CSI4* week with free daytime admission and Saturday’s NetJets Grand Prix honoring military members and first responders.",
+      url: "https://www.wellingtoninternational.com/event/wef-week-3-csi4-csi2-usef-premier-aa/",
+      source: "Wellington International",
+      tag: "Outdoor · Family"
+    },
+    {
+      title: "Delray Winter GreenMarket",
+      when: "Sat, Jan 30, 2027 · 9:00 AM–2:00 PM",
+      start: "2027-01-30",
+      expires: "2027-01-30",
+      where: "Old School Square · 51 N Swinton Ave, Delray Beach",
+      desc: "Saturday farmers market with local produce, citrus, baked goods, flowers, and prepared foods on the Old School Square campus.",
+      url: "https://delraycra.org/green-market/",
+      source: "Delray Beach CRA",
+      tag: "Market · Food"
     }
   ];
 
   const LIVE_CALENDARS = [
     { label: "Downtown Delray Beach Events ↗", url: "https://downtowndelraybeach.com/events" },
     { label: "Old School Square Calendar ↗", url: "https://delrayoldschoolsquare.com/events" },
-    { label: "Arts Garage Live Music ↗", url: "https://artsgarage.org/" },
-    { label: "Morikami Museum Events ↗", url: "https://morikami.org/events/" }
+    { label: "Delray Beach Playhouse ↗", url: "https://delraybeachplayhouse.com/shows-by-month/" },
+    { label: "Morikami Museum Events ↗", url: "https://morikami.org/upcoming-events/" },
+    { label: "Wellington International WEF ↗", url: "https://www.wellingtoninternational.com/plan-your-visit/winter-equestrian-festival/event-schedule/" }
   ];
 
   function todayIsoLocal() {
@@ -364,26 +505,91 @@
     return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
   }
 
+  function addDaysIso(iso, days) {
+    const parts = String(iso).split("-").map(Number);
+    const dt = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2] + days));
+    return dt.toISOString().slice(0, 10);
+  }
+
+  function upcomingEvents() {
+    const today = todayIsoLocal();
+    const horizon = addDaysIso(today, 14);
+    return DATED_EVENTS.filter(ev => ev.expires >= today && (ev.start || ev.expires) <= horizon)
+      .sort((a, b) => String(a.start || a.expires).localeCompare(String(b.start || b.expires)));
+  }
+
+  function eventCardHtml(ev) {
+    return '<article class="ev-card" data-expires="' + esc(ev.expires) + '" data-start="' + esc(ev.start || ev.expires) + '">' +
+      '<div class="ev-top">' + (ev.tag ? '<span class="ev-tag">' + esc(ev.tag) + '</span>' : '') + '<span class="ev-when">' + esc(ev.when) + '</span></div>' +
+      '<h3>' + esc(ev.title) + '</h3>' +
+      '<div class="ev-where">' + esc(ev.where) + '</div>' +
+      '<p>' + esc(ev.desc) + '</p>' +
+      '<div class="ev-foot"><span class="ev-src">' + esc(ev.source) + '</span><a class="ev-link" href="' + esc(ev.url) + '" target="_blank" rel="noopener">Official Details ↗</a></div>' +
+    '</article>';
+  }
+
+  function fallbackHtml() {
+    return '<article class="ev-card ev-fallback">' +
+      '<div class="ev-top"><span class="ev-tag">Coming up</span><span class="ev-when">Next 14 days</span></div>' +
+      '<h3>A quieter stretch near Palm Drive</h3>' +
+      '<div class="ev-where">Delray Beach &amp; nearby Palm Beach County</div>' +
+      '<p>No verified events are listed for the next two weeks. Browse the official calendars below for the latest downtown, garden, and Wellington listings.</p>' +
+      '<div class="ev-fallback-links">' +
+        LIVE_CALENDARS.map(c => '<a class="ev-cal-pill" href="' + esc(c.url) + '" target="_blank" rel="noopener">' + esc(c.label) + '</a>').join("") +
+      '</div>' +
+    '</article>';
+  }
+
+  function eventsHtml() {
+    const items = upcomingEvents();
+    return items.length ? items.map(eventCardHtml).join("") : fallbackHtml();
+  }
+
+  function calendarsHtml() {
+    return LIVE_CALENDARS.map(c => '<a class="ev-cal-pill" href="' + esc(c.url) + '" target="_blank" rel="noopener">' + esc(c.label) + '</a>').join("");
+  }
+
   function renderHappening() {
     const grid = $("happeningGrid"), cals = $("happeningCals");
-    if (!grid) return;
-    const today = todayIsoLocal();
-    const activeDated = DATED_EVENTS.filter(ev => ev.expires >= today);
-    const items = activeDated.concat(RECURRING_EVENTS);
-    grid.innerHTML = items.map(ev =>
-      '<article class="ev-card" data-expires="' + esc(ev.expires || "recurring") + '">' +
-        '<div class="ev-when">' + esc(ev.when) + '</div>' +
-        '<h3>' + esc(ev.title) + '</h3>' +
-        '<div class="ev-where">' + esc(ev.where) + '</div>' +
-        '<p>' + esc(ev.desc) + '</p>' +
-        '<div class="ev-foot"><span class="ev-src">' + esc(ev.source) + '</span><a class="ev-link" href="' + esc(ev.url) + '" target="_blank" rel="noopener">Official Details ↗</a></div>' +
-      '</article>'
-    ).join("");
-    if (cals) {
-      cals.innerHTML = LIVE_CALENDARS.map(c => '<a class="ev-cal-pill" href="' + esc(c.url) + '" target="_blank" rel="noopener">' + esc(c.label) + '</a>').join("");
-    }
+    if (grid) grid.innerHTML = eventsHtml();
+    if (cals) cals.innerHTML = calendarsHtml();
+    const sheetGrid = $("happeningsSheetGrid"), sheetCals = $("happeningsSheetCals");
+    if (sheetGrid) sheetGrid.innerHTML = eventsHtml();
+    if (sheetCals) sheetCals.innerHTML = calendarsHtml();
   }
   renderHappening();
+
+  const happeningsSheet = $("happeningsSheet");
+  let happeningsReturnFocus = null;
+  function openHappenings() {
+    renderHappening();
+    if (!happeningsSheet) {
+      const el = $("sec-happening");
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+    happeningsReturnFocus = document.activeElement;
+    happeningsSheet.hidden = false;
+    requestAnimationFrame(() => happeningsSheet.classList.add("open"));
+    document.body.classList.add("hap-lock");
+    const closeBtn = happeningsSheet.querySelector("[data-hap-close]");
+    if (closeBtn) setTimeout(() => closeBtn.focus({ preventScroll: true }), 60);
+  }
+  function closeHappenings() {
+    if (!happeningsSheet || happeningsSheet.hidden) return;
+    happeningsSheet.classList.remove("open");
+    document.body.classList.remove("hap-lock");
+    setTimeout(() => { happeningsSheet.hidden = true; }, 280);
+    if (happeningsReturnFocus && happeningsReturnFocus.focus) {
+      try { happeningsReturnFocus.focus({ preventScroll: true }); } catch (e) {}
+    }
+  }
+  if (happeningsSheet) {
+    happeningsSheet.addEventListener("click", e => {
+      if (e.target.closest("[data-hap-close]")) closeHappenings();
+    });
+  }
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closeHappenings(); });
 
   /* =========================================================================
      5. COMPACT NATURE PASSPORT INLINE WIDGET SYNC
@@ -466,17 +672,18 @@
     qaDateNight: "sec-datenight",
     qaBeachPlanner: "sec-beach",
     qaHalfDay: "sec-adventures",
-    qaHappening: "sec-happening",
+    qaHappening: null,
     qaUpgrades: "sec-upgrades"
   };
   Object.entries(heroJumpMap).forEach(([btnId, targetId]) => {
     const b = $(btnId);
     if (!b) return;
     b.addEventListener("click", () => {
+      if (btnId === "qaHappening") { openHappenings(); return; }
       const el = $(targetId);
       if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
     });
   });
 
-  window.FC_V2_CONCIERGE = { openEmgModal, closeEmgModal, todayIsoLocal, DATED_EVENTS };
+  window.FC_V2_CONCIERGE = { openEmgModal, closeEmgModal, todayIsoLocal, DATED_EVENTS, upcomingEvents, openHappenings, closeHappenings };
 })();
