@@ -282,6 +282,8 @@
   }
   function renderPlansArea() {
     if (!area) return;
+    const surpriseHold = document.getElementById("planSurpriseMe");
+    if (surpriseHold && area.contains(surpriseHold) && planSec) planSec.appendChild(surpriseHold);
     const plans = Store.all();
     area.innerHTML =
       '<button type="button" class="dpb-create" data-dpb-new>' +
@@ -294,6 +296,10 @@
         '<div class="dpb-cards">' + plans.map(planCardHtml).join("") + '</div>' +
         '<p class="dpb-device-note">' + I.pin + '<span>Your custom day plans are saved on this device only.</span></p></div>' : "") +
       '<div class="dpb-curated-h"><span>Curated by Sand and Stay</span></div>';
+    const surprise = document.getElementById("planSurpriseMe");
+    const curated = area.querySelector(".dpb-curated-h");
+    if (surprise && curated) curated.insertAdjacentElement("beforebegin", surprise);
+    else if (surprise) area.appendChild(surprise);
   }
   function onAreaClick(e) {
     const t = e.target;
