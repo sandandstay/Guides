@@ -1006,6 +1006,30 @@
     "when": "Open year-round",
     "hours": "Daily 7 AM–4 PM",
     "coffeeCrawl": 5
+  },
+  {
+    "id": "puebloreal",
+    "name": "Pueblo Real",
+    "short": "Pueblo Real",
+    "cats": [
+      "food",
+      "restaurants"
+    ],
+    "primary": "food",
+    "address": "9155 W Ridge Rd, Girard, PA 16417",
+    "phone": "814-402-1414",
+    "lat": 42.0092180,
+    "lng": -80.3028133,
+    "time": "2-minute drive",
+    "mode": "drive",
+    "desc": "A casual Mexican restaurant on West Ridge Road in Girard, with tacos, fajitas, burritos, enchiladas, molcajetes, and margaritas.",
+    "photo": "images/pueblo-real.jpg",
+    "website": "https://pueblorealgirard.com/",
+    "yelp": "https://www.yelp.com/biz/pueblo-real-girard",
+    "price": "$",
+    "season": "Open Year-Round",
+    "when": "Open year-round",
+    "hours": "Mon–Thu 11 AM–10 PM · Fri–Sat 11 AM–11 PM · Sun 11 AM–9 PM"
   }
 ];
 })();
